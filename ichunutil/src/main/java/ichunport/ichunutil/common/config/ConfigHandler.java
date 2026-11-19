@@ -9,11 +9,8 @@ package ichunport.ichunutil.common.config;
 import ichunport.ichunutil.common.core.EventHandlerServer;
 import ichunport.ichunutil.common.util.WatchServiceThread;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.networking.v1.PacketSender;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -81,7 +78,7 @@ public final class ConfigHandler
             EventHandlerServer.init();
             ServerLifecycleEvents.SERVER_STARTING.register(ConfigHandler::onServerStarting);
             ServerLifecycleEvents.SERVER_STOPPED.register(ConfigHandler::onServerStopped);
-            ServerPlayConnectionEvents.JOIN.register(ConfigHandler::sendServerConfigs);
+            // SERVER-config sync on join: ichunport.ichunutil.common.network.ConfigSyncNetworking (was PacketConfig).
         }
     }
 
@@ -324,23 +321,6 @@ public final class ConfigHandler
     private static void onServerStopped(MinecraftServer server)
     {
         // Keep config files in configDir accessible; nothing to tear down on dedicated/integrated stop.
-    }
-
-    private static void sendServerConfigs(ServerGamePacketListenerImpl handler, PacketSender sender, MinecraftServer server)
-    {
-        ArrayList<ConfigBase> configBases = REGISTERED_CONFIGS.get(ConfigBase.Type.SERVER);
-        if(configBases != null)
-        {
-            for(ConfigBase configBase : configBases)
-            {
-                byte[] syncedBytes = configBase.serializeSynced();
-                // TODO(P2-NET): send synced server config payload (configBase.getFileName(), syncedBytes) to handler.getPlayer()
-                if(syncedBytes.length == 0)
-                {
-                    LOGGER.debug("Skipping empty server config sync for {}", configBase.getFileName());
-                }
-            }
-        }
     }
 
     public static void receiveServerConfig(String fileName, String tomlString)

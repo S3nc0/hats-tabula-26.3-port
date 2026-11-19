@@ -1,24 +1,25 @@
-[04:19:31] [Test worker/INFO]: Created default config file sample_test.toml
-[04:19:31] [Test worker/INFO]: Loaded config file sample_test.toml
-[04:19:31] [Test worker/WARN]: Corrupt TOML syntax in config sample_test.toml: Invalid TOML key: <<<CORRUPT_GARBAGE_NOT_TOML. Restoring default values.
-[04:19:31] [Test worker/WARN]: Issues or out-of-range values detected in config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-9871758582098508777/sample_test.toml. Rewriting corrected config.
-[04:19:31] [Test worker/WARN]: Error getting value for enabled from config sample_test.toml. Config value invalid: 123.
-[04:19:31] [Test worker/WARN]: Error getting value for mode from config sample_test.toml. Config value invalid: INVALID_ENUM.
-[04:19:31] [Test worker/WARN]: Error getting value for tags from config sample_test.toml. Config value invalid: 999.
-[04:19:31] [Test worker/WARN]: Error getting value for boundedInt from config sample_test.toml. Config value invalid: not_an_int.
-[04:19:31] [Test worker/WARN]: Error getting value for weights from config sample_test.toml. Config value invalid: not_a_list.
-[04:19:31] [Test worker/WARN]: Error getting value for probability from config sample_test.toml. Config value invalid: not_a_double.
-[04:19:31] [Test worker/WARN]: Error getting value for choice from config sample_test.toml. Config value invalid: DISALLOWED_VALUE.
-[04:19:31] [Test worker/WARN]: Error getting value for intBoolProp from config sample_test.toml. Config value invalid: bad.
-[04:19:31] [Test worker/WARN]: Issues or out-of-range values detected in config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-9871758582098508777/sample_test.toml. Rewriting corrected config.
-[04:19:31] [Test worker/WARN]: Config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-8738658813854464936/non_existent_config.toml is missing; using default values and creating default file.
-[04:19:31] [Test worker/WARN]: Value 4.5 for probability in config sample_test.toml is above maximum 1.0; clamping to 1.0.
-[04:19:31] [Test worker/WARN]: Value 9 for intBoolProp in config sample_test.toml is above maximum 1; clamping to 1.
-[04:19:31] [Test worker/WARN]: Value 500 for boundedInt in config sample_test.toml is above maximum 50; clamping to 50.
-[04:19:31] [Test worker/WARN]: Issues or out-of-range values detected in config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-8798753385200427258/sample_test.toml. Rewriting corrected config.
-[04:19:31] [Test worker/WARN]: Value -2.0 for probability in config sample_test.toml is below minimum 0.0; clamping to 0.0.
-[04:19:31] [Test worker/WARN]: Value -5 for intBoolProp in config sample_test.toml is below minimum 0; clamping to 0.
-[04:19:31] [Test worker/WARN]: Value -999 for boundedInt in config sample_test.toml is below minimum -10; clamping to -10.
-[04:19:31] [Test worker/WARN]: Issues or out-of-range values detected in config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-8798753385200427258/sample_test.toml. Rewriting corrected config.
-[04:19:31] [Test worker/INFO]: Loaded config file sample_test.toml
-[04:19:31] [Test worker/WARN]: Failed to generate MD5 checksum for missing.txt
+[04:21:38] [Test worker/INFO]: Created default config file sample_test.toml
+[04:21:38] [Test worker/INFO]: Loaded config file sample_test.toml
+[04:21:38] [Test worker/WARN]: Corrupt TOML syntax in config sample_test.toml: Invalid TOML key: <<<CORRUPT_GARBAGE_NOT_TOML. Restoring default values.
+[04:21:38] [Test worker/WARN]: Issues or out-of-range values detected in config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-17894502466493203309/sample_test.toml. Rewriting corrected config.
+[04:21:38] [Test worker/WARN]: Error getting value for weights from config sample_test.toml. Config value invalid: not_a_list.
+[04:21:38] [Test worker/WARN]: Error getting value for boundedInt from config sample_test.toml. Config value invalid: not_an_int.
+[04:21:38] [Test worker/WARN]: Error getting value for probability from config sample_test.toml. Config value invalid: not_a_double.
+[04:21:38] [Test worker/WARN]: Error getting value for enabled from config sample_test.toml. Config value invalid: 123.
+[04:21:38] [Test worker/WARN]: Error getting value for tags from config sample_test.toml. Config value invalid: 999.
+[04:21:38] [Test worker/WARN]: Error getting value for choice from config sample_test.toml. Config value invalid: DISALLOWED_VALUE.
+[04:21:38] [Test worker/WARN]: Error getting value for mode from config sample_test.toml. Config value invalid: INVALID_ENUM.
+[04:21:38] [Test worker/WARN]: Error getting value for intBoolProp from config sample_test.toml. Config value invalid: bad.
+[04:21:38] [Test worker/WARN]: Issues or out-of-range values detected in config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-17894502466493203309/sample_test.toml. Rewriting corrected config.
+[04:21:38] [Test worker/INFO]: Created default config file sample_test.toml
+[04:21:38] [Test worker/WARN]: Config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-16197002353275700414/non_existent_config.toml is missing; using default values and creating default file.
+[04:21:38] [Test worker/WARN]: Value 9 for intBoolProp in config sample_test.toml is above maximum 1; clamping to 1.
+[04:21:38] [Test worker/WARN]: Value 500 for boundedInt in config sample_test.toml is above maximum 50; clamping to 50.
+[04:21:38] [Test worker/WARN]: Value 4.5 for probability in config sample_test.toml is above maximum 1.0; clamping to 1.0.
+[04:21:38] [Test worker/WARN]: Issues or out-of-range values detected in config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-7705716411095802787/sample_test.toml. Rewriting corrected config.
+[04:21:38] [Test worker/WARN]: Value -5 for intBoolProp in config sample_test.toml is below minimum 0; clamping to 0.
+[04:21:38] [Test worker/WARN]: Value -999 for boundedInt in config sample_test.toml is below minimum -10; clamping to -10.
+[04:21:38] [Test worker/WARN]: Value -2.0 for probability in config sample_test.toml is below minimum 0.0; clamping to 0.0.
+[04:21:38] [Test worker/WARN]: Issues or out-of-range values detected in config file /var/folders/1c/d_dtn0dj50zb8d0tdbz4xln00000gn/T/junit-7705716411095802787/sample_test.toml. Rewriting corrected config.
+[04:21:38] [Test worker/INFO]: Loaded config file sample_test.toml
+[04:21:38] [Test worker/WARN]: Failed to generate MD5 checksum for missing.txt
