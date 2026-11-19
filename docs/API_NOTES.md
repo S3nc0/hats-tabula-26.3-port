@@ -50,3 +50,23 @@ This document records build system mechanics and verified 26.3 / Fabric API symb
 | `PayloadTypeRegistry` | `public static PayloadTypeRegistry<RegistryFriendlyByteBuf> playC2S()` / `playS2C()` | `fabric-networking-api-v1-...-sources.jar!PayloadTypeRegistry.java` | 2026-11-20 |
 | `ServerPlayNetworking` | `public static <T extends CustomPacketPayload> void registerGlobalReceiver(CustomPacketPayload.Type<T> type, PlayPayloadHandler<T> handler)` | `fabric-networking-api-v1-...-sources.jar!ServerPlayNetworking.java` | 2026-11-20 |
 | `AttachmentRegistry` | `public static <T> AttachmentType<T> createPersistent(Identifier id, Codec<T> codec)` | `fabric-data-attachment-api-v1-...-sources.jar!AttachmentRegistry.java` | 2026-11-20 |
+
+---
+
+## `:tabula-format` Public API (`ichunport.tabula.format`)
+
+> [!NOTE]
+> `:tabula-format` is a **pure-Java library** (Java 25 + Gson only) and is **NOT a Minecraft API**. It has zero Minecraft, Mojang, or Fabric imports (enforced by `:tabula-format:checkNoMinecraftImports`).
+
+| Type | Kind | Key Signatures / Components | Purpose |
+|---|---|---|---|
+| `TblProject` | `record` | `(String author, int projVersion, List<String> notes, float scaleX, float scaleY, float scaleZ, int texWidth, int texHeight, String textureFile, String textureFileMd5, List<TblPart> parts, int partCountProjectLife, String identifier, String name, TblTexture texture, Map<String, JsonElement> unknownFields)`<br>`List<TblPart> allParts()`, `List<TblBox> allBoxes()` | Immutable Tabula v5 model root record; preserves notes/parts order and unknown JSON fields. |
+| `TblPart` | `record` | `(List<String> notes, int texWidth, int texHeight, boolean matchProject, int texOffX, int texOffY, float rotPX, float rotPY, float rotPZ, float rotAX, float rotAY, float rotAZ, boolean mirror, boolean showModel, List<TblBox> boxes, List<TblPart> children, String identifier, String name, Map<String, JsonElement> unknownFields)` | Immutable transform group / part node in the model hierarchy. |
+| `TblBox` | `record` | `(float posX, float posY, float posZ, float dimX, float dimY, float dimZ, float expandX, float expandY, float expandZ, int texOffX, int texOffY, String identifier, String name, Map<String, JsonElement> unknownFields)` | Immutable 3D cuboid attached to a `TblPart`. |
+| `TblTexture` | `record` | `(byte[] bytes, int width, int height)` | Defensive-copied PNG texture bytes and `IHDR` pixel dimensions. |
+| `TblLimits` | `record` | `(long maxEntryBytes, long maxTotalBytes, int maxEntries, int maxPartsAndBoxes, int maxDepth, int maxTextureDimension, int maxTexturePixels)`<br>`TblLimits.DEFAULT` (`5 MB` entry, `20 MB` total, `100` entries, `500` parts+boxes, depth `10`, `1024` UV tex dimension, `2048` PNG IHDR pixels) | Hardening limits enforced during streaming ZIP and JSON parsing. |
+| `TblReadResult` | `sealed interface` | `record Ok(TblProject project, List<String> warnings)`<br>`record Failed(String reason)` | Result type returned by `TblReader`. |
+| `TblReader` | `final class` | `static TblReadResult read(Path path)`<br>`static TblReadResult read(Path path, TblLimits limits)`<br>`static TblReadResult read(InputStream in, String sourceName)`<br>`static TblReadResult read(InputStream in, String sourceName, TblLimits limits)` | Defensive `.tbl` reader; catches all `Throwable` (including `Error`) and never throws on bad input. |
+| `TblWriter` | `final class` | `static void write(TblProject project, OutputStream out) throws IOException`<br>`static void write(TblProject project, Path path) throws IOException`<br>`static String toJsonString(TblProject project)`<br>`static JsonObject toJsonObject(TblProject project)` | Deterministic `.tbl` writer writing `model.json` then `texture.png` in 1.16-compatible schema. |
+| `HatNotes` | `record` | `static HatNotes parse(TblProject project)`<br>`static HatNotes parse(List<String> notes)`<br>`enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }` | Parser for `hats-*` metadata notes matching Hats 1.16 `HatInfo.findMeta()` rules while keeping unknown notes untouched. |
+
