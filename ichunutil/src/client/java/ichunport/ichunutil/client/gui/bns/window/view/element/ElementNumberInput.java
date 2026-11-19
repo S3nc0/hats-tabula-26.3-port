@@ -1,12 +1,14 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.TextureDefinition;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
@@ -99,13 +101,13 @@ public class ElementNumberInput extends ElementTextField
     }
 
     @Override
-    public void drawTextBox(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void drawTextBox(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         PoseStack stack = graphics.pose();
         if(renderMinecraftStyle() > 0)
         {
             widget.setBordered(true);
-            widget.render(graphics, mouseX, mouseY, partialTick);
+            widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
             RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
 
             renderMinecraftStyleButton(stack, getRight() - BUTTON_WIDTH, getTop(), BUTTON_WIDTH, (int)(height / 2d), clickUp ? ButtonState.CLICK : (isMouseBetween(mouseX, getRight() - BUTTON_WIDTH, getRight()) && isMouseBetween(mouseY, getTop(), getTop() + (height / 2D))) ? ButtonState.HOVER : ButtonState.IDLE); //top half
@@ -132,7 +134,7 @@ public class ElementNumberInput extends ElementTextField
             fill(graphics, getTheme().elementInputBorder, 0);
             fill(graphics, colour, 1);
             widget.setBordered(false);
-            widget.render(graphics, mouseX, mouseY, partialTick);
+            widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
             RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
 
             //handle top half
@@ -197,8 +199,9 @@ public class ElementNumberInput extends ElementTextField
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(isMouseOver(mouseX, mouseY))
         {
             setFocused(widget);
@@ -211,7 +214,7 @@ public class ElementNumberInput extends ElementTextField
             {
                 widget.insertText(Minecraft.getInstance().keyboardHandler.getClipboard());
             }
-            widget.mouseClicked(mouseX, mouseY, button);
+            widget.mouseClicked(event, doubleClick);
 
             if(isMouseBetween(mouseX, getRight() - BUTTON_WIDTH, getRight()) && isMouseBetween(mouseY, getTop(), getTop() + (height / 2D)))
             {
@@ -227,8 +230,9 @@ public class ElementNumberInput extends ElementTextField
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button)
+    public boolean mouseReleased(MouseButtonEvent event)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(clickUp)
         {
             clickUp = false;
@@ -253,7 +257,7 @@ public class ElementNumberInput extends ElementTextField
                 }
             }
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(event);
     }
 
     @Override

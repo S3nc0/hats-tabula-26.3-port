@@ -3,7 +3,7 @@ package ichunport.ichunutil.client.gui.bns.window.view.element;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
 import org.apache.commons.lang3.function.TriConsumer;
 import org.jetbrains.annotations.NotNull;
@@ -32,11 +32,11 @@ public abstract class ElementButtonAbstract<T extends ElementButtonAbstract<T>> 
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-        super.render(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         if(renderBackground)
         {
             PoseStack stack = graphics.pose();
@@ -54,7 +54,7 @@ public abstract class ElementButtonAbstract<T extends ElementButtonAbstract<T>> 
         renderText(graphics);
     }
 
-    public void renderText(GuiGraphics graphics)
+    public void renderText(GuiGraphicsExtractor graphics)
     {
         if(!text.isEmpty())
         {

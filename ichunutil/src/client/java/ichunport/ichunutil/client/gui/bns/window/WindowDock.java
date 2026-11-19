@@ -1,12 +1,14 @@
 package ichunport.ichunutil.client.gui.bns.window;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Rectangle;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
 import ichunport.ichunutil.client.gui.bns.window.view.View;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -77,13 +79,13 @@ public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         List<ArrayListHolder<W>> keys = new ArrayList<>(docked.keySet());
         for(int i = keys.size() - 1; i >= 0; i--)
         {
             ArrayList<Window<W,?>> windows = keys.get(i).windows;
-            windows.forEach(window -> window.render(graphics, mouseX, mouseY, partialTick));
+            windows.forEach(window -> window.extractRenderState(graphics, mouseX, mouseY, partialTick));
         }
     }
 
@@ -103,20 +105,23 @@ public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return false;
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button)
+    public boolean mouseReleased(MouseButtonEvent event)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return false;
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double distX, double distY)
+    public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return false;
     }
 

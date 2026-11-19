@@ -1,12 +1,16 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import net.minecraft.client.input.KeyEvent;
+
+import net.minecraft.client.input.MouseButtonEvent;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
@@ -169,7 +173,7 @@ public class ElementTextField extends Element<Fragment<?>>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if(isMouseOver(mouseX, mouseY))
         {
@@ -186,12 +190,12 @@ public class ElementTextField extends Element<Fragment<?>>
         drawTextBox(graphics, mouseX, mouseY, partialTick);
     }
 
-    public void drawTextBox(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void drawTextBox(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if(renderMinecraftStyle() > 0)
         {
             widget.setBordered(true);
-            widget.render(graphics, mouseX, mouseY, partialTick);
+            widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
         else
         {
@@ -208,7 +212,7 @@ public class ElementTextField extends Element<Fragment<?>>
             fill(graphics, getTheme().elementInputBorder, 0);
             fill(graphics, colour, 1);
             widget.setBordered(false);
-            widget.render(graphics, mouseX, mouseY, partialTick);
+            widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
         RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
     }
@@ -242,9 +246,10 @@ public class ElementTextField extends Element<Fragment<?>>
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int p_keyPressed_2_, int p_keyPressed_3_)
+    public boolean keyPressed(KeyEvent event)
     {
-        boolean flag = super.keyPressed(keyCode, p_keyPressed_2_, p_keyPressed_3_);
+        int keyCode = event.key(); int p_keyPressed_2_ = event.keycode(); int p_keyPressed_3_ = event.modifiers();
+        boolean flag = super.keyPressed(event);
         if((keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) && enterResponder != null)
         {
             enterResponder.accept(getText());
@@ -253,8 +258,9 @@ public class ElementTextField extends Element<Fragment<?>>
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(isMouseOver(mouseX, mouseY))
         {
             focus();
@@ -266,7 +272,7 @@ public class ElementTextField extends Element<Fragment<?>>
             {
                 widget.insertText(Minecraft.getInstance().keyboardHandler.getClipboard());
             }
-            widget.mouseClicked(mouseX, mouseY, button);
+            widget.mouseClicked(event, doubleClick);
             return true;
         }
         return false;

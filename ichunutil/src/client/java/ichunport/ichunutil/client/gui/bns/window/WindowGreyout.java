@@ -1,11 +1,15 @@
 package ichunport.ichunutil.client.gui.bns.window;
 
+import net.minecraft.client.input.KeyEvent;
+
+import net.minecraft.client.input.MouseButtonEvent;
+
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
 import ichunport.ichunutil.client.gui.bns.window.view.View;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.function.Consumer;
 
@@ -60,7 +64,7 @@ public class WindowGreyout<M extends Workspace<M>> extends Window<M, View<?>>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         RenderHelper.drawColour(graphics, 0, 0, 0, 150, getLeft(), getTop(), width, height, 0);
         if(!parent.children().contains(attachedWindow))
@@ -70,8 +74,9 @@ public class WindowGreyout<M extends Workspace<M>> extends Window<M, View<?>>
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(!disableClickOut && isMouseOver(mouseX, mouseY))
         {
             parent.removeWindow(attachedWindow);
@@ -86,14 +91,16 @@ public class WindowGreyout<M extends Workspace<M>> extends Window<M, View<?>>
     }
 
     @Override
-    public boolean keyPressed(int p_keyPressed_1_, int p_keyPressed_2_, int p_keyPressed_3_)
+    public boolean keyPressed(KeyEvent event)
     {
+        int p_keyPressed_1_ = event.key(); int p_keyPressed_2_ = event.keycode(); int p_keyPressed_3_ = event.modifiers();
         return false;
     }
 
     @Override
-    public boolean keyReleased(int keyCode, int scanCode, int modifiers)
+    public boolean keyReleased(KeyEvent event)
     {
+        int keyCode = event.key(); int scanCode = event.keycode(); int modifiers = event.modifiers();
         return false;
     }
 }

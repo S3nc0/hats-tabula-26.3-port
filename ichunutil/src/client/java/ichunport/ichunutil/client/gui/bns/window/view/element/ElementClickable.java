@@ -1,8 +1,12 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import net.minecraft.client.input.KeyEvent;
+
+import net.minecraft.client.input.MouseButtonEvent;
+
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
@@ -44,7 +48,7 @@ public abstract class ElementClickable<T extends ElementClickable<T>> extends El
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         hover = false;
         if(!disabled)
@@ -54,9 +58,10 @@ public abstract class ElementClickable<T extends ElementClickable<T>> extends El
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button)
+    public boolean mouseReleased(MouseButtonEvent event)
     {
-        boolean flag = super.mouseReleased(mouseX, mouseY, button); // unsets dragging;
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        boolean flag = super.mouseReleased(event); // unsets dragging;
         parent.setFocused(null); //we're a one time click, stop focusing on us
         if(!disabled && isMouseOver(mouseX, mouseY))
         {
@@ -97,8 +102,9 @@ public abstract class ElementClickable<T extends ElementClickable<T>> extends El
     public void onRightClickRelease() {}
 
     @Override
-    public boolean keyPressed(int key, int scancode, int listener)
+    public boolean keyPressed(KeyEvent event)
     {
+        int key = event.key(); int scancode = event.keycode(); int listener = event.modifiers();
         if(!disabled && (key == GLFW.GLFW_KEY_SPACE || key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER))
         {
             if(Screen.hasControlDown())

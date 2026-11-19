@@ -1,5 +1,7 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
 import net.minecraft.client.Minecraft;
@@ -33,8 +35,9 @@ public abstract class ElementFertile<P extends Fragment<?>> extends Element<P>
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(isMouseOver(mouseX, mouseY))
         {
             boolean hasElement = defaultMouseClicked(mouseX, mouseY, button); //this calls setDragging();

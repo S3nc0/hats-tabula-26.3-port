@@ -1,5 +1,7 @@
 package ichunport.ichunutil.client.gui.bns.window;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -10,7 +12,7 @@ import ichunport.ichunutil.client.gui.bns.window.view.View;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import org.jetbrains.annotations.NotNull;
 
@@ -184,8 +186,9 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(isMouseOver(mouseX, mouseY)) //only return true if we're clicking on us
         {
             if(button == 0 && (canDrag() || canDragResize())) //dragging
@@ -210,7 +213,7 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
 
             if(edgeGrab == null) //we're not grabbing the window
             {
-                super.mouseClicked(mouseX, mouseY, button); //this calls setDragging();
+                super.mouseClicked(event, doubleClick); //this calls setDragging();
             }
 
             return true;
@@ -219,8 +222,9 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button)
+    public boolean mouseReleased(MouseButtonEvent event)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(edgeGrab != null)
         {
             if(edgeGrab.titleGrab && canBeDocked() && !parent.isDocked(this))
@@ -244,12 +248,13 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
             }
             edgeGrab = null;
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(event);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double distX, double distY)
+    public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(edgeGrab != null) //we're dragging a corner
         {
             if(edgeGrab.titleGrab)
@@ -302,7 +307,7 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
             }
             return true; //drag is handled
         }
-        return super.mouseDragged(mouseX, mouseY, button, distX, distY);
+        return super.mouseDragged(event, distX, distY);
     }
 
     public void dragResize(double mouseX, double mouseY, EdgeGrab grab)
@@ -355,7 +360,7 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if(isMouseOver(mouseX, mouseY))
         {
@@ -399,12 +404,12 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
         }
 
         //render the current view
-        currentView.render(graphics, mouseX, mouseY, partialTick);
+        currentView.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
         endScissor();
     }
 
-    public void renderBackground(GuiGraphics graphics)
+    public void renderBackground(GuiGraphicsExtractor graphics)
     {
         if(renderMinecraftStyle() > 0)
         {
@@ -437,7 +442,7 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
         }
     }
 
-    public void renderDockHighlight(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void renderDockHighlight(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if(getWorkspace().canDockWindows() && getWorkspace().getFocused() == this  && getWorkspace().isDragging() && (canBeDocked() || canDockStack()) && edgeGrab != null && edgeGrab.titleGrab)
         {

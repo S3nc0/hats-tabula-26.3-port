@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.Identifier;
@@ -18,7 +18,7 @@ public class RenderHelper
 {
     public static MultiBufferSource.BufferSource getBufferSource()
     {
-        return Minecraft.getInstance().renderBuffers().bufferSource(); //Minecraft.getInstance().renderBuffers().bufferSource() should be the same as GuiGraphics's bufferSource field
+        return Minecraft.getInstance().renderBuffers().bufferSource(); //Minecraft.getInstance().renderBuffers().bufferSource() should be the same as GuiGraphicsExtractor's bufferSource field
     }
 
     public static void draw(Identifier resourceLocation, PoseStack stack, double posX, double posY, double width, double height, double zLevel)
@@ -50,7 +50,7 @@ public class RenderHelper
 
     public static VertexConsumer startDrawBatch(Function<Identifier, RenderType> renderTypeGetter, Identifier resourceLocation)
     {
-        //Grossly adapted from GuiGraphics' innerBlit method
+        //Grossly adapted from GuiGraphicsExtractor' innerBlit method
         RenderType renderType = renderTypeGetter.apply(resourceLocation);
         return getBufferSource().getBuffer(renderType);
     }
@@ -69,7 +69,7 @@ public class RenderHelper
         getBufferSource().endLastBatch();
     }
 
-    public static void drawColour(GuiGraphics graphics, int colour, int alpha, double posX, double posY, double width, double height, double zLevel)
+    public static void drawColour(GuiGraphicsExtractor graphics, int colour, int alpha, double posX, double posY, double width, double height, double zLevel)
     {
         int r = (colour >> 16 & 0xff);
         int g = (colour >> 8 & 0xff);
@@ -77,12 +77,12 @@ public class RenderHelper
         drawColour(graphics, r, g, b, alpha, posX, posY, width, height, zLevel);
     }
 
-    public static void drawColour(GuiGraphics graphics, int[] rgb, int alpha, double posX, double posY, double width, double height, double zLevel)
+    public static void drawColour(GuiGraphicsExtractor graphics, int[] rgb, int alpha, double posX, double posY, double width, double height, double zLevel)
     {
         drawColour(graphics, rgb[0], rgb[1], rgb[2], alpha, posX, posY, width, height, zLevel);
     }
 
-    public static void drawColour(GuiGraphics graphics, int r, int g, int b, int alpha, double posX, double posY, double width, double height, double zLevel)
+    public static void drawColour(GuiGraphicsExtractor graphics, int r, int g, int b, int alpha, double posX, double posY, double width, double height, double zLevel)
     {
         if(width <= 0 || height <= 0)
         {
@@ -154,7 +154,7 @@ public class RenderHelper
         RenderSystem.disableScissor();
     }
 
-    public static void renderTestScissor(GuiGraphics graphics)
+    public static void renderTestScissor(GuiGraphicsExtractor graphics)
     {
         //Basic scissor test
         Minecraft mc = Minecraft.getInstance();

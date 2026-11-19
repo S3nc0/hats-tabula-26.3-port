@@ -2,7 +2,7 @@ package ichunport.ichunutil.client.gui.bns.window.view.element;
 
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -54,10 +54,10 @@ public class ElementSharedSpace extends ElementFertile<Fragment<?>>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         setScissor();
-        elements.forEach(e -> e.render(graphics, mouseX, mouseY, partialTick));
+        elements.forEach(e -> e.extractRenderState(graphics, mouseX, mouseY, partialTick));
         resetScissorToParent();
     }
 

@@ -4,7 +4,7 @@ import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -140,7 +140,7 @@ public class ElementTextWrapper extends Element<Fragment<?>>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         int textX = getLeft() + 2;
         int textY = getTop() + 4;
@@ -161,9 +161,9 @@ public class ElementTextWrapper extends Element<Fragment<?>>
     }
 
     @Override
-    public void drawString(GuiGraphics graphics, String s, float posX, float posY)
+    public void drawString(GuiGraphicsExtractor graphics, String s, float posX, float posY)
     {
-        graphics.drawString(getFontRenderer(), s, (int)posX, (int)posY, color != null ? color : (renderMinecraftStyle() > 0 ? getMinecraftFontColour() : Theme.getAsHex(getTheme().font)), renderMinecraftStyle() > 0);
+        graphics.text(getFontRenderer(), s, (int)posX, (int)posY, color != null ? color : (renderMinecraftStyle() > 0 ? getMinecraftFontColour() : Theme.getAsHex(getTheme().font)), renderMinecraftStyle() > 0);
     }
 
     @Override

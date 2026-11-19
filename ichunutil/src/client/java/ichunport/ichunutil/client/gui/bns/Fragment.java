@@ -1,12 +1,14 @@
 package ichunport.ichunutil.client.gui.bns;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import ichunport.ichunutil.client.gui.bns.constraint.Constrainable;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
 import ichunport.ichunutil.client.gui.bns.window.view.element.Element;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.resources.Identifier;
@@ -242,24 +244,24 @@ public abstract class Fragment<P extends Rectangle>
         RenderHelper.getBufferSource().endBatch();
     }
 
-    public void fill(GuiGraphics graphics, int[] colours, int border)
+    public void fill(GuiGraphicsExtractor graphics, int[] colours, int border)
     {
         fill(graphics, colours, 255, border);
     }
 
-    public void fill(GuiGraphics graphics, int[] colours, int alpha, int border)
+    public void fill(GuiGraphicsExtractor graphics, int[] colours, int alpha, int border)
     {
         RenderHelper.drawColour(graphics, colours[0], colours[1], colours[2], alpha, getLeft() + border, getTop() + border, width - (border * 2), height - (border * 2), 0);
     }
 
-    public void drawString(GuiGraphics graphics, String s, float posX, float posY)
+    public void drawString(GuiGraphicsExtractor graphics, String s, float posX, float posY)
     {
         drawString(graphics, s, posX, posY, renderMinecraftStyle() > 0 ? getMinecraftFontColour() : Theme.getAsHex(getTheme().font));
     }
 
-    public void drawString(GuiGraphics graphics, String s, float posX, float posY, int color)
+    public void drawString(GuiGraphicsExtractor graphics, String s, float posX, float posY, int color)
     {
-        graphics.drawString(getFontRenderer(), s, (int)posX, (int)posY, color, renderMinecraftStyle() > 0);
+        graphics.text(getFontRenderer(), s, (int)posX, (int)posY, color, renderMinecraftStyle() > 0);
     }
 
     public int getMinecraftFontColour()
@@ -342,15 +344,16 @@ public abstract class Fragment<P extends Rectangle>
     public boolean mouseReleased(double mouseX, double mouseY, int button) //pass down the mouse released to the focused event
     {
         this.setDragging(false);
-        return getFocused() != null && getFocused().mouseReleased(mouseX, mouseY, button);
+        return getFocused() != null && getFocused().mouseReleased(event);
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(isMouseOver(mouseX, mouseY)) //only return true if we're clicking on us
         {
-            boolean hasElement = ContainerEventHandler.super.mouseClicked(mouseX, mouseY, button); //this calls setDragging();
+            boolean hasElement = ContainerEventHandler.super.mouseClicked(event, doubleClick); //this calls setDragging();
             if(!hasElement && getFocused() instanceof Fragment)
             {
                 setFocused(null);

@@ -1,5 +1,7 @@
 package ichunport.ichunutil.client.gui.bns;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import com.google.common.base.Splitter;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -12,7 +14,7 @@ import ichunport.ichunutil.client.gui.bns.window.view.View;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.locale.Language;
@@ -161,7 +163,7 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         cursorState = CURSOR_ARROW;
 
@@ -181,7 +183,7 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void renderBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if(renderMinecraftStyle > 0)
         {
@@ -198,17 +200,17 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
     {
     }
 
-    public void renderWindows(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void renderWindows(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         for(int i = windows.size() - 1; i >= 0; i--)
         {
             Window<W,?> window = windows.get(i);
             graphics.pose().translate(0D, 0D, 10D);
-            window.render(graphics, mouseX, mouseY, partialTick);
+            window.extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
     }
 
-    public void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void renderTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         //render tooltip
         Fragment<?> topMost = getTopMostFragment(mouseX, mouseY);
@@ -235,7 +237,7 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
         }
     }
 
-    public void renderTooltip(GuiGraphics graphics, @NotNull String tooltip, int mouseX, int mouseY)
+    public void renderTooltip(GuiGraphicsExtractor graphics, @NotNull String tooltip, int mouseX, int mouseY)
     {
         List<String> textStrings = Splitter.on("\n").splitToList(tooltip);
         if(renderMinecraftStyle > 0)
@@ -447,16 +449,18 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double distX, double distY)
+    public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
-        return super.mouseDragged(mouseX, mouseY, button, distX, distY);
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        return super.mouseDragged(event, distX, distY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button)
+    public boolean mouseReleased(MouseButtonEvent event)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         this.setDragging(false);
-        return getFocused() != null && getFocused().mouseReleased(mouseX, mouseY, button);
+        return getFocused() != null && getFocused().mouseReleased(event);
     }
 
     public boolean isObstructed(Window<W,?> window, double mouseX, double mouseY)

@@ -1,5 +1,7 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import ichunport.ichunutil.client.gui.bns.Fragment;
@@ -7,7 +9,7 @@ import ichunport.ichunutil.client.gui.bns.TextureDefinition;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -54,8 +56,9 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return isMouseOver(mouseX, mouseY);
     }
 
@@ -64,11 +67,11 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
      */
     public boolean defaultMouseClicked(double mouseX, double mouseY, int button)
     {
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick){}
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick){}
 
     @Override
     public void resize(Minecraft mc, int width, int height)

@@ -1,5 +1,9 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
+
 import ichunport.ichunutil.client.gui.bns.BnsText;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -8,7 +12,7 @@ import ichunport.ichunutil.client.gui.bns.TextureDefinition;
 import ichunport.ichunutil.client.gui.bns.contextmenu.IContextMenu;
 import ichunport.ichunutil.client.gui.bns.window.WindowContextMenu;
 import ichunport.ichunutil.client.render.RenderHelper;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -38,9 +42,9 @@ public class ElementDropdownContextMenu<I> extends ElementClickable<ElementDropd
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        super.render(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         PoseStack stack = graphics.pose();
         if(renderMinecraftStyle() > 0)
         {
@@ -97,9 +101,15 @@ public class ElementDropdownContextMenu<I> extends ElementClickable<ElementDropd
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button)
+    public boolean mouseReleased(MouseButtonEvent event)
     {
-        return super.mouseReleased(mouseX, mouseY, button == 1 ? 0 : button);
+        // Port: the original remapped GLFW right (1) to left (0) so a right-click also opens the dropdown.
+        // SDL3 renumbered the buttons, so use the named constants.
+        if(event.button() == InputConstants.MOUSE_BUTTON_RIGHT)
+        {
+            event = new MouseButtonEvent(event.x(), event.y(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, event.modifiers()));
+        }
+        return super.mouseReleased(event);
     }
 
     @Override

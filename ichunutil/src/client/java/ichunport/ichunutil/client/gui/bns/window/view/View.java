@@ -7,7 +7,7 @@ import ichunport.ichunutil.client.gui.bns.window.WindowGeneric;
 import ichunport.ichunutil.client.gui.bns.window.view.element.Element;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.resources.language.I18n;
 import org.jetbrains.annotations.NotNull;
@@ -44,7 +44,7 @@ public abstract class View<P extends Window<?,?>> extends Fragment<P>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         setScissor();
         //render our background
@@ -53,13 +53,13 @@ public abstract class View<P extends Window<?,?>> extends Fragment<P>
         //render attached elements
         for(Element<?> element : elements)
         {
-            element.render(graphics, mouseX, mouseY, partialTick);
+            element.extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
 
         resetScissorToParent();
     }
 
-    public void renderBackground(GuiGraphics graphics)
+    public void renderBackground(GuiGraphicsExtractor graphics)
     {
         if(renderMinecraftStyle() == 0)
         {

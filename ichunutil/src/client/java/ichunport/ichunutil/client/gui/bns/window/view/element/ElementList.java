@@ -1,5 +1,9 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import net.minecraft.client.input.KeyEvent;
+
+import net.minecraft.client.input.MouseButtonEvent;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Workspace;
@@ -7,7 +11,7 @@ import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.Screen;
@@ -170,7 +174,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         PoseStack stack = graphics.pose();
         if(renderBackground)
@@ -189,11 +193,11 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         }
 
         setScissor();
-        items.forEach(item -> item.render(graphics, mouseX, mouseY, partialTick));
+        items.forEach(item -> item.extractRenderState(graphics, mouseX, mouseY, partialTick));
 
         if(getFocused() instanceof Item)
         {
-            ((Item<I>)getFocused()).render(graphics, mouseX, mouseY, partialTick);
+            ((Item<I>)getFocused()).extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
 
         resetScissorToParent();
@@ -231,8 +235,9 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(isMouseOver(mouseX, mouseY)) // check for if we can drag or nah
         {
             boolean hasElement = defaultMouseClicked(mouseX, mouseY, button); //this calls setDragging();
@@ -253,14 +258,16 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double distX, double distY)
+    public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return pos != null;
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button)
+    public boolean mouseReleased(MouseButtonEvent event)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(pos != null)
         {
             Item<I> item = getItemAt(mouseX, mouseY);
@@ -309,7 +316,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
             }
             pos = null;
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(event);
     }
 
     @Override
@@ -577,7 +584,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         }
 
         @Override
-        public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+        public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
         {
             PoseStack stack = graphics.pose();
             if(shouldRender())
@@ -673,7 +680,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
                     fill(graphics, parent.isDragging() && parent.getFocused() == this ? getTheme().elementButtonClick : (isMouseOver(mouseX, mouseY) && !(parent.isDragging() && parent.getFocused() != this)) ? getTheme().elementListItemBackgroundHover : selected ? getTheme().elementListItemBackgroundSelect : getTheme().elementListItemBackground, getBorderSize());
                 }
 
-                elements.forEach(element -> element.render(graphics, mouseX, mouseY, partialTick));
+                elements.forEach(element -> element.extractRenderState(graphics, mouseX, mouseY, partialTick));
 
                 if(draggingUs)
                 {
@@ -683,8 +690,9 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         }
 
         @Override
-        public boolean mouseReleased(double mouseX, double mouseY, int button)
+        public boolean mouseReleased(MouseButtonEvent event)
         {
+            double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
             if(parent.getFocused() == this && isMouseOver(mouseX, mouseY))
             {
                 boolean oldSelected = selected;
@@ -721,7 +729,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
                     triggerSelectionHandler();
                 }
             }
-            return super.mouseReleased(mouseX, mouseY, button);
+            return super.mouseReleased(event);
         }
 
         public void triggerSelectionHandler()
@@ -755,11 +763,12 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         }
 
         @Override
-        public boolean keyPressed(int keyCode, int scanCode, int modifiers)
+        public boolean keyPressed(KeyEvent event)
         {
+            int keyCode = event.key(); int scanCode = event.keycode(); int modifiers = event.modifiers();
             if(parent.getFocused() == this)
             {
-                boolean flag = super.keyPressed(keyCode, scanCode, modifiers);
+                boolean flag = super.keyPressed(event);
                 if(!flag)
                 {
                     if(keyCode == GLFW.GLFW_KEY_UP || keyCode == GLFW.GLFW_KEY_LEFT)
@@ -815,7 +824,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
                 {
                     return enterResponder.apply(this);
                 }
-                return super.keyPressed(keyCode, scanCode, modifiers);
+                return super.keyPressed(event);
             }
         }
 

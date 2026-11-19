@@ -1,12 +1,14 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.TextureDefinition;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.util.Mth;
@@ -114,7 +116,7 @@ public class ElementScrollBar extends Element<Fragment<?>>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if(width <= 0 || height <= 0)
         {
@@ -235,8 +237,9 @@ public class ElementScrollBar extends Element<Fragment<?>>
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(isMouseOver(mouseX, mouseY))
         {
             pos = new MousePos((int)mouseX, (int)mouseY);
@@ -246,8 +249,9 @@ public class ElementScrollBar extends Element<Fragment<?>>
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double distX, double distY)
+    public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(pos != null)
         {
             int moved;
@@ -300,12 +304,13 @@ public class ElementScrollBar extends Element<Fragment<?>>
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button)
+    public boolean mouseReleased(MouseButtonEvent event)
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         pos = null;
-        super.mouseReleased(mouseX, mouseY, button); // unsets dragging;
+        super.mouseReleased(event); // unsets dragging;
         parent.setFocused(null); //we're a one time click, stop focusing on us
-        return getFocused() != null && getFocused().mouseReleased(mouseX, mouseY, button);
+        return getFocused() != null && getFocused().mouseReleased(event);
     }
 
     @Override

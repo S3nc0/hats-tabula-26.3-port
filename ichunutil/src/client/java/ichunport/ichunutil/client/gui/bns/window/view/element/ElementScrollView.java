@@ -4,7 +4,7 @@ import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.NotNull;
@@ -85,10 +85,10 @@ public class ElementScrollView extends ElementFertile<Fragment<?>>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         setScissor();
-        elements.forEach(item -> item.render(graphics, mouseX, mouseY, partialTick));
+        elements.forEach(item -> item.extractRenderState(graphics, mouseX, mouseY, partialTick));
         resetScissorToParent();
     }
 

@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Theme;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.apache.commons.lang3.function.TriConsumer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -31,7 +31,7 @@ public class ElementToggleRotatable extends ElementToggleAbstract<ElementToggleR
     }
 
     @Override
-    public void renderText(GuiGraphics graphics)
+    public void renderText(GuiGraphicsExtractor graphics)
     {
         if(!text.isEmpty())
         {
@@ -46,11 +46,11 @@ public class ElementToggleRotatable extends ElementToggleAbstract<ElementToggleR
             //draw the text
             if(renderMinecraftStyle() > 0)
             {
-                graphics.drawString(getFontRenderer(), s, 0, 0, getMinecraftFontColour(), true);
+                graphics.text(getFontRenderer(), s, 0, 0, getMinecraftFontColour(), true);
             }
             else
             {
-                graphics.drawString(getFontRenderer(), s, 0, 0, Theme.getAsHex(toggleState ? getTheme().font : getTheme().fontDim), false);
+                graphics.text(getFontRenderer(), s, 0, 0, Theme.getAsHex(toggleState ? getTheme().font : getTheme().fontDim), false);
             }
 
             stack.popPose();

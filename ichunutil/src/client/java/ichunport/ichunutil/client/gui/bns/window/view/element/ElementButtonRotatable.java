@@ -3,7 +3,7 @@ package ichunport.ichunutil.client.gui.bns.window.view.element;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import ichunport.ichunutil.client.gui.bns.Fragment;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.apache.commons.lang3.function.TriConsumer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -35,7 +35,7 @@ public class ElementButtonRotatable extends ElementButtonAbstract<ElementButtonR
     }
 
     @Override
-    public void renderText(GuiGraphics graphics)
+    public void renderText(GuiGraphicsExtractor graphics)
     {
         if(!text.isEmpty())
         {
