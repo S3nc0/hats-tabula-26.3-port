@@ -102,4 +102,5 @@ This document records build system mechanics and verified 26.3 / Fabric API symb
 | `ServerGamePacketListenerImpl.getPlayer` | `public ServerPlayer getPlayer()` | `minecraft-common-...-sources.jar!net/minecraft/server/network/ServerGamePacketListenerImpl.java` | 2026-11-20 |
 | `Entity.getDisplayName` | `public Component getDisplayName()` | `minecraft-common-...-sources.jar!net/minecraft/world/entity/Entity.java` | 2026-11-20 |
 | `CommandSourceStack` | `public class CommandSourceStack implements SharedSuggestionProvider, ExecutionCommandSource<CommandSourceStack>` | `minecraft-common-...-sources.jar!net/minecraft/commands/CommandSourceStack.java` | 2026-11-20 |
+| `Minecraft.execute` (`BlockableEventLoop.execute`) | `public void execute(final Runnable command)` (inherited by `public class Minecraft extends ReentrantBlockableEventLoop<Runnable>`) | `minecraft-common-...-sources.jar!net/minecraft/util/thread/BlockableEventLoop.java` & `minecraft-clientOnly-...-sources.jar!net/minecraft/client/Minecraft.java` | 2026-11-20 |
 

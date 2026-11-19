@@ -20,7 +20,7 @@ public final class ConfigClientBootstrap
         if(!clientBootstrapped)
         {
             clientBootstrapped = true;
-            ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ConfigHandler.onServerDisconnect());
+            ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(ConfigHandler::onServerDisconnect));
         }
     }
 }
