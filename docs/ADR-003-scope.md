@@ -1,6 +1,6 @@
 # ADR-003: Scope (MVP vs. later)
 
-Status: **PROPOSED, waiting for the human to confirm** (prompt §10: scope cuts are the human's call)
+Status: **Accepted** by the human, 2026-11-20
 
 ## MVP
 - **Hats:** HAT-01 loading, HAT-02 metadata/rarity, HAT-03 mob spawning, HAT-04 drops/unlock, HAT-05 inventory + persistence, HAT-06 selection GUI, HAT-07 colour, HAT-08 accessories, HAT-09 rendering, HAT-11 sync, HAT-12 `/hats` commands, HAT-14 HeadInfo, HAT-15 options + keybind
