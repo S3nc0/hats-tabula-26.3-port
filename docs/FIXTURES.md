@@ -58,6 +58,8 @@ Entries inside the archive:
 2. `texture.png` (Optional in Tabula editor, but present in 100% of standard hat pack models): Standard 8-bit PNG image texture referenced by UV coordinates.
 3. Legacy Techne / Tabula variants: In legacy archives (Tabula v1–v4 or converted Techne archives), `model.xml` or Techne JSON may be present instead of or alongside `model.json`.
 
+Round-trip (`TblReader` → `TblWriter`) is lossless for `model.json` and `texture.png` only; any other unexpected ZIP entries are dropped with a warning.
+
 ---
 
 ## 3. JSON Schema Specification

@@ -188,8 +188,9 @@ class TblHardeningTest {
     }
 
     @Test
-    void rejectsDeepJsonNestingWithoutThrowingStackOverflowError() throws IOException {
-        // 10,000 nested JSON arrays to trigger StackOverflowError inside Gson's parser
+    void rejectsDeepJsonNestingAndCatchesStackOverflowErrorWhileRethrowingOtherVmErrors() throws IOException {
+        // 1. 10,000 nested JSON arrays: Gson 2.14.0's JsonReader nesting limit (or recursive walk) rejects it;
+        // either way TblReader must return Failed without throwing.
         int nesting = 10_000;
         StringBuilder sb = new StringBuilder("{\"projVersion\":5,\"extra\":");
         sb.append("[".repeat(nesting));
@@ -201,6 +202,29 @@ class TblHardeningTest {
         TblReadResult res = assertDoesNotThrow(() ->
                 TblReader.read(new ByteArrayInputStream(zip), "stackoverflow.tbl"));
         assertInstanceOf(TblReadResult.Failed.class, res);
+
+        // 2. Direct StackOverflowError thrown during reading is caught and converted to Failed
+        java.io.InputStream soeStream = new java.io.InputStream() {
+            @Override
+            public int read() {
+                throw new StackOverflowError("simulated deep recursion");
+            }
+        };
+        TblReadResult soeResult = assertDoesNotThrow(() ->
+                TblReader.read(soeStream, "direct-soe.tbl"));
+        TblReadResult.Failed soeFailed = assertInstanceOf(TblReadResult.Failed.class, soeResult);
+        assertTrue(soeFailed.reason().contains("StackOverflowError"),
+                () -> "Expected StackOverflowError in failure reason, got: " + soeFailed.reason());
+
+        // 3. Other VirtualMachineError subclasses (e.g. OutOfMemoryError) are rethrown and not swallowed
+        java.io.InputStream oomStream = new java.io.InputStream() {
+            @Override
+            public int read() {
+                throw new OutOfMemoryError("simulated OOM");
+            }
+        };
+        org.junit.jupiter.api.Assertions.assertThrows(OutOfMemoryError.class, () ->
+                TblReader.read(oomStream, "oom.tbl"));
     }
 
     @Test

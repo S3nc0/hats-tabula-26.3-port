@@ -23,6 +23,7 @@ import java.util.zip.ZipInputStream;
 
 /**
  * Defensive, zero-exception reader for Tabula {@code .tbl} v5 archives.
+ * Round-trip is lossless for {@code model.json} and {@code texture.png} only; any other ZIP entries are dropped with a warning.
  */
 public final class TblReader {
 
@@ -91,7 +92,7 @@ public final class TblReader {
 
     /**
      * Reads a {@code .tbl} file from a {@link Path} using {@link TblLimits#DEFAULT}.
-     * Never throws any exception or error for bad input.
+     * Never throws any exception or error for bad input (rethrows {@link VirtualMachineError} except {@link StackOverflowError}).
      */
     public static TblReadResult read(Path path) {
         return read(path, TblLimits.DEFAULT);
@@ -99,7 +100,7 @@ public final class TblReader {
 
     /**
      * Reads a {@code .tbl} file from a {@link Path} using custom {@link TblLimits}.
-     * Never throws any exception or error for bad input.
+     * Never throws any exception or error for bad input (rethrows {@link VirtualMachineError} except {@link StackOverflowError}).
      */
     public static TblReadResult read(Path path, TblLimits limits) {
         if (path == null) {
@@ -119,6 +120,10 @@ public final class TblReader {
             try (InputStream in = Files.newInputStream(path)) {
                 return read(in, sourceName, limits);
             }
+        } catch (StackOverflowError soe) {
+            return new TblReadResult.Failed(sourceName + ": " + describeThrowable(soe));
+        } catch (VirtualMachineError vme) {
+            throw vme;
         } catch (Throwable t) {
             return new TblReadResult.Failed(sourceName + ": " + describeThrowable(t));
         }
@@ -126,7 +131,7 @@ public final class TblReader {
 
     /**
      * Reads a {@code .tbl} stream using {@link TblLimits#DEFAULT}.
-     * Never throws any exception or error for bad input.
+     * Never throws any exception or error for bad input (rethrows {@link VirtualMachineError} except {@link StackOverflowError}).
      */
     public static TblReadResult read(InputStream in, String sourceName) {
         return read(in, sourceName, TblLimits.DEFAULT);
@@ -134,7 +139,7 @@ public final class TblReader {
 
     /**
      * Reads a {@code .tbl} stream using custom {@link TblLimits}.
-     * Never throws any exception or error for bad input.
+     * Never throws any exception or error for bad input (rethrows {@link VirtualMachineError} except {@link StackOverflowError}).
      */
     public static TblReadResult read(InputStream in, String sourceName, TblLimits limits) {
         String src = sourceName != null ? sourceName : "<stream>";
@@ -148,6 +153,10 @@ public final class TblReader {
             return readInternal(in, src, limits);
         } catch (ValidationException ve) {
             return new TblReadResult.Failed(src + ": " + ve.getMessage());
+        } catch (StackOverflowError soe) {
+            return new TblReadResult.Failed(src + ": " + describeThrowable(soe));
+        } catch (VirtualMachineError vme) {
+            throw vme;
         } catch (Throwable t) {
             return new TblReadResult.Failed(src + ": " + describeThrowable(t));
         }
