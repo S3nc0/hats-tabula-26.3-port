@@ -12,6 +12,6 @@ Port iChunUtil **1.21.5's BNS GUI** (`client/gui/bns/**`: windows, views, elemen
 ## Rules for the port
 1. **One text-input base class.** Every BNS text field (`ElementTextField` and subclasses: number fields, search boxes) goes through one base class that calls the 26.3 text-input focus hook on every focus gain/loss, including when focus moves because a window closes or a click lands elsewhere. A unit-level check: grep for any text widget that doesn't extend it is a review blocker.
 2. **No GLFW.** Keys and buttons come only from `InputConstants` / vanilla key-event objects. No numeric literals for keys or buttons.
-3. Rendering inside BNS uses only `GuiGraphics` (or its 26.3 successor) calls that vanilla screens also use. No `RenderSystem` state juggling.
+3. Rendering inside BNS uses only `GuiGraphicsExtractor` (26.3’s replacement for GuiGraphics; see PORTING_NOTES.md) calls that vanilla screens also use. No `RenderSystem` state juggling.
 4. Scissor/clipping goes through the `GuiGraphics` scissor stack only.
 5. The layout must work at GUI scales 1–4 and in an 854×480 window (Gate 5).
