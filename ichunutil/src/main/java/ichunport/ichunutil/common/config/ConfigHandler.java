@@ -6,8 +6,6 @@
  */
 package ichunport.ichunutil.common.config;
 
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import ichunport.ichunutil.common.core.EventHandlerServer;
 import ichunport.ichunutil.common.util.WatchServiceThread;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -31,17 +29,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
 /**
  * Merged Fabric config handler and loader (formerly ConfigHandler, ConfigHandlerFabric, and FabricConfigLoader).
  */
-public final class ConfigHandler implements ConfigSyncBridge
+public final class ConfigHandler
 {
     private static final Logger LOGGER = LoggerFactory.getLogger("ichunutil_port");
-    private static final Gson GSON = new Gson();
 
     private static final Set<ConfigHandler> SERVER_CONFIGS = Collections.synchronizedSet(new HashSet<>());
     private static final Map<ConfigBase.Type, ArrayList<ConfigBase>> REGISTERED_CONFIGS = Collections.synchronizedMap(new EnumMap<>(ConfigBase.Type.class));
@@ -49,51 +45,6 @@ public final class ConfigHandler implements ConfigSyncBridge
     private static volatile Path configDirOverride = null;
     private static volatile boolean watchFilesEnabled = true;
     private static boolean serverBootstrapped = false;
-
-    /**
-     * Aggregate ConfigSyncBridge for all registered SERVER configs.
-     */
-    public static final ConfigSyncBridge SYNC_BRIDGE = new ConfigSyncBridge()
-    {
-        @Override
-        public byte[] serializeSynced()
-        {
-            Map<String, String> bundle = new LinkedHashMap<>();
-            ArrayList<ConfigBase> serverConfigs = REGISTERED_CONFIGS.get(ConfigBase.Type.SERVER);
-            if(serverConfigs != null)
-            {
-                for(ConfigBase cfg : serverConfigs)
-                {
-                    bundle.put(cfg.getFileName(), ConfigToToml.convertToToml(cfg, true));
-                }
-            }
-            return GSON.toJson(bundle).getBytes(StandardCharsets.UTF_8);
-        }
-
-        @Override
-        public void applySynced(byte[] payload)
-        {
-            if(payload == null || payload.length == 0)
-            {
-                return;
-            }
-            try
-            {
-                Map<String, String> bundle = GSON.fromJson(
-                    new String(payload, StandardCharsets.UTF_8),
-                    new TypeToken<Map<String, String>>() {}.getType()
-                );
-                if(bundle != null)
-                {
-                    bundle.forEach(ConfigHandler::receiveServerConfig);
-                }
-            }
-            catch(Exception e)
-            {
-                LOGGER.warn("Error applying synced server config bundle.", e);
-            }
-        }
-    };
 
     public final ConfigBase config;
 
@@ -262,7 +213,8 @@ public final class ConfigHandler implements ConfigSyncBridge
 
             if(watchFilesEnabled && configPath.getParent() != null && Files.exists(configPath.getParent()))
             {
-                WatchServiceThread.watchFile(configPath, ConfigHandler::onFileChanged);
+                Path watchDir = configPath.getParent();
+                WatchServiceThread.watchFile(configPath, fileName -> onFileChanged(watchDir.resolve(fileName)));
             }
 
             config.setSaveMethod(() -> {
@@ -317,10 +269,16 @@ public final class ConfigHandler implements ConfigSyncBridge
         }
     }
 
-    private static void onFileChanged(String fileName)
+    static void onFileChanged(Path changedPath)
     {
+        if(changedPath == null)
+        {
+            return;
+        }
+        Path normalizedChanged = changedPath.toAbsolutePath().normalize();
         REGISTERED_CONFIGS.forEach((k, v) -> v.forEach(c -> {
-            if(c.getFileName().equals(fileName))
+            Path configPath = getPathForConfig(c).toAbsolutePath().normalize();
+            if(configPath.equals(normalizedChanged))
             {
                 loadOrCreateConfig(c, true);
             }
@@ -414,17 +372,5 @@ public final class ConfigHandler implements ConfigSyncBridge
         {
             handler.config.restoreFromCache();
         }
-    }
-
-    @Override
-    public byte[] serializeSynced()
-    {
-        return config.serializeSynced();
-    }
-
-    @Override
-    public void applySynced(byte[] payload)
-    {
-        config.applySynced(payload);
     }
 }

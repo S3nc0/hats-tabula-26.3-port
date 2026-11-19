@@ -116,11 +116,13 @@ public final class WatchServiceThread extends Thread
                     {
                         toWatch.get(filename.toString()).accept(filename.toString());
                     }
-                    boolean valid = key.reset();
-                    if(!valid)
-                    {
-                        break;
-                    }
+                }
+                boolean valid = key.reset();
+                if(!valid)
+                {
+                    stopThread();
+                    WATCH_SERVICES.remove(watchDir);
+                    break;
                 }
                 Thread.sleep(sleepTime);
             }
