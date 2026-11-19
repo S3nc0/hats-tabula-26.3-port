@@ -19,6 +19,9 @@ Checked 2026-11-20 against the official metadata endpoints listed below. This is
 ## Open checks for Phase 1 (UNVERIFIED until a build runs)
 - Loom 1.19.4 builds MC 26.3 and supports `splitEnvironmentSourceSets()` + `genSources`.
 - Fabric API 0.166.2+26.3 resolves together with Loader 0.20.1.
-- **Blocker:** this machine has no JDK installed (`java -version` fails). A JDK 25 is required before Phase 1.
+- Local JDK: **Eclipse Temurin 25.0.5+8 LTS** (installed 2026-11-20 via `brew install --cask temurin@25`, at `/Library/Java/JavaVirtualMachines/temurin-25.jdk`).
 
 Not checked: the IntelliJ ≥ 2025.3 mixin note, and the SDL3/`textInputManager` claims (those belong in API_NOTES.md after genSources).
+
+## Decisions confirmed by the human (2026-11-20)
+- Mod IDs: `ichunutil_port`, `hats_port`, `tabula_port`.
