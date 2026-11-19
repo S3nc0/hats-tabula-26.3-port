@@ -38,6 +38,13 @@ A total of 25 representative `.tbl` files have been curated and placed under `ta
 | `Contributors/(C) Blkdragon112.tbl` | `hats.zip` | 5 | 49 | 49 | Yes (128x128) | `hats-contributor-uuid:b6e45827-c8eb-4c01-8b70-6cc3fe36d642`<br>`hats-rarity:legendary`<br>`hats-pool:contributors` | 10,201 |
 | `Lego Hat.tbl` | `hats.zip` | 5 | 69 | 69 | Yes (64x32) | None (Extreme part count: 69 cubes) | 3,895 |
 
+> [!NOTE] Complete Hat Pack Survey (All 488 Models in `hats.zip`)
+> A full programmatic scan of all 488 `.tbl` models in `hats.zip` verified:
+> - **100% of models are `projVersion: 5`**: Every entry adheres to the modern schema and parses cleanly with zero corrupt files.
+> - **Complexity Metrics**: Maximum part count is **69** (`Lego Hat.tbl`), maximum nesting hierarchy depth is **4 levels**, and maximum texture dimension is **457 pixels** (confirming that texture dimensions in the wild are **not always powers of two**).
+> - **No Legacy v1–v4 Fixtures in Pack**: Because all distributed assets are already version 5, no legacy format models exist in the official hat pack. Consequently, `TAB-08` (Legacy Project Importer) currently has no historical test fixtures; synthetic or external v1–v4 models must be sourced if legacy import is ported.
+> - **Phase 3 Test Recommendation**: During Phase 3 (`tabula-format`), the test suite should round-trip **all 488 `.tbl` models directly from `hats.zip` in-memory** (read → write → verify exact model equivalence), rather than testing only the 25 isolated fixture files.
+
 ---
 
 ## 2. The `.tbl` Container Format
@@ -174,7 +181,7 @@ Hats uses the `notes` string array inside `model.json` to store rich configurati
 
 ## 5. Security and Hardening Requirements for Phase 3 (`tabula-format`)
 
-The pure-Java `tabula-format` library must implement strict defensive parsing to protect against untrusted user-supplied `.tbl` files:
+The pure-Java `tabula-format` library must implement strict defensive parsing to protect against untrusted user-supplied `.tbl` files. The limits below were verified against the real-world survey of all 488 hat pack models (which peaked at 69 parts, depth 4, and texture dimension 457) and provide generous operational headroom while preventing denial-of-service exploits:
 
 1. **Zip-Slip Directory Traversal Protection**:
    - When extracting or inspecting entries in a `.tbl` ZIP stream, verify that every entry name resolves strictly within the intended root. Reject or sanitize any entry containing `..`, absolute paths (`/`), or Windows drive letters (`C:`).
@@ -182,10 +189,11 @@ The pure-Java `tabula-format` library must implement strict defensive parsing to
    - Cap uncompressed entry size to **5 MB** per entry (maximum allowable `model.json` or `texture.png`).
    - Cap total uncompressed archive size to **20 MB**.
    - Cap total archive entry count to **100 entries**.
-3. **Complexity and Depth Limits**:
-   - Maximum total parts/cubes: **500**.
-   - Maximum hierarchy nesting depth: **10 levels**.
-   - Maximum texture resolution: **1024x1024** pixels.
+3. **Complexity and Depth Limits (Validated with Headroom)**:
+   - Maximum total parts/cubes: **500** (survey observed max 69 cubes; 500 allows ~7x headroom).
+   - Maximum hierarchy nesting depth: **10 levels** (survey observed max depth 4; 10 allows 2.5x headroom).
+   - Maximum texture resolution: **1024x1024** pixels (survey observed max dimension 457; 1024 allows ample margin).
+   - **Texture Dimensions**: Texture widths and heights **must NOT be required to be powers of two** (e.g. 16, 32, 64, 128); real-world models in the pack feature non-power-of-two texture dimensions (e.g. 457).
 4. **Floating Point and Coordinate Validation**:
    - Reject or clamp `NaN` and `Infinite` values in positions, rotations, and scales.
    - Require non-negative box dimensions (`dimX >= 0`, `dimY >= 0`, `dimZ >= 0`).

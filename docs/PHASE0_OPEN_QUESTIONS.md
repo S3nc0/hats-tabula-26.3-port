@@ -38,7 +38,7 @@ Attempting to access a live entity during draw submission, or retaining referenc
 1. **Source Search Target**: Once `genSources` completes, search decompiled sources for:
    - `LivingEntityRenderer.extractRenderState`
    - `LivingEntityRenderState`
-   - `net.minecraft.client.renderer.entity.layers.RenderLayer` (or `FeatureRenderer`)
+   - `net.minecraft.client.renderer.entity.layers.RenderLayer` (vanilla Mojang name; formerly `FeatureRenderer` in Yarn)
 2. **Render State Extension**:
    - Create a duck-typing interface: `HatsRenderStateAccess` containing getters and setters for:
      - `String hatName`
@@ -53,7 +53,7 @@ Attempting to access a live entity during draw submission, or retaining referenc
 4. **Submission Hook**:
    - In `LayerHat.render(PoseStack, MultiBufferSource, int, S, float, float)`, read state exclusively from `HatsRenderStateAccess`. Never reference entity instances.
 5. **Feature Layer Registration**:
-   - Search Fabric API sources jar for `LivingEntityFeatureRendererRegistrationCallback`. Verify its registration signature and attach `LayerHat` to all registered living entity renderers.
+   - Search Fabric API sources jar for `LivingEntityFeatureRendererRegistrationCallback` (note: callback name may have changed in Mojang-named Fabric API; verify in Phase 1). Verify its registration signature and attach `LayerHat` to all registered living entity renderers.
 
 ---
 
@@ -122,6 +122,7 @@ In 26.3 Fabric:
    - Include a `dataVersion` integer field. If an older save or default value is encountered, decode with safe defaults instead of failing.
 4. **Registration**:
    ```java
+   // Note: ResourceLocation was reportedly renamed Identifier in recent versions; UNVERIFIED, check in genSources
    public static final AttachmentType<EntityHatAttachment> HAT_ATTACHMENT =
        AttachmentRegistry.createDefaulted(
            ResourceLocation.fromNamespaceAndPath("hats", "hat_data"),
