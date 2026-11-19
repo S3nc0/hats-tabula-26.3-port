@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "hats_port",
+  "version": "${version}",
+  "name": "Hats (26.3 Port)",
+  "description": "Unofficial 26.3 Fabric port of Hats",
+  "authors": [
+    "iChun (original author)",
+    "Port contributors"
+  ],
+  "license": "LGPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ichunport.hats.HatsMod"
+    ],
+    "client": [
+      "ichunport.hats.client.HatsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "ichunutil_port": "*"
+  }
+}

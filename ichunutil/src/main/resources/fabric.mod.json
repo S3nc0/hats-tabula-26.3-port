@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "ichunutil_port",
+  "version": "${version}",
+  "name": "iChunUtil (26.3 Port)",
+  "description": "Unofficial 26.3 Fabric port of iChunUtil",
+  "authors": [
+    "iChun (original author)",
+    "Port contributors"
+  ],
+  "license": "LGPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ichunport.ichunutil.IChunUtilMod"
+    ],
+    "client": [
+      "ichunport.ichunutil.client.IChunUtilClient"
+    ]
+  },
+  "mixins": [
+    "ichunutil_port.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

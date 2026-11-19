@@ -1,0 +1,41 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    implementation project(':ichunutil')
+    implementation project(':tabula-format')
+    include project(':tabula-format')
+
+    localRuntime project(':tabula')
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        "hats_port" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+        "ichunutil_port" {
+            sourceSet 'main', project(':ichunutil')
+            sourceSet 'client', project(':ichunutil')
+        }
+        "tabula_port" {
+            sourceSet 'main', project(':tabula')
+            sourceSet 'client', project(':tabula')
+        }
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
