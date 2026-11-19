@@ -65,9 +65,23 @@ class ConfigSystemTest
         @Prop(comment = "Integer list setting")
         public List<Integer> weights = new ArrayList<>(List.of(10, 20, 30));
 
+        private final transient boolean subfolder;
+
         public SampleConfig()
         {
+            this(false);
+        }
+
+        public SampleConfig(boolean subfolder)
+        {
             super("sample_test.toml");
+            this.subfolder = subfolder;
+        }
+
+        @Override
+        public boolean addToSubfolder()
+        {
+            return subfolder;
         }
 
         @NotNull
@@ -289,5 +303,129 @@ class ConfigSystemTest
         assertEquals(-10, reloaded.boundedInt);
         assertEquals(0, reloaded.intBoolProp);
         assertEquals(0.0D, reloaded.probability, 1e-9);
+    }
+
+    @Test
+    void testSyncTwiceThenRestorePreservesLocalValues()
+    {
+        SampleConfig localCfg = new SampleConfig();
+        localCfg.compile();
+        localCfg.boundedInt = 15;
+        localCfg.choice = "ALPHA";
+        localCfg.mode = SampleMode.FANCY;
+
+        SampleConfig serverSyncA = new SampleConfig();
+        serverSyncA.compile();
+        serverSyncA.boundedInt = 30;
+        serverSyncA.choice = "BETA";
+        serverSyncA.mode = SampleMode.FAST;
+
+        SampleConfig serverSyncB = new SampleConfig();
+        serverSyncB.compile();
+        serverSyncB.boundedInt = 45;
+        serverSyncB.choice = "GAMMA";
+        serverSyncB.mode = SampleMode.FALLBACK;
+
+        // First sync (A)
+        localCfg.applySynced(serverSyncA.serializeSynced());
+        assertEquals(30, localCfg.boundedInt);
+        assertEquals("BETA", localCfg.choice);
+        assertEquals(SampleMode.FAST, localCfg.mode);
+
+        // Second sync in same session (B) must not overwrite pre-sync cache
+        localCfg.applySynced(serverSyncB.serializeSynced());
+        assertEquals(45, localCfg.boundedInt);
+        assertEquals("GAMMA", localCfg.choice);
+        assertEquals(SampleMode.FALLBACK, localCfg.mode);
+
+        // Disconnecting restores original local values (15, ALPHA, FANCY), not sync A
+        localCfg.restoreFromCache();
+        assertEquals(15, localCfg.boundedInt);
+        assertEquals("ALPHA", localCfg.choice);
+        assertEquals(SampleMode.FANCY, localCfg.mode);
+    }
+
+    @Test
+    void testRestoreWithNoCacheLeavesValuesUnchanged()
+    {
+        SampleConfig localCfg = new SampleConfig();
+        localCfg.compile();
+        localCfg.boundedInt = 27;
+        localCfg.choice = "BETA";
+        localCfg.enabled = false;
+
+        // Disconnecting from singleplayer or unmodded server when no sync occurred
+        localCfg.restoreFromCache();
+
+        assertEquals(27, localCfg.boundedInt);
+        assertEquals("BETA", localCfg.choice);
+        assertFalse(localCfg.enabled);
+    }
+
+    @Test
+    void testApplyRestoreApplyRestoreCycles()
+    {
+        SampleConfig localCfg = new SampleConfig();
+        localCfg.compile();
+        localCfg.boundedInt = 12;
+        localCfg.choice = "ALPHA";
+
+        SampleConfig serverOne = new SampleConfig();
+        serverOne.compile();
+        serverOne.boundedInt = 33;
+        serverOne.choice = "BETA";
+
+        // Cycle 1: apply -> restore
+        localCfg.applySynced(serverOne.serializeSynced());
+        assertEquals(33, localCfg.boundedInt);
+        assertEquals("BETA", localCfg.choice);
+
+        localCfg.restoreFromCache();
+        assertEquals(12, localCfg.boundedInt);
+        assertEquals("ALPHA", localCfg.choice);
+
+        // User changes local value between sessions
+        localCfg.boundedInt = 18;
+        localCfg.choice = "GAMMA";
+
+        SampleConfig serverTwo = new SampleConfig();
+        serverTwo.compile();
+        serverTwo.boundedInt = 49;
+        serverTwo.choice = "BETA";
+
+        // Cycle 2: apply -> restore must snapshot the new local state (18, GAMMA)
+        localCfg.applySynced(serverTwo.serializeSynced());
+        assertEquals(49, localCfg.boundedInt);
+        assertEquals("BETA", localCfg.choice);
+
+        localCfg.restoreFromCache();
+        assertEquals(18, localCfg.boundedInt);
+        assertEquals("GAMMA", localCfg.choice);
+    }
+
+    @Test
+    void testSubfolderConfigHotReloadOnFileChanged() throws IOException
+    {
+        SampleConfig cfg = ConfigHandler.registerConfig(new SampleConfig(true));
+        assertEquals("ichunutil_port/sample_test.toml", cfg.getFileName());
+
+        Path expectedPath = tempDir.resolve("ichunutil_port").resolve("sample_test.toml");
+        assertTrue(Files.exists(expectedPath), "Subfolder config file should be created in <configDir>/<modId>/");
+        assertEquals(20, cfg.boundedInt);
+        assertEquals("ALPHA", cfg.choice);
+
+        // Modify the file on disk
+        String updatedContent = Files.readString(expectedPath, StandardCharsets.UTF_8)
+            .replace("boundedInt = 20", "boundedInt = 37")
+            .replace("choice = \"ALPHA\"", "choice = \"GAMMA\"");
+        Files.writeString(expectedPath, updatedContent, StandardCharsets.UTF_8);
+
+        // Simulate WatchServiceThread reporting bare filename resolved against watchDir
+        Path watchDir = expectedPath.getParent();
+        Path bareFileName = expectedPath.getFileName();
+        ConfigHandler.onFileChanged(watchDir.resolve(bareFileName.toString()));
+
+        assertEquals(37, cfg.boundedInt, "Subfolder config should hot-reload updated boundedInt");
+        assertEquals("GAMMA", cfg.choice, "Subfolder config should hot-reload updated choice");
     }
 }

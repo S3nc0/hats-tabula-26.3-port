@@ -363,20 +363,19 @@ public abstract class ConfigBase
 
     public void restoreFromCache()
     {
-        if(fieldCache != null)
+        if(fieldCache == null)
         {
-            try
-            {
-                ConfigToToml.readTomlFromString(this, fieldCache, true);
-            }
-            catch(IllegalAccessException | IllegalStateException e)
-            {
-                LOGGER.error("Error restoring config {} after disconnecting from server.", fileName, e);
-            }
+            LOGGER.debug("No cached state to restore for config {}.", getFileName());
+            return;
         }
-        else
+        try
         {
-            LOGGER.error("Trying to restore from cache for config {} with no cache!", fileName);
+            ConfigToToml.readTomlFromString(this, fieldCache, true);
+            fieldCache = null;
+        }
+        catch(IllegalAccessException | IllegalStateException e)
+        {
+            LOGGER.error("Error restoring config {} after disconnecting from server.", getFileName(), e);
         }
     }
 
@@ -393,14 +392,17 @@ public abstract class ConfigBase
         {
             return;
         }
-        cache();
+        if(fieldCache == null)
+        {
+            cache();
+        }
         try
         {
             ConfigToToml.readTomlFromString(this, new String(payload, StandardCharsets.UTF_8), true);
         }
         catch(IllegalAccessException | IllegalStateException e)
         {
-            LOGGER.warn("Error applying synced server config {}; restoring defaults.", fileName, e);
+            LOGGER.warn("Error applying synced server config {}; restoring defaults.", getFileName(), e);
             resetToDefaults();
         }
     }
