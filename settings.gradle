@@ -1,0 +1,17 @@
+pluginManagement {
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'minecraft-hats-26.3-fabric'
+
+include 'tabula-format'
+include 'ichunutil'
+include 'hats'
+include 'tabula'
