@@ -47,6 +47,23 @@ This document records build system mechanics and verified 26.3 / Fabric API symb
 | `InputConstants` (Mouse buttons) | `MOUSE_BUTTON_LEFT = 1; MOUSE_BUTTON_MIDDLE = 2; MOUSE_BUTTON_RIGHT = 3;` (1-indexed) | `InputConstants.java` | 2026-11-20 |
 | `LivingEntityRenderLayerRegistrationCallback` | `void registerLayers(EntityType<? extends LivingEntity> entityType, LivingEntityRenderer<?, ?, ?> entityRenderer, RegistrationHelper registrationHelper, EntityRendererProvider.Context context)` | `fabric-rendering-v1-...-sources.jar!LivingEntityRenderLayerRegistrationCallback.java` | 2026-11-20 |
 | `KeyMappingHelper` | `public static KeyMapping registerKeyMapping(KeyMapping keyMapping)` | `fabric-key-mapping-api-v1-...-sources.jar!KeyMappingHelper.java` | 2026-11-20 |
-| `PayloadTypeRegistry` | `public static PayloadTypeRegistry<RegistryFriendlyByteBuf> playC2S()` / `playS2C()` | `fabric-networking-api-v1-...-sources.jar!PayloadTypeRegistry.java` | 2026-11-20 |
+| `PayloadTypeRegistry` | **CORRECTED by Opus 2026-11-20:** `static PayloadTypeRegistry<RegistryFriendlyByteBuf> serverboundPlay()` / `clientboundPlay()` (no `playC2S`/`playS2C` exists in 26.3). Instance method: `<T extends CustomPacketPayload> TypeAndCodec<? super B, T> register(CustomPacketPayload.Type<T>, StreamCodec<? super B, T>)` | `fabric-networking-api-v1-...-sources.jar!PayloadTypeRegistry.java` | 2026-11-20 |
 | `ServerPlayNetworking` | `public static <T extends CustomPacketPayload> void registerGlobalReceiver(CustomPacketPayload.Type<T> type, PlayPayloadHandler<T> handler)` | `fabric-networking-api-v1-...-sources.jar!ServerPlayNetworking.java` | 2026-11-20 |
 | `AttachmentRegistry` | `public static <T> AttachmentType<T> createPersistent(Identifier id, Codec<T> codec)` | `fabric-data-attachment-api-v1-...-sources.jar!AttachmentRegistry.java` | 2026-11-20 |
+
+### Networking (added by Opus, P2-core, 2026-11-20)
+| Symbol | Exact signature | Source file | Date |
+|---|---|---|---|
+| `ServerPlayNetworking.PlayPayloadHandler` | `void receive(T payload, Context context)`; Javadoc: "called on the server thread" | fabric-networking-api-v1 6.4.1 `ServerPlayNetworking.java` | 2026-11-20 |
+| `ServerPlayNetworking.Context` | `MinecraftServer server()`, `ServerPlayer player()`, `PacketSender responseSender()` | same | 2026-11-20 |
+| `ServerPlayNetworking.send` / `canSend` | `static void send(ServerPlayer, CustomPacketPayload)`; `static boolean canSend(ServerPlayer, CustomPacketPayload.Type<?>)` | same | 2026-11-20 |
+| `ClientPlayNetworking` | `static boolean registerGlobalReceiver(Type<T>, PlayPayloadHandler<T>)` (render thread), `static void send(CustomPacketPayload)`, `static boolean canSend(Type<?>)`; `Context.client()`, `Context.player()` → `LocalPlayer` | `ClientPlayNetworking.java` | 2026-11-20 |
+| `PayloadTypeRegistry.registerLarge` | `registerLarge(Type<T>, StreamCodec<? super B,T>, int maxPacketSize)`: auto-splitting; **set the smallest limit** (memory DoS) | `PayloadTypeRegistry.java` | 2026-11-20 |
+| Codec decode thread | the `decodePredicate` doc says decoding runs on the **netty thread**, so codecs must do bounded reads only | `PayloadTypeRegistry.java` | 2026-11-20 |
+| `PlayerLookup` | `all(MinecraftServer)`, `tracking(Entity)`, `around(ServerLevel, Vec3, double)` → `Collection<ServerPlayer>` | `PlayerLookup.java` | 2026-11-20 |
+| `ServerPlayConnectionEvents.DISCONNECT` | `void onPlayDisconnect(ServerGamePacketListenerImpl listener, MinecraftServer server)`; `listener.player` is a public field | `ServerPlayConnectionEvents.java`, MC `ServerGamePacketListenerImpl.java:242` | 2026-11-20 |
+| `CustomPacketPayload.Type` | `record Type<T>(Identifier id)`; also `static <T> Type<T> createType(String id)` | MC `CustomPacketPayload.java` | 2026-11-20 |
+| `Identifier` | `final class net.minecraft.resources.Identifier`; `static fromNamespaceAndPath(String,String)`, `static parse(String)`. **`ResourceLocation` does not exist in 26.3.** | MC `Identifier.java` | 2026-11-20 |
+| `ByteBufCodecs` | `static StreamCodec<ByteBuf,String> stringUtf8(int max)`, `static StreamCodec<ByteBuf,byte[]> byteArray(int max)` | MC `ByteBufCodecs.java` | 2026-11-20 |
+| `StreamCodec` | `static of(StreamEncoder, StreamDecoder)`, `ofMember(...)`, `unit(V)` | MC `StreamCodec.java` | 2026-11-20 |
+| `Player.getGameProfile().name()` | `GameProfile` is a record in 26.3 (`name()`, not `getName()`) | MC `Player.java:1267,1673` | 2026-11-20 |

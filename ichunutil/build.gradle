@@ -19,9 +19,21 @@ loom {
 }
 
 processResources {
-    inputs.property "version", project.version
+    // Capture at configuration time: reading Task.project during execution is deprecated (fails in Gradle 10).
+    def modVersion = project.version.toString()
+    inputs.property "version", modVersion
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand "version": modVersion
     }
+}
+
+dependencies {
+    testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
 }
