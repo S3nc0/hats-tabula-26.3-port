@@ -38,6 +38,7 @@ public final class Networking
             return;
         }
         initialised = true;
+        ConfigSyncNetworking.init();
         ServerPlayConnectionEvents.DISCONNECT.register((listener, server) -> {
             for(RateLimiter limiter : LIMITERS)
             {

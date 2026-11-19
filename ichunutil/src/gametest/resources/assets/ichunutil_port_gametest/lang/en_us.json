@@ -1,0 +1,4 @@
+{
+  "config.ichunutil_port_gametest.prop.syncedValue.name": "Synced Value",
+  "config.ichunutil_port_gametest.prop.syncedValue.desc": "Gametest-only SERVER config value."
+}
