@@ -1,0 +1,14 @@
+{
+  "config.hats_port.cat.hatRandomisation.name": "Hat Randomisation",
+  "config.hats_port.cat.hatRandomisation.desc": "Options for the randomisation of hats.",
+  "config.hats_port.cat.gameplay.name": "Gameplay",
+  "config.hats_port.cat.gameplay.desc": "These configs affect the gameplay while using the mod.",
+  "config.hats_port.prop.hatChance.name": "Hat Spawn Chance",
+  "config.hats_port.prop.hatChance.desc": "Spawn chance for entities which support hats.",
+  "config.hats_port.prop.bossHatChanceBonus.name": "Boss Hat Spawn Chance Bonus",
+  "config.hats_port.prop.bossHatChanceBonus.desc": "The bonus spawn chance of a boss to spawn a hat, in addition to the hatChance config.",
+  "config.hats_port.prop.maxHatRenders.name": "Max Hat Renders",
+  "config.hats_port.prop.maxHatRenders.desc": "Maximum number of hats to render in one frame.",
+  "config.hats_port.prop.enableCreativeModeHatHunting.name": "Enable Creative Mode Hat Hunting",
+  "config.hats_port.prop.enableCreativeModeHatHunting.desc": "By default, Creative Mode players have access to all hats. Turning this on forces them to hunt for hats as if they were in Survival/Adventure."
+}

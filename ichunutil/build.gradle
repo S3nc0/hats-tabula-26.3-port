@@ -6,6 +6,17 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    compileOnly 'com.google.errorprone:error_prone_annotations:2.48.0'
+
+    testCompileOnly 'com.google.errorprone:error_prone_annotations:2.48.0'
+    testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
 }
 
 loom {
@@ -38,14 +49,4 @@ processResources {
     filesMatching("fabric.mod.json") {
         expand "version": modVersion
     }
-}
-
-dependencies {
-    testImplementation platform("org.junit:junit-bom:${project.junit_version}")
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
-
-test {
-    useJUnitPlatform()
 }

@@ -79,3 +79,27 @@ This document records build system mechanics and verified 26.3 / Fabric API symb
 | `Gui.screen()` | current screen (replaces `Minecraft.screen` field access) | `FabricClientGameTestRunner.java:117` |
 | `TextInputManager` | private `textInputEnabled`, no getter; the test reads it reflectively | `com/mojang/blaze3d/platform/TextInputManager.java:11` |
 | `GuiGraphicsExtractor.text(..., int color, ...)` | skipped when `ARGB.alpha(color) == 0` | `GuiGraphicsExtractor.java:266` |
+
+| `FabricLoader.getInstance` | `static FabricLoader getInstance()` | `fabric-loader-0.20.1-sources.jar!net/fabricmc/loader/api/FabricLoader.java` | 2026-11-20 |
+| `FabricLoader.getConfigDir` | `Path getConfigDir()` | `fabric-loader-0.20.1-sources.jar!net/fabricmc/loader/api/FabricLoader.java` | 2026-11-20 |
+| `FabricLoader.getEnvironmentType` | `EnvType getEnvironmentType()` | `fabric-loader-0.20.1-sources.jar!net/fabricmc/loader/api/FabricLoader.java` | 2026-11-20 |
+| `FabricLoader.isDevelopmentEnvironment` | `boolean isDevelopmentEnvironment()` | `fabric-loader-0.20.1-sources.jar!net/fabricmc/loader/api/FabricLoader.java` | 2026-11-20 |
+| `EnvType` | `public enum EnvType { CLIENT, SERVER }` | `fabric-loader-0.20.1-sources.jar!net/fabricmc/api/EnvType.java` | 2026-11-20 |
+| `ModInitializer` | `public interface ModInitializer { void onInitialize(); }` | `fabric-loader-0.20.1-sources.jar!net/fabricmc/api/ModInitializer.java` | 2026-11-20 |
+| `ClientModInitializer` | `public interface ClientModInitializer { void onInitializeClient(); }` | `fabric-loader-0.20.1-sources.jar!net/fabricmc/api/ClientModInitializer.java` | 2026-11-20 |
+| `ServerLifecycleEvents.SERVER_STARTING` | `Event<ServerStarting> SERVER_STARTING` (`void onServerStarting(MinecraftServer server)`) | `fabric-lifecycle-events-v1-...-sources.jar!net/fabricmc/fabric/api/event/lifecycle/v1/ServerLifecycleEvents.java` | 2026-11-20 |
+| `ServerLifecycleEvents.SERVER_STOPPING` | `Event<ServerStopping> SERVER_STOPPING` (`void onServerStopping(MinecraftServer server)`) | `fabric-lifecycle-events-v1-...-sources.jar!net/fabricmc/fabric/api/event/lifecycle/v1/ServerLifecycleEvents.java` | 2026-11-20 |
+| `ServerPlayConnectionEvents.JOIN` | `Event<Join> JOIN` (`void onPlayReady(ServerGamePacketListenerImpl handler, PacketSender sender, MinecraftServer server)`) | `fabric-networking-api-v1-...-sources.jar!net/fabricmc/fabric/api/networking/v1/ServerPlayConnectionEvents.java` | 2026-11-20 |
+| `ClientPlayConnectionEvents.DISCONNECT` | `Event<Disconnect> DISCONNECT` (`void onPlayDisconnect(ClientPacketListener handler, Minecraft client)`) | `fabric-networking-api-v1-...-sources.jar!net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents.java` | 2026-11-20 |
+| `PacketSender` | `public interface PacketSender` | `fabric-networking-api-v1-...-sources.jar!net/fabricmc/fabric/api/networking/v1/PacketSender.java` | 2026-11-20 |
+| `CommandRegistrationCallback.EVENT` | `Event<CommandRegistrationCallback> EVENT` (`void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext registryAccess, Commands.CommandSelection environment)`) | `fabric-command-api-v2-...-sources.jar!net/fabricmc/fabric/api/command/v2/CommandRegistrationCallback.java` | 2026-11-20 |
+| `FakePlayer` | `public class FakePlayer extends ServerPlayer` | `fabric-entity-events-v1-...-sources.jar!net/fabricmc/fabric/api/entity/FakePlayer.java` | 2026-11-20 |
+| `Util.make` | `public static <T> T make(final T value, final Consumer<? super T> consumer)` | `minecraft-common-...-sources.jar!net/minecraft/util/Util.java` | 2026-11-20 |
+| `ChatFormatting` | `public enum ChatFormatting` (`ChatFormatting.RED`, `ChatFormatting.values()`) | `minecraft-common-...-sources.jar!net/minecraft/ChatFormatting.java` | 2026-11-20 |
+| `Language` | `public abstract class Language` (`public static Language getInstance()`, `public abstract String getOrDefault(final String elementId)`) | `minecraft-common-...-sources.jar!net/minecraft/locale/Language.java` | 2026-11-20 |
+| `MinecraftServer` | `public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTask> implements ServerInfo, CommandSource, ChunkIOErrorReporter` | `minecraft-common-...-sources.jar!net/minecraft/server/MinecraftServer.java` | 2026-11-20 |
+| `ServerPlayer` | `public class ServerPlayer extends Player` (`public ServerPlayer connection`, etc.) | `minecraft-common-...-sources.jar!net/minecraft/server/level/ServerPlayer.java` | 2026-11-20 |
+| `ServerGamePacketListenerImpl.getPlayer` | `public ServerPlayer getPlayer()` | `minecraft-common-...-sources.jar!net/minecraft/server/network/ServerGamePacketListenerImpl.java` | 2026-11-20 |
+| `Entity.getDisplayName` | `public Component getDisplayName()` | `minecraft-common-...-sources.jar!net/minecraft/world/entity/Entity.java` | 2026-11-20 |
+| `CommandSourceStack` | `public class CommandSourceStack implements SharedSuggestionProvider, ExecutionCommandSource<CommandSourceStack>` | `minecraft-common-...-sources.jar!net/minecraft/commands/CommandSourceStack.java` | 2026-11-20 |
+
