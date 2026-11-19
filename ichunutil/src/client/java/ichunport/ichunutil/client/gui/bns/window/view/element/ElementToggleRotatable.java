@@ -1,5 +1,6 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import ichunport.ichunutil.client.render.RenderHelper;
 import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Theme;
@@ -45,11 +46,11 @@ public class ElementToggleRotatable extends ElementToggleAbstract<ElementToggleR
             //draw the text
             if(renderMinecraftStyle() > 0)
             {
-                graphics.text(getFontRenderer(), s, 0, 0, getMinecraftFontColour(), true);
+                graphics.text(getFontRenderer(), s, 0, 0, RenderHelper.textColour(getMinecraftFontColour()), true);
             }
             else
             {
-                graphics.text(getFontRenderer(), s, 0, 0, Theme.getAsHex(toggleState ? getTheme().font : getTheme().fontDim), false);
+                graphics.text(getFontRenderer(), s, 0, 0, RenderHelper.textColour(Theme.getAsHex(toggleState ? getTheme().font : getTheme().fontDim)), false);
             }
 
             stack.popMatrix();

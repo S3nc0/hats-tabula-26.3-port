@@ -1,5 +1,6 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import ichunport.ichunutil.client.gui.bns.BnsText;
 
 import ichunport.ichunutil.client.gui.bns.BnsSettings;
@@ -243,7 +244,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         if(isMouseOver(mouseX, mouseY)) // check for if we can drag or nah
         {
             boolean hasElement = defaultMouseClicked(event, doubleClick); //this calls setDragging();
-            if(dragHandler != null && button == 0)
+            if(dragHandler != null && button == InputConstants.MOUSE_BUTTON_LEFT)
             {
                 if(hasElement) //we clicked an element. let's drag it
                 {
@@ -697,7 +698,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
             if(parent.getFocused() == this && isMouseOver(mouseX, mouseY))
             {
                 boolean oldSelected = selected;
-                if(button == 0)
+                if(button == InputConstants.MOUSE_BUTTON_LEFT)
                 {
                     selected = true;
 
@@ -714,7 +715,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
                         }
                     }
                 }
-                else if(button == 1) //RMB
+                else if(button == InputConstants.MOUSE_BUTTON_RIGHT) //RMB
                 {
                     if(rightClickConsumer != null)
                     {

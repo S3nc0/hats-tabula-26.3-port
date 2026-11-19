@@ -1,5 +1,6 @@
 package ichunport.ichunutil.client.gui.bns.window;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import ichunport.ichunutil.client.gui.bns.BnsSettings;
 
 import net.minecraft.client.input.MouseButtonEvent;
@@ -192,7 +193,7 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
         double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(isMouseOver(mouseX, mouseY)) //only return true if we're clicking on us
         {
-            if(button == 0 && (canDrag() || canDragResize())) //dragging
+            if(button == InputConstants.MOUSE_BUTTON_LEFT && (canDrag() || canDragResize())) //dragging
             {
                 boolean isDocked = parent.isDocked(this);
                 EdgeGrab grab = new EdgeGrab(

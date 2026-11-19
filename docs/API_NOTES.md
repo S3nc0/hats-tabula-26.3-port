@@ -67,3 +67,15 @@ This document records build system mechanics and verified 26.3 / Fabric API symb
 | `ByteBufCodecs` | `static StreamCodec<ByteBuf,String> stringUtf8(int max)`, `static StreamCodec<ByteBuf,byte[]> byteArray(int max)` | MC `ByteBufCodecs.java` | 2026-11-20 |
 | `StreamCodec` | `static of(StreamEncoder, StreamDecoder)`, `ofMember(...)`, `unit(V)` | MC `StreamCodec.java` | 2026-11-20 |
 | `Player.getGameProfile().name()` | `GameProfile` is a record in 26.3 (`name()`, not `getName()`) | MC `Player.java:1267,1673` | 2026-11-20 |
+
+## Client gametest (Opus, verified 2026-11-20 against fabric-client-gametest-api-v1 sources and Loom 1.19.4 bytecode)
+| Symbol | Signature / use | File |
+|---|---|---|
+| Loom `fabricApi.configureTests { }` | `GameTestSettings`: `createSourceSet`, `modId`, `enableGameTests`, `enableClientGameTests`, `eula`, `clearRunDirectory`, `username`. Adds source set `gametest` + task `runClientGameTest` (run dir `build/run/clientGameTest`) | `net/fabricmc/loom/api/fabricapi/GameTestSettings.class` |
+| `FabricClientGameTest` | `void runTest(ClientGameTestContext)`; entrypoint key `fabric-client-gametest`; starts on `TitleScreen` | `api/client/gametest/v1/FabricClientGameTest.java` |
+| `ClientGameTestContext` | `setScreen(Supplier<Screen>)`, `waitForScreen(Class)`, `waitTick(s)`, `computeOnClient(FailableFunction<Minecraft,T,E>)`, `runOnClient`, `takeScreenshot(String)`, `getInput()` | `context/ClientGameTestContext.java` |
+| `TestInput` | `setCursorPos(x,y)` in **window** units (MouseHandler.onMove), `pressMouse(int sdlButton)`, `pressKey(int)`, `typeChars(String)`, `scroll(double)` | `TestInput.java`, `impl/.../TestInputImpl.java:341` |
+| GUI → window units | `MouseHandler.getScaledXPos(window, x) = x * getGuiScaledWidth() / getScreenWidth()` | `MouseHandler.java:302` |
+| `Gui.screen()` | current screen (replaces `Minecraft.screen` field access) | `FabricClientGameTestRunner.java:117` |
+| `TextInputManager` | private `textInputEnabled`, no getter; the test reads it reflectively | `com/mojang/blaze3d/platform/TextInputManager.java:11` |
+| `GuiGraphicsExtractor.text(..., int color, ...)` | skipped when `ARGB.alpha(color) == 0` | `GuiGraphicsExtractor.java:266` |

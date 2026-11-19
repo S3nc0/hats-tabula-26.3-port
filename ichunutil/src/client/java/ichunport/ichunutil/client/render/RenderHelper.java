@@ -99,6 +99,15 @@ public final class RenderHelper
         pose.popMatrix();
     }
 
+    /**
+     * 26.3 skips text whose colour has alpha 0 (GuiGraphicsExtractor#text). The original passed plain RGB
+     * (e.g. 0xffffff), which older versions drew opaque. Keep that meaning: no alpha byte means opaque.
+     */
+    public static int textColour(int colour)
+    {
+        return (colour >>> 24) == 0 ? colour | 0xFF000000 : colour;
+    }
+
     public static int getRandomColourFromString(String s)
     {
         Random rand = new Random();

@@ -1,5 +1,6 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.input.MouseButtonEvent;
 
 import ichunport.ichunutil.client.gui.bns.Fragment;
@@ -165,7 +166,7 @@ public class ElementTextWrapper extends Element<Fragment<?>>
     @Override
     public void drawString(GuiGraphicsExtractor graphics, String s, float posX, float posY)
     {
-        graphics.text(getFontRenderer(), s, (int)posX, (int)posY, color != null ? color : (renderMinecraftStyle() > 0 ? getMinecraftFontColour() : Theme.getAsHex(getTheme().font)), renderMinecraftStyle() > 0);
+        graphics.text(getFontRenderer(), s, (int)posX, (int)posY, RenderHelper.textColour(color != null ? color : (renderMinecraftStyle() > 0 ? getMinecraftFontColour() : Theme.getAsHex(getTheme().font))), renderMinecraftStyle() > 0);
     }
 
     @Override

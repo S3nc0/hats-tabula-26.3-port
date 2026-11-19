@@ -23,35 +23,35 @@ public abstract class Fragment<P extends Rectangle>
 {
     //TODO convert these two to use TexDef - test with different resource packs
     private static final Identifier VANILLA_HORSE = Identifier.withDefaultNamespace("textures/gui/container/horse.png"); //
-    private static final Identifier HORSE = Identifier.fromNamespaceAndPath("ichunutil", "textures/gui/bns/vanilla/horse.png");
+    private static final Identifier HORSE = Identifier.fromNamespaceAndPath("ichunutil_port", "textures/gui/bns/vanilla/horse.png");
     public Identifier resourceHorse() { return renderMinecraftStyle() == 2 ? VANILLA_HORSE : HORSE; }
 
     private static final Identifier VANILLA_TAB_ITEMS = Identifier.withDefaultNamespace("textures/gui/container/creative_inventory/tab_items.png");
-    private static final Identifier TAB_ITEMS = Identifier.fromNamespaceAndPath("ichunutil", "textures/gui/bns/vanilla/tab_items.png");
+    private static final Identifier TAB_ITEMS = Identifier.fromNamespaceAndPath("ichunutil_port", "textures/gui/bns/vanilla/tab_items.png");
     public Identifier resourceTabItems() { return renderMinecraftStyle() == 2 ? VANILLA_TAB_ITEMS : TAB_ITEMS; }
 
     public static final TextureDefinition TEXDEF_SCROLLER = new TextureDefinition(12D, 15D, 0, 12, 0, 15, 2, 2, 2, 10, 2, 13);
     private static final Identifier VANILLA_SCROLLER = Identifier.withDefaultNamespace("textures/gui/sprites/container/creative_inventory/scroller.png");
-    private static final Identifier SCROLLER = Identifier.fromNamespaceAndPath("ichunutil", "textures/gui/bns/vanilla/scroller.png");
+    private static final Identifier SCROLLER = Identifier.fromNamespaceAndPath("ichunutil_port", "textures/gui/bns/vanilla/scroller.png");
     public Identifier resourceScroller() { return renderMinecraftStyle() == 2 ? VANILLA_SCROLLER : SCROLLER; }
 
     public static final TextureDefinition TEXDEF_UP = new TextureDefinition(32D, 32D, 3, 14, 3, 14, 0, 0, 3, 14, 3, 14);
     private static final Identifier VANILLA_UP = Identifier.withDefaultNamespace("textures/gui/sprites/server_list/move_up.png");
-    private static final Identifier UP = Identifier.fromNamespaceAndPath("ichunutil", "textures/gui/bns/vanilla/move_up.png");
+    private static final Identifier UP = Identifier.fromNamespaceAndPath("ichunutil_port", "textures/gui/bns/vanilla/move_up.png");
     public Identifier resourceUp() { return renderMinecraftStyle() == 2 ? VANILLA_UP : UP; }
 
     public static final TextureDefinition TEXDEF_DOWN = new TextureDefinition(32D, 32D, 3, 14, 18, 29, 0, 0, 3, 14, 18, 29);
     private static final Identifier VANILLA_DOWN = Identifier.withDefaultNamespace("textures/gui/sprites/server_list/move_down.png");
-    private static final Identifier DOWN = Identifier.fromNamespaceAndPath("ichunutil", "textures/gui/bns/vanilla/move_down.png");
+    private static final Identifier DOWN = Identifier.fromNamespaceAndPath("ichunutil_port", "textures/gui/bns/vanilla/move_down.png");
     public Identifier resourceDown() { return renderMinecraftStyle() == 2 ? VANILLA_DOWN : DOWN; }
 
     public static final TextureDefinition TEXDEF_BUTTON = new TextureDefinition(200D, 20D, 0, 200, 0, 20, 3, 3, 3, 197, 3, 17);
     private static final Identifier VANILLA_BUTTON = Identifier.withDefaultNamespace("textures/gui/sprites/widget/button.png");
     private static final Identifier VANILLA_BUTTON_DISABLED = Identifier.withDefaultNamespace("textures/gui/sprites/widget/button_disabled.png");
     private static final Identifier VANILLA_BUTTON_HIGHLIGHTED = Identifier.withDefaultNamespace("textures/gui/sprites/widget/button_highlighted.png");
-    private static final Identifier BUTTON = Identifier.fromNamespaceAndPath("ichunutil", "textures/gui/bns/vanilla/button.png");
-    private static final Identifier BUTTON_DISABLED = Identifier.fromNamespaceAndPath("ichunutil", "textures/gui/bns/vanilla/button_disabled.png");
-    private static final Identifier BUTTON_HIGHLIGHTED = Identifier.fromNamespaceAndPath("ichunutil", "textures/gui/bns/vanilla/button_highlighted.png");
+    private static final Identifier BUTTON = Identifier.fromNamespaceAndPath("ichunutil_port", "textures/gui/bns/vanilla/button.png");
+    private static final Identifier BUTTON_DISABLED = Identifier.fromNamespaceAndPath("ichunutil_port", "textures/gui/bns/vanilla/button_disabled.png");
+    private static final Identifier BUTTON_HIGHLIGHTED = Identifier.fromNamespaceAndPath("ichunutil_port", "textures/gui/bns/vanilla/button_highlighted.png");
     public Identifier resourceButton(Element.ButtonState state)
     {
         if(renderMinecraftStyle() == 1) // Vanilla style
@@ -249,7 +249,7 @@ public abstract class Fragment<P extends Rectangle>
 
     public void drawString(GuiGraphicsExtractor graphics, String s, float posX, float posY, int color)
     {
-        graphics.text(getFontRenderer(), s, (int)posX, (int)posY, color, renderMinecraftStyle() > 0);
+        graphics.text(getFontRenderer(), s, (int)posX, (int)posY, RenderHelper.textColour(color), renderMinecraftStyle() > 0);
     }
 
     public int getMinecraftFontColour()

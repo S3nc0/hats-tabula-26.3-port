@@ -1,5 +1,6 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import ichunport.ichunutil.client.render.RenderHelper;
 import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Theme;
@@ -82,7 +83,7 @@ public class ElementToggleAbstract<T extends ElementToggleAbstract<T>> extends E
             String s = reString(text, width - 4);
 
             //draw the text
-            graphics.text(getFontRenderer(), s, (int)(getLeft() + (this.width - getFontRenderer().width(s)) / 2F), (int)(getTop() + (height - getFontRenderer().lineHeight) / 2F + 1), (renderMinecraftStyle() > 0 ? getMinecraftFontColour() : Theme.getAsHex(toggleState ? getTheme().font : getTheme().fontDim)), renderMinecraftStyle() > 0);
+            graphics.text(getFontRenderer(), s, (int)(getLeft() + (this.width - getFontRenderer().width(s)) / 2F), (int)(getTop() + (height - getFontRenderer().lineHeight) / 2F + 1), RenderHelper.textColour(renderMinecraftStyle() > 0 ? getMinecraftFontColour() : Theme.getAsHex(toggleState ? getTheme().font : getTheme().fontDim)), renderMinecraftStyle() > 0);
         }
     }
 

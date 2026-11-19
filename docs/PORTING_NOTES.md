@@ -30,3 +30,11 @@
 
 ### Build note
 `-Xlint:all -Werror` fails as soon as code touches JOML (`[classfile] RuntimeVisibleTypeAnnotations ... ignored in version 46.0 class files`). That is a third-party jar artefact, so disable just that lint: `-Xlint:all,-classfile`.
+
+### Runtime findings from the BNS client gametest (2026-11-20)
+These compiled cleanly and only failed in-game. Check for them in every GUI port (Hats, Tabula).
+- **Raw mouse-button numbers.** `button == 0` (left) / `button == 1` (right) compile but are wrong under SDL3 (left = 1, right = 3), so every BNS left click was ignored. Fixed in `Window`, `ElementClickable`, `ElementList`. Grep for `button == [0-9]` after each mechanical pass.
+- **Text with no alpha byte is skipped.** `GuiGraphicsExtractor.text` returns early when `ARGB.alpha(color) == 0` (`GuiGraphicsExtractor.java:266`). The original passed plain RGB (`0xffffff`, `Theme.getAsHex`), so all BNS labels were invisible. Use `RenderHelper.textColour(rgb)` (adds 0xFF alpha only when the alpha byte is 0).
+
+### In-game GUI test
+`scripts/client-gametest.sh` runs Fabric client gametests (`fabric-client-gametest-api-v1`; Loom `fabricApi.configureTests`, source set `ichunutil/src/gametest`). `BnsClientGameTest` opens `WorkspaceBnsDemo` and drives it with simulated SDL input: click, type, backspace, validator, checkbox, wheel scroll, list selection, popup, Escape, plus SDL text-input start/stop checks. Screenshots: `ichunutil/build/run/clientGameTest/screenshots/`. It needs a display, so it is not in `ci.sh`.

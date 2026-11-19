@@ -18,6 +18,18 @@ loom {
     }
 }
 
+// Client gametests (the in-game BNS check). Loom adds a `gametest` source set and the `runClientGameTest` task.
+// They need a display, so they are run by hand (scripts/client-gametest.sh), not by `check`/CI.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "ichunutil_port_gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
 processResources {
     // Capture at configuration time: reading Task.project during execution is deprecated (fails in Gradle 10).
     def modVersion = project.version.toString()

@@ -1,5 +1,6 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.input.KeyEvent;
 
 import net.minecraft.client.input.MouseButtonEvent;
@@ -63,11 +64,11 @@ public abstract class ElementClickable<T extends ElementClickable<T>> extends El
         parent.setFocused(null); //we're a one time click, stop focusing on us
         if(!disabled && isMouseOver(mouseX, mouseY))
         {
-            if(button == 0) // lmb
+            if(button == InputConstants.MOUSE_BUTTON_LEFT) // lmb (26.3/SDL3: buttons are 1-based, use InputConstants)
             {
                 trigger(mouseX, mouseY);
             }
-            else if(rightClickCallback != null && button == 1)
+            else if(rightClickCallback != null && button == InputConstants.MOUSE_BUTTON_RIGHT)
             {
                 triggerRMB(mouseX, mouseY);
             }

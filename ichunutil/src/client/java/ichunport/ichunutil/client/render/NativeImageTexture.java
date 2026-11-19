@@ -26,6 +26,6 @@ public class NativeImageTexture extends DynamicTexture
     public static NativeImageTexture create(@NotNull NativeImage image)
     {
         //consider taking a "label" param for the Dynamic Texture
-        return new NativeImageTexture(Identifier.fromNamespaceAndPath("ichunutil", "native_image_" + Math.abs(image.hashCode())), image);
+        return new NativeImageTexture(Identifier.fromNamespaceAndPath("ichunutil_port", "native_image_" + Math.abs(image.hashCode())), image);
     }
 }
