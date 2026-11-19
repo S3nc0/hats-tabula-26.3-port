@@ -1,5 +1,6 @@
 package ichunport.ichunutil;
 
+import ichunport.ichunutil.common.config.ConfigHandler;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,5 +11,6 @@ public class IChunUtilMod implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("hello from ichunutil_port");
+        ConfigHandler.bootstrapServer();
     }
 }
