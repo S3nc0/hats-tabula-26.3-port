@@ -1,10 +1,11 @@
 package ichunport.ichunutil.client.gui.bns.window;
 
+import ichunport.ichunutil.client.gui.bns.BnsSettings;
+
 import net.minecraft.client.input.MouseButtonEvent;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
@@ -232,7 +233,7 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
                 int oriX = posX;
                 int oriY = posY;
                 pos(-10000, -10000);
-                WindowDock.DockInfo dockInfo = parent.getDockInfo(mouseX, mouseY, canDockStack());
+                WindowDock.DockInfo<W> dockInfo = parent.getDockInfo(mouseX, mouseY, canDockStack());
                 pos(oriX, oriY);
                 if(dockInfo != null)
                 {
@@ -373,8 +374,8 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
                     (!isDocked && !constraint.hasTop() || isDocked && (!constraint.hasTop() || parent.sameDockStack(this, constraint.get(Constraint.Property.Type.TOP).getReference()))) && isMouseBetween(mouseY, getTop(), getTop() + borderSize.get()),
                     (!isDocked && !constraint.hasBottom() || isDocked && (!constraint.hasBottom() || parent.sameDockStack(this, constraint.get(Constraint.Property.Type.BOTTOM).getReference()))) && isMouseBetween(mouseY, getBottom() - borderSize.get(), getBottom()),
                     (!isDocked || canBeUndocked()) && isMouseBetween(mouseY, getTop() + borderSize.get(), getTop() + titleSize.get()) && hasTitle(),
-                    (int)mouseX,
-                    (int)mouseY
+                    mouseX,
+                    mouseY
                 );
 
                 if(grab.isActive())
@@ -394,7 +395,7 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
         //render dock highlight
         renderDockHighlight(graphics, mouseX, mouseY, partialTick);
 
-        setScissor();
+        setScissor(graphics);
 
         //render our background
         renderBackground(graphics);
@@ -406,31 +407,31 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
         //render the current view
         currentView.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
-        endScissor();
+        endScissor(graphics);
     }
 
     public void renderBackground(GuiGraphicsExtractor graphics)
     {
         if(renderMinecraftStyle() > 0)
         {
-            PoseStack stack = graphics.pose();
+            Matrix3x2fStack stack = graphics.pose();
             //draw the corners
-            VertexConsumer vertexConsumer = RenderHelper.startDrawBatch(resourceHorse());
+            RenderHelper.Batch vertexConsumer = RenderHelper.startDrawBatch(graphics, resourceHorse());
 
             //fill space
-            RenderHelper.drawBatch(stack, vertexConsumer, getLeft() + 4, getTop() + 4, width - 8, height - 8, 0, 82D/256D, 166D/256D, 20D/256D, 68D/256D); //fill space
+            RenderHelper.drawBatch(vertexConsumer, getLeft() + 4, getTop() + 4, width - 8, height - 8, 0, 82D/256D, 166D/256D, 20D/256D, 68D/256D); //fill space
 
             //draw borders
-            RenderHelper.drawBatch(stack, vertexConsumer, getLeft(), getTop() + 4, 4, height - 8, 0, 0D/256D, 4D/256D, 4D/256D, 162D/256D); //left border
-            RenderHelper.drawBatch(stack, vertexConsumer, getLeft() + 4, getTop(), width - 8, 4, 0, 4D/256D, 172D/256D, 0D/256D, 4D/256D); //top border
-            RenderHelper.drawBatch(stack, vertexConsumer, getRight() - 4, getTop() + 4, 4, height - 8, 0, 172D/256D, 176D/256D, 4D/256D, 162D/256D); //right border
-            RenderHelper.drawBatch(stack, vertexConsumer, getLeft() + 4, getBottom() - 4, width - 8, 4, 0, 4D/256D, 172D/256D, 162D/256D, 166D/256D); //bottom border
+            RenderHelper.drawBatch(vertexConsumer, getLeft(), getTop() + 4, 4, height - 8, 0, 0D/256D, 4D/256D, 4D/256D, 162D/256D); //left border
+            RenderHelper.drawBatch(vertexConsumer, getLeft() + 4, getTop(), width - 8, 4, 0, 4D/256D, 172D/256D, 0D/256D, 4D/256D); //top border
+            RenderHelper.drawBatch(vertexConsumer, getRight() - 4, getTop() + 4, 4, height - 8, 0, 172D/256D, 176D/256D, 4D/256D, 162D/256D); //right border
+            RenderHelper.drawBatch(vertexConsumer, getLeft() + 4, getBottom() - 4, width - 8, 4, 0, 4D/256D, 172D/256D, 162D/256D, 166D/256D); //bottom border
 
             //draw corners
-            RenderHelper.drawBatch(stack, vertexConsumer, getLeft(), getTop(), 4, 4, 0, 0D/256D, 4D/256D, 0D/256D, 4D/256D); //top left
-            RenderHelper.drawBatch(stack, vertexConsumer, getRight() - 4, getTop(), 4, 4, 0, 172D/256D, 176D/256D, 0D/256D, 4D/256D); //top right
-            RenderHelper.drawBatch(stack, vertexConsumer, getLeft(), getBottom() - 4, 4, 4, 0, 0D/256D, 4D/256D, 162D/256D, 166D/256D); //bottom left
-            RenderHelper.drawBatch(stack, vertexConsumer, getRight() - 4, getBottom() - 4, 4, 4, 0, 172D/256D, 176D/256D, 162D/256D, 166D/256D); //bottom right
+            RenderHelper.drawBatch(vertexConsumer, getLeft(), getTop(), 4, 4, 0, 0D/256D, 4D/256D, 0D/256D, 4D/256D); //top left
+            RenderHelper.drawBatch(vertexConsumer, getRight() - 4, getTop(), 4, 4, 0, 172D/256D, 176D/256D, 0D/256D, 4D/256D); //top right
+            RenderHelper.drawBatch(vertexConsumer, getLeft(), getBottom() - 4, 4, 4, 0, 0D/256D, 4D/256D, 162D/256D, 166D/256D); //bottom left
+            RenderHelper.drawBatch(vertexConsumer, getRight() - 4, getBottom() - 4, 4, 4, 0, 172D/256D, 176D/256D, 162D/256D, 166D/256D); //bottom right
 
             RenderHelper.endDrawBatch();
         }
@@ -597,12 +598,6 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
     public boolean requireScissor()
     {
         return true;
-    }
-
-    @Override
-    public void resetScissorToParent()
-    {
-        endScissor();
     }
 
     @Override

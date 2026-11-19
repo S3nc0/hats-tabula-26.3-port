@@ -54,6 +54,7 @@ public class ContextMenuContext<I> implements IContextMenu<ContextMenuContext<I>
         return nameProvider != null ? nameProvider : IContextMenu.super.getNameProvider();
     }
 
+    @SuppressWarnings("unchecked") // Rectangle#getWorkspace is raw-generic in the original BNS design
     public void create(double mouseX, double mouseY)
     {
         WindowContextMenu.create(parent.getWorkspace(), this, mouseX + 10, mouseY + 10, (int)(parent.width * 0.8F), -20);

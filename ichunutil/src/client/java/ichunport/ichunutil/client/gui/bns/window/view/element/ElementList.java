@@ -1,10 +1,14 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import ichunport.ichunutil.client.gui.bns.BnsText;
+
+import ichunport.ichunutil.client.gui.bns.BnsSettings;
+
 import net.minecraft.client.input.KeyEvent;
 
 import net.minecraft.client.input.MouseButtonEvent;
 
-import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
@@ -14,11 +18,9 @@ import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
-import net.minecraft.client.gui.screens.Screen;
 import org.apache.logging.log4j.util.TriConsumer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -176,12 +178,12 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        PoseStack stack = graphics.pose();
+        Matrix3x2fStack stack = graphics.pose();
         if(renderBackground)
         {
             if(renderMinecraftStyle() > 0)
             {
-                cropAndStitch(resourceHorse(), stack, getLeft(), getTop(), width, height, 2, 79, 17, 90, 54, 256, 256);
+                cropAndStitch(resourceHorse(), graphics, getLeft(), getTop(), width, height, 2, 79, 17, 90, 54, 256, 256);
             }
             else
             {
@@ -192,7 +194,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
             }
         }
 
-        setScissor();
+        setScissor(graphics);
         items.forEach(item -> item.extractRenderState(graphics, mouseX, mouseY, partialTick));
 
         if(getFocused() instanceof Item)
@@ -200,7 +202,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
             ((Item<I>)getFocused()).extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
 
-        resetScissorToParent();
+        resetScissorToParent(graphics);
     }
 
     public Item<I> getItemAt(double mouseX, double mouseY)
@@ -240,12 +242,12 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         if(isMouseOver(mouseX, mouseY)) // check for if we can drag or nah
         {
-            boolean hasElement = defaultMouseClicked(mouseX, mouseY, button); //this calls setDragging();
+            boolean hasElement = defaultMouseClicked(event, doubleClick); //this calls setDragging();
             if(dragHandler != null && button == 0)
             {
                 if(hasElement) //we clicked an element. let's drag it
                 {
-                    pos = new MousePosItem((int)mouseX, (int)mouseY, getItemAt(mouseX, mouseY));
+                    pos = new MousePosItem<>((int)mouseX, (int)mouseY, getItemAt(mouseX, mouseY));
                 }
                 else if(getFocused() instanceof Fragment)
                 {
@@ -331,7 +333,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
             }
             else
             {
-                if(Screen.hasShiftDown())
+                if(Minecraft.getInstance().hasShiftDown())
                 {
                     if(scrollHori != null)
                     {
@@ -435,10 +437,9 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
     }
 
     @Override
-    public void setScissor()
+    public void setScissor(GuiGraphicsExtractor graphics)
     {
-        super.drawBatch();
-        RenderHelper.startGlScissor(getLeft() + 1, getTop() + 1, width - 2, height - 2);
+        RenderHelper.startGlScissor(graphics, getLeft() + 1, getTop() + 1, width - 2, height - 2);
     }
 
     @Override
@@ -586,7 +587,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         @Override
         public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
         {
-            PoseStack stack = graphics.pose();
+            Matrix3x2fStack stack = graphics.pose();
             if(shouldRender())
             {
                 boolean draggingUs = parent.isDragging() && parent.getFocused() == this && parent.pos != null;
@@ -600,10 +601,10 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
 
                 if(draggingUs)
                 {
-                    stack.pushPose();
+                    stack.pushMatrix();
                     double x = (mouseX - pos.x);
                     double y = (mouseY - pos.y);
-                    stack.translate(x, y, 0D);
+                    stack.translate((float)(x), (float)(y));
                 }
 
                 if(renderMinecraftStyle() > 0)
@@ -638,11 +639,11 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
 
                     if(canRearrange)
                     {
-                        cropAndStitch(resourceHorse(), stack, getLeft(), getTop(), width, height, 2, 79, 17, 90, 54, 256, 256);
+                        cropAndStitch(resourceHorse(), graphics, getLeft(), getTop(), width, height, 2, 79, 17, 90, 54, 256, 256);
                     }
                     else
                     {
-                        cropAndStitch(resourceHorse(), stack, getLeft(), getTop(), width, height, 2, 43, 141, 18, 18, 256, 256);
+                        cropAndStitch(resourceHorse(), graphics, getLeft(), getTop(), width, height, 2, 43, 141, 18, 18, 256, 256);
                     }
                 }
                 else
@@ -684,7 +685,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
 
                 if(draggingUs)
                 {
-                    stack.popPose();
+                    stack.popMatrix();
                 }
             }
         }
@@ -771,7 +772,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
                 boolean flag = super.keyPressed(event);
                 if(!flag)
                 {
-                    if(keyCode == GLFW.GLFW_KEY_UP || keyCode == GLFW.GLFW_KEY_LEFT)
+                    if(event.isUp() || event.isLeft())
                     {
                         for(int i = 0; i < parent.items.size(); i++)
                         {
@@ -780,7 +781,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
                             {
                                 if(i > 0)
                                 {
-                                    Item item1 = parent.items.get(i - 1);
+                                    Item<I> item1 = parent.items.get(i - 1);
                                     parent.setFocused(item1);
                                     boolean oldSelected = item1.selected;
                                     item1.selected = true;
@@ -793,7 +794,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
                             }
                         }
                     }
-                    else if(keyCode == GLFW.GLFW_KEY_DOWN || keyCode == GLFW.GLFW_KEY_RIGHT)
+                    else if(event.isDown() || event.isRight())
                     {
                         for(int i = 0; i < parent.items.size(); i++)
                         {
@@ -820,7 +821,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
             }
             else
             {
-                if((keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) && enterResponder != null)
+                if(event.isConfirmation() && enterResponder != null)
                 {
                     return enterResponder.apply(this);
                 }

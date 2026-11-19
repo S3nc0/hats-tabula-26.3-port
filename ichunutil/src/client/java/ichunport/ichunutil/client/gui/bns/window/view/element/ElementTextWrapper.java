@@ -1,5 +1,7 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Theme;
 import net.minecraft.client.Minecraft;
@@ -167,8 +169,9 @@ public class ElementTextWrapper extends Element<Fragment<?>>
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) //we can't click on this
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) //we can't click on this
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return false;
     }
 

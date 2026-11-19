@@ -3,9 +3,6 @@ package ichunport.ichunutil.client.gui.bns;
 import net.minecraft.client.input.MouseButtonEvent;
 
 import com.google.common.base.Splitter;
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
 import ichunport.ichunutil.client.gui.bns.window.Window;
 import ichunport.ichunutil.client.gui.bns.window.WindowDock;
@@ -24,23 +21,23 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.util.ARGB;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Matrix4f;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.cursor.CursorType;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @SuppressWarnings("unchecked")
 public abstract class Workspace<W extends Workspace<W>> extends Screen
     implements Rectangle
 {
-    public static final long CURSOR_ARROW = GLFW.glfwCreateStandardCursor(GLFW.GLFW_ARROW_CURSOR);
-    public static final long CURSOR_IBEAM = GLFW.glfwCreateStandardCursor(GLFW.GLFW_IBEAM_CURSOR);
-    public static final long CURSOR_CROSSHAIR = GLFW.glfwCreateStandardCursor(GLFW.GLFW_CROSSHAIR_CURSOR);
-    public static final long CURSOR_HAND = GLFW.glfwCreateStandardCursor(GLFW.GLFW_HAND_CURSOR);
-    public static final long CURSOR_HRESIZE = GLFW.glfwCreateStandardCursor(GLFW.GLFW_HRESIZE_CURSOR);
-    public static final long CURSOR_VRESIZE = GLFW.glfwCreateStandardCursor(GLFW.GLFW_VRESIZE_CURSOR);
+    // Port: GLFW cursors replaced by vanilla CursorTypes, requested once per frame via GuiGraphicsExtractor.
+    public static final CursorType CURSOR_ARROW = CursorTypes.ARROW;
+    public static final CursorType CURSOR_IBEAM = CursorTypes.IBEAM;
+    public static final CursorType CURSOR_CROSSHAIR = CursorTypes.CROSSHAIR;
+    public static final CursorType CURSOR_HAND = CursorTypes.POINTING_HAND;
+    public static final CursorType CURSOR_HRESIZE = CursorTypes.RESIZE_EW;
+    public static final CursorType CURSOR_VRESIZE = CursorTypes.RESIZE_NS;
 
     public static final String ELLIPSIS = "\u2026";//"…";
 
@@ -55,10 +52,11 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
     public Theme theme;
     public int renderMinecraftStyle;
 
-    public long cursorState;
+    public CursorType cursorState = CURSOR_ARROW;
 
     public ArrayList<Window<W,?>> windows = new ArrayList<>(); //0 = newest
 
+    @SuppressWarnings("this-escape") // the dock window needs its workspace; it only stores the reference here
     protected Workspace(Screen lastScreen, Component title)
     {
         super(title);
@@ -95,7 +93,7 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
             windows.forEach(Fragment::init);
         }
 
-        this.resize(this.minecraft, this.width, this.height); //This will resize the window in the event another screen returns to ours
+        this.resize(this.width, this.height); //This will resize the window in the event another screen returns to ours
     }
 
     public boolean hasInit()
@@ -104,16 +102,14 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
     }
 
     @Override
-    public void resize(Minecraft mc, int width, int height)
+    public void resize(int width, int height) // 26.3: Screen.resize(int, int); minecraft/font are final and set by Screen
     {
-        this.minecraft = mc;
-        this.font = mc.font;
         this.width = width;
         this.height = height;
         this.setFocused(null);
 
         //resize windows
-        windows.forEach(window -> window.resize(mc, width, height));
+        windows.forEach(window -> window.resize(this.minecraft, width, height));
     }
 
     @Override
@@ -121,14 +117,16 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
     {
         //This is closed when the UI is asked to close itself.
         //We do not trigger our children's onClose, that method is for when they themselves get closed. Overriding classes may override that function
-        this.minecraft.setScreen(lastScreen);
+        this.minecraft.gui.setScreen(lastScreen); // 26.3: screen switching moved to Minecraft.gui
     }
 
     @Override
     public void removed()
     {
-        //This is called when the screen is removed/unset from MC's main screen
-        GLFW.glfwSetCursor(this.minecraft.getWindow().getWindow(), 0);
+        //This is called when the screen is removed/unset from MC's main screen.
+        // Port: drop focus so any focused text field reports focus loss to SDL3 (ADR-002); the cursor needs no reset,
+        // vanilla falls back to the default cursor when nothing requests one.
+        this.setFocused(null);
     }
 
     @Override
@@ -167,32 +165,28 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
     {
         cursorState = CURSOR_ARROW;
 
-        graphics.pose().pushPose();
-
-        renderBackground(graphics, mouseX, mouseY, partialTick);
-
+        // The background is drawn by Screen#extractBackground in its own stratum before this (26.3 screen flow).
         renderWindows(graphics, mouseX, mouseY, partialTick);
 
         renderTooltip(graphics, mouseX, mouseY, partialTick);
 
         resetBackground();
 
-        graphics.pose().popPose();
-
-        GLFW.glfwSetCursor(this.minecraft.getWindow().getWindow(), cursorState);
+        graphics.requestCursor(cursorState);
     }
 
     @Override
-    public void renderBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if(renderMinecraftStyle > 0)
         {
-            super.renderBackground(graphics, mouseX, mouseY, partialTick);
+            super.extractBackground(graphics, mouseX, mouseY, partialTick);
         }
         else
         {
-            RenderTarget renderTarget = this.minecraft.getMainRenderTarget();
-            RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(renderTarget.getColorTexture(), ARGB.colorFromFloat(255F, (float)getTheme().workspaceBackground[0] / 255F, (float)getTheme().workspaceBackground[1] / 255F, (float)getTheme().workspaceBackground[2] / 255F), renderTarget.getDepthTexture(), (double)1.0F);
+            // Port: the original cleared the framebuffer directly; GUI code now only records elements, so fill instead.
+            int[] bg = getTheme().workspaceBackground;
+            graphics.fill(0, 0, width, height, ARGB.color(255, bg[0], bg[1], bg[2]));
         }
     }
 
@@ -205,7 +199,9 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
         for(int i = windows.size() - 1; i >= 0; i--)
         {
             Window<W,?> window = windows.get(i);
-            graphics.pose().translate(0D, 0D, 10D);
+            // Port: was a z translate per window. 26.3's GUI renderer draws text after shapes within a stratum, so
+            // overlapping windows need their own stratum or a back window's text would show through.
+            graphics.nextStratum();
             window.extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
     }
@@ -247,7 +243,7 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
             {
                 textLines.add(Component.literal(s));
             }
-            graphics.renderTooltip(font, textLines, Optional.empty(), mouseX, mouseY);
+            graphics.setComponentTooltipForNextFrame(font, textLines, mouseX, mouseY);
         }
         else //Mostly taken from GuiUtils
         {
@@ -357,15 +353,12 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
                 tooltipY = screenHeight - tooltipHeight - 4;
             }
 
-            PoseStack stack = graphics.pose();
-            final int zLevel = 400;
-            stack.pushPose();
-            Matrix4f mat = stack.last().pose();
+            // Port: tooltips draw in their own stratum on top of every window (was z = 400).
+            graphics.nextStratum();
+            final int zLevel = 0;
 
             RenderHelper.drawColour(graphics, getTheme().windowBorderActive, 255, tooltipX - 3, tooltipY - 3, tooltipTextWidth + 6, tooltipHeight + 6, zLevel);
             RenderHelper.drawColour(graphics, getTheme().windowBackground, 255, tooltipX - 2, tooltipY - 2, tooltipTextWidth + 4, tooltipHeight + 4, zLevel);
-
-            stack.translate(0.0D, 0.0D, zLevel);
 
             int tooltipTop = tooltipY;
 
@@ -374,7 +367,7 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
                 FormattedText line = textLines.get(lineNumber);
                 if(line != null)
                 {
-                    font.drawInBatch(Language.getInstance().getVisualOrder(line), (float)tooltipX, (float)tooltipY, -1, true, mat, RenderHelper.getBufferSource(), Font.DisplayMode.NORMAL, 0, 15728880);
+                    graphics.text(font, Language.getInstance().getVisualOrder(line), tooltipX, tooltipY, -1, true);
                 }
 
                 if (lineNumber + 1 == titleLinesCount)
@@ -385,9 +378,6 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
                 tooltipY += 10;
             }
 
-            stack.popPose();
-
-            graphics.flush();
         }
     }
 

@@ -7,13 +7,11 @@ import net.minecraft.client.input.MouseButtonEvent;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
 import org.apache.commons.lang3.function.TriConsumer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 @SuppressWarnings("unchecked")
 public abstract class ElementClickable<T extends ElementClickable<T>> extends Element<Fragment<?>> //we reset our focus when we're clicked.
@@ -104,10 +102,10 @@ public abstract class ElementClickable<T extends ElementClickable<T>> extends El
     @Override
     public boolean keyPressed(KeyEvent event)
     {
-        int key = event.key(); int scancode = event.keycode(); int listener = event.modifiers();
-        if(!disabled && (key == GLFW.GLFW_KEY_SPACE || key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER))
+        // Port: was GLFW SPACE/ENTER/KP_ENTER; isSelection() is exactly those three keys under SDL3.
+        if(!disabled && event.isSelection())
         {
-            if(Screen.hasControlDown())
+            if(event.hasControlDown())
             {
                 triggerRMB(getCenterX(), getCenterY());
             }

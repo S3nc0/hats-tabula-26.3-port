@@ -13,12 +13,14 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.function.Consumer;
 
+@SuppressWarnings("unchecked") // Window#getWorkspace implements Rectangle's raw generic method (original BNS design)
 public class WindowGreyout<M extends Workspace<M>> extends Window<M, View<?>>
 {
     public Window<M,?> attachedWindow;
     public Consumer<WindowGreyout<M>> closeConsumer; //only triggered when clicked on rather than the parent closing
     public boolean disableClickOut;
 
+    @SuppressWarnings("this-escape") // BNS builds child elements in the constructor (original design)
     public WindowGreyout(M parent, Window<M,?> attached)
     {
         super(parent);

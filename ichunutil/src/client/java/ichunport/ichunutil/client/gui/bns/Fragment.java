@@ -206,42 +206,30 @@ public abstract class Fragment<P extends Rectangle>
         return false;
     }
 
-    public void resetScissorToParent()
+    /**
+     * Port: the original treated GL scissor as one global rect and re-applied the parent's rect when done.
+     * 26.3 GUI scissor is a stack (nested rects intersect, underflow throws), so ending our scissor is simply a pop.
+     * Every setScissor must be paired with exactly one resetScissorToParent/endScissor in the same render pass.
+     */
+    public void resetScissorToParent(GuiGraphicsExtractor graphics)
     {
-        if(parent instanceof Fragment<?> fragment)
-        {
-            if(!fragment.requireScissor())
-            {
-                fragment.resetScissorToParent();
-            }
-            else
-            {
-                fragment.setScissor();
-            }
-        }
-        else
-        {
-            endScissor();
-        }
+        endScissor(graphics);
     }
 
-    public void setScissor()
+    public void setScissor(GuiGraphicsExtractor graphics)
     {
-        drawBatch();
-        RenderHelper.startGlScissor(getLeft(), getTop(), width, height);
+        RenderHelper.startGlScissor(graphics, getLeft(), getTop(), width, height);
     }
 
-    public void endScissor()
+    public void endScissor(GuiGraphicsExtractor graphics)
     {
-        drawBatch();
-        RenderHelper.endGlScissor();
+        RenderHelper.endGlScissor(graphics);
     }
 
     protected void drawBatch()
     {
         //because we set/change scissor viewports, some stuff may not get rendered. End the batch rendering before we do something else.
         //it's inefficient, but necessary.
-        RenderHelper.getBufferSource().endBatch();
     }
 
     public void fill(GuiGraphicsExtractor graphics, int[] colours, int border)
@@ -341,8 +329,9 @@ public abstract class Fragment<P extends Rectangle>
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) //pass down the mouse released to the focused event
+    public boolean mouseReleased(MouseButtonEvent event) //pass down the mouse released to the focused event
     {
+        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         this.setDragging(false);
         return getFocused() != null && getFocused().mouseReleased(event);
     }

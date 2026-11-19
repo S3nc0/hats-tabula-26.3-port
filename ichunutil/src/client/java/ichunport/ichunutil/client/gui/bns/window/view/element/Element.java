@@ -2,8 +2,6 @@ package ichunport.ichunutil.client.gui.bns.window.view.element;
 
 import net.minecraft.client.input.MouseButtonEvent;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.TextureDefinition;
 import ichunport.ichunutil.client.render.RenderHelper;
@@ -65,7 +63,7 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
     /**
      * This is here to bypass our mouseClicked and use Fragment's
      */
-    public boolean defaultMouseClicked(double mouseX, double mouseY, int button)
+    public boolean defaultMouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
         return super.mouseClicked(event, doubleClick);
     }
@@ -89,14 +87,14 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
         return null; //we're not focused anyway, so, nah
     }
 
-    public void renderMinecraftStyleButton(PoseStack stack, int posX, int posY, int width, int height, ButtonState state) // BUTTONS NEED TO BE LARGER THAN 3x3
+    public void renderMinecraftStyleButton(GuiGraphicsExtractor graphics, int posX, int posY, int width, int height, ButtonState state) // BUTTONS NEED TO BE LARGER THAN 3x3
     {
         Identifier rl = resourceButton(state);
 
         TextureDefinition texButton = TEXDEF_BUTTON;
         if(height == 20 && width > 15)
         {
-            VertexConsumer vertexConsumer = RenderHelper.startDrawBatch(rl);
+            RenderHelper.Batch vertexConsumer = RenderHelper.startDrawBatch(graphics, rl);
 
             //gg easy life
             int i = width - 28;
@@ -104,42 +102,42 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
             while(i > 0)
             {
                 int dist = Math.min(i, 172);
-                RenderHelper.drawBatch(stack, vertexConsumer, x, posY, dist, 20, 0, 14D / texButton.width(), (14 + dist) / texButton.width(), 0 / texButton.height(), 20 / texButton.height()); //draw body
+                RenderHelper.drawBatch(vertexConsumer, x, posY, dist, 20, 0, 14D / texButton.width(), (14 + dist) / texButton.width(), 0 / texButton.height(), 20 / texButton.height()); //draw body
                 i -= dist;
                 x += dist;
             }
 
 
-            RenderHelper.drawBatch(stack, vertexConsumer, posX, posY, 14, 20, 0, 0D / texButton.width(), 14D / texButton.width(), 0 / texButton.height(), 20 / texButton.height()); //draw leftblock
-            RenderHelper.drawBatch(stack, vertexConsumer, posX + width - 14, posY, 14, 20, 0, 186D / texButton.width(), 200D / texButton.width(), 0 / texButton.height(), 20 / texButton.height()); //draw leftblock
+            RenderHelper.drawBatch(vertexConsumer, posX, posY, 14, 20, 0, 0D / texButton.width(), 14D / texButton.width(), 0 / texButton.height(), 20 / texButton.height()); //draw leftblock
+            RenderHelper.drawBatch(vertexConsumer, posX + width - 14, posY, 14, 20, 0, 186D / texButton.width(), 200D / texButton.width(), 0 / texButton.height(), 20 / texButton.height()); //draw leftblock
 
             RenderHelper.endDrawBatch();
         }
         else if(height < 20 && width < 200) //default button length
         {
-            VertexConsumer vertexConsumer = RenderHelper.startDrawBatch(rl);
+            RenderHelper.Batch vertexConsumer = RenderHelper.startDrawBatch(graphics, rl);
 
-            RenderHelper.drawBatch(stack, vertexConsumer, posX, posY + height - (height - 3), (width - 3), (height - 3), 0, 0D/texButton.width(), (width - 3)/texButton.width(), (20 - (height - 3))/texButton.height(), 20/texButton.height()); //draw bottomLeft
-            RenderHelper.drawBatch(stack, vertexConsumer, posX, posY, (width - 3), (height - 3), 0, 0D/texButton.width(), (width - 3)/texButton.width(), 0/texButton.height(), (height - 3)/texButton.height()); //draw topLeft
-            RenderHelper.drawBatch(stack, vertexConsumer, posX + width - (width - 3), posY, (width - 3), (height - 3), 0, (200D - (width - 3))/texButton.width(), 200D/texButton.width(), 0/texButton.height(), (height - 3)/texButton.height()); //draw topRight
-            RenderHelper.drawBatch(stack, vertexConsumer, posX + width - (width - 3), posY + height - (height - 3), (width - 3), (height - 3), 0, (200 - (width - 3))/texButton.width(), 200D/texButton.width(), (20 - (height - 3))/texButton.height(), 20/texButton.height()); //draw bottomRight
+            RenderHelper.drawBatch(vertexConsumer, posX, posY + height - (height - 3), (width - 3), (height - 3), 0, 0D/texButton.width(), (width - 3)/texButton.width(), (20 - (height - 3))/texButton.height(), 20/texButton.height()); //draw bottomLeft
+            RenderHelper.drawBatch(vertexConsumer, posX, posY, (width - 3), (height - 3), 0, 0D/texButton.width(), (width - 3)/texButton.width(), 0/texButton.height(), (height - 3)/texButton.height()); //draw topLeft
+            RenderHelper.drawBatch(vertexConsumer, posX + width - (width - 3), posY, (width - 3), (height - 3), 0, (200D - (width - 3))/texButton.width(), 200D/texButton.width(), 0/texButton.height(), (height - 3)/texButton.height()); //draw topRight
+            RenderHelper.drawBatch(vertexConsumer, posX + width - (width - 3), posY + height - (height - 3), (width - 3), (height - 3), 0, (200 - (width - 3))/texButton.width(), 200D/texButton.width(), (20 - (height - 3))/texButton.height(), 20/texButton.height()); //draw bottomRight
 
             RenderHelper.endDrawBatch();
         }
         else //big bois
         {
-            cropAndStitch(rl, stack, posX, posY, width, height, texButton);
+            cropAndStitch(rl, graphics, posX, posY, width, height, texButton);
         }
     }
 
-    public static void cropAndStitch(Identifier resourceLocation, PoseStack stack, int posX, int posY, int width, int height, TextureDefinition def)
+    public static void cropAndStitch(Identifier resourceLocation, GuiGraphicsExtractor graphics, int posX, int posY, int width, int height, TextureDefinition def)
     {
-        cropAndStitch(resourceLocation, stack, posX, posY, width, height, def.cornerSize(), def.x1(), def.y1(), def.x2() - def.x1(), def.y2() - def.y1(), def.width(), def.height());
+        cropAndStitch(resourceLocation, graphics, posX, posY, width, height, def.cornerSize(), def.x1(), def.y1(), def.x2() - def.x1(), def.y2() - def.y1(), def.width(), def.height());
     }
 
-    public static void cropAndStitch(Identifier resourceLocation, PoseStack stack, int posX, int posY, int width, int height, int borderSize, double u, double v, int uLength, int vLength, double texWidth, double texHeight)
+    public static void cropAndStitch(Identifier resourceLocation, GuiGraphicsExtractor graphics, int posX, int posY, int width, int height, int borderSize, double u, double v, int uLength, int vLength, double texWidth, double texHeight)
     {
-        VertexConsumer vertexConsumer = RenderHelper.startDrawBatch(resourceLocation);
+        RenderHelper.Batch vertexConsumer = RenderHelper.startDrawBatch(graphics, resourceLocation);
 
         //draw internal fill
         int ii = width - (borderSize * 2);
@@ -152,7 +150,7 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
             while(jj > 0)
             {
                 int disty = Math.min(jj, vLength - (borderSize * 2));
-                RenderHelper.drawBatch(stack, vertexConsumer, xx, yy, distx, disty, 0, (u + borderSize)/texWidth, ((u + borderSize) + distx)/texWidth, (v + borderSize)/texHeight, ((v + borderSize) + disty)/texHeight); //draw body
+                RenderHelper.drawBatch(vertexConsumer, xx, yy, distx, disty, 0, (u + borderSize)/texWidth, ((u + borderSize) + distx)/texWidth, (v + borderSize)/texHeight, ((v + borderSize) + disty)/texHeight); //draw body
                 jj -= disty;
                 yy += disty;
             }
@@ -166,8 +164,8 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
         while(i > 0)
         {
             int dist = Math.min(i, uLength - (borderSize * 2));
-            RenderHelper.drawBatch(stack, vertexConsumer, x, posY, dist, borderSize, 0, (u + borderSize)/texWidth, ((u + borderSize) + dist)/texWidth, v/texHeight, (v + borderSize)/texHeight); //draw top bar
-            RenderHelper.drawBatch(stack, vertexConsumer, x, posY + height - borderSize, dist, borderSize, 0, (u + borderSize)/texWidth, ((u + borderSize) + dist)/texWidth, (v + vLength - borderSize)/texHeight, (v + vLength)/texHeight); //draw bottom bar
+            RenderHelper.drawBatch(vertexConsumer, x, posY, dist, borderSize, 0, (u + borderSize)/texWidth, ((u + borderSize) + dist)/texWidth, v/texHeight, (v + borderSize)/texHeight); //draw top bar
+            RenderHelper.drawBatch(vertexConsumer, x, posY + height - borderSize, dist, borderSize, 0, (u + borderSize)/texWidth, ((u + borderSize) + dist)/texWidth, (v + vLength - borderSize)/texHeight, (v + vLength)/texHeight); //draw bottom bar
             i -= dist;
             x += dist;
         }
@@ -178,17 +176,17 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
         while(i > 0)
         {
             int dist = Math.min(i, vLength - (borderSize * 2));
-            RenderHelper.drawBatch(stack, vertexConsumer, posX, x, borderSize, dist, 0, u/texWidth, (u + borderSize)/texWidth, (v + borderSize)/texHeight, ((v + borderSize) + dist)/texHeight); //draw left bar
-            RenderHelper.drawBatch(stack, vertexConsumer, posX + width - borderSize, x, borderSize, dist, 0, (u + uLength - borderSize)/texWidth, (u + uLength)/texWidth, (v + borderSize)/texHeight, ((v + borderSize) + dist)/texHeight); //draw right bar
+            RenderHelper.drawBatch(vertexConsumer, posX, x, borderSize, dist, 0, u/texWidth, (u + borderSize)/texWidth, (v + borderSize)/texHeight, ((v + borderSize) + dist)/texHeight); //draw left bar
+            RenderHelper.drawBatch(vertexConsumer, posX + width - borderSize, x, borderSize, dist, 0, (u + uLength - borderSize)/texWidth, (u + uLength)/texWidth, (v + borderSize)/texHeight, ((v + borderSize) + dist)/texHeight); //draw right bar
             i -= dist;
             x += dist;
         }
 
         //Render corners
-        RenderHelper.drawBatch(stack, vertexConsumer, posX, posY + height - borderSize, borderSize, borderSize, 0, u/texWidth, (u + borderSize)/texWidth, (v + vLength - borderSize)/texHeight, (v + vLength)/texHeight); //draw bottomLeft
-        RenderHelper.drawBatch(stack, vertexConsumer, posX, posY, borderSize, borderSize, 0, u/texWidth, (u + borderSize)/texWidth, v/texHeight, (v + borderSize)/texHeight); //draw topLeft
-        RenderHelper.drawBatch(stack, vertexConsumer, posX + width - borderSize, posY, borderSize, borderSize, 0, (u + uLength - borderSize)/texWidth, (u + uLength)/texWidth, v/texHeight, (v + borderSize)/texHeight); //draw topRight
-        RenderHelper.drawBatch(stack, vertexConsumer, posX + width - borderSize, posY + height - borderSize, borderSize, borderSize, 0, (u + uLength - borderSize)/texWidth, (u + uLength)/texWidth, (v + vLength - borderSize)/texHeight, (v + vLength)/texHeight); //draw bottomRight
+        RenderHelper.drawBatch(vertexConsumer, posX, posY + height - borderSize, borderSize, borderSize, 0, u/texWidth, (u + borderSize)/texWidth, (v + vLength - borderSize)/texHeight, (v + vLength)/texHeight); //draw bottomLeft
+        RenderHelper.drawBatch(vertexConsumer, posX, posY, borderSize, borderSize, 0, u/texWidth, (u + borderSize)/texWidth, v/texHeight, (v + borderSize)/texHeight); //draw topLeft
+        RenderHelper.drawBatch(vertexConsumer, posX + width - borderSize, posY, borderSize, borderSize, 0, (u + uLength - borderSize)/texWidth, (u + uLength)/texWidth, v/texHeight, (v + borderSize)/texHeight); //draw topRight
+        RenderHelper.drawBatch(vertexConsumer, posX + width - borderSize, posY + height - borderSize, borderSize, borderSize, 0, (u + uLength - borderSize)/texWidth, (u + uLength)/texWidth, (v + vLength - borderSize)/texHeight, (v + vLength)/texHeight); //draw bottomRight
 
         RenderHelper.endDrawBatch();
     }

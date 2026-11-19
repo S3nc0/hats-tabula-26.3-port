@@ -76,7 +76,7 @@ public class Theme
 
     public static void loadTheme(@NotNull Theme themeToLoad)
     {
-        Class clz = themeToLoad.getClass();
+        Class<?> clz = themeToLoad.getClass();
         while(clz != Object.class)
         {
             Field[] fields = clz.getDeclaredFields();

@@ -6,10 +6,12 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Function;
 
+@SuppressWarnings("unchecked") // Window#getWorkspace implements Rectangle's raw generic method (original BNS design)
 public class WindowGeneric<W extends Workspace<W>, V extends View<?>> extends Window<W, V>
 {
     //Variable generic typing reference
     //WindowGeneric<WorkspaceConfigs, ViewEditList<WindowGeneric<?,?>>> window = WindowGeneric.create(parent.parent, windowGeneric -> new ViewEditList<>(windowGeneric, entryName, list, finalValidator, list1 -> {}));
+    @SuppressWarnings("this-escape") // BNS builds child elements in the constructor (original design)
     public WindowGeneric(@NotNull W parent)
     {
         super(parent);

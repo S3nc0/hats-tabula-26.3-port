@@ -1,48 +1,30 @@
+/*
+ * Part of the unofficial 26.3 Fabric port of iChunUtil (original by iChun, LGPL-3.0).
+ * Modified 2026 for the 26.3 Fabric port: registration goes straight to Fabric (KeyMappingHelper + client tick
+ * event) instead of the loader delegate. Forge-only "key conflict contexts" are dropped: Fabric has no equivalent.
+ */
 package ichunport.ichunutil.client.key;
 
-import ichunport.ichunutil.common.iChunUtil;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
 import java.util.function.Consumer;
 
 public class KeyBind
 {
-    private static final HashMap<String, Object> KEY_CONFLICT_CONTEXT = new HashMap<>();
-
-    public static void registerKeyConflictContext(String key, Object o)
-    {
-        KEY_CONFLICT_CONTEXT.put(key, o);
-    }
-
-    public static Object getKeyConflictContext(String key)
-    {
-        return KEY_CONFLICT_CONTEXT.get(key);
-    }
-
-    public static boolean areKeyConflictContextsRegistered()
-    {
-        return !KEY_CONFLICT_CONTEXT.isEmpty();
-    }
-
     public final KeyListener keyListener;
-
-    public final String[] conflictContext;
+    private boolean registered;
 
     /**
-     * Construct during Client Setup Event
-     * @param keyBinding key binding!
-     * @param pressConsumer press consumer
-     * @param releaseConsumer release consumer
+     * Construct and {@link #register()} during client initialisation (before the options screen is built).
      */
-    public KeyBind(@NotNull KeyMapping keyBinding, @Nullable Consumer<KeyListener> pressConsumer, @Nullable Consumer<KeyListener> releaseConsumer, String...conflictContext)
+    public KeyBind(@NotNull KeyMapping keyBinding, @Nullable Consumer<KeyListener> pressConsumer, @Nullable Consumer<KeyListener> releaseConsumer)
     {
         this.keyListener = new KeyListener(keyBinding, pressConsumer, releaseConsumer);
-
-        this.conflictContext = conflictContext;
     }
 
     public KeyBind setTickConsumer(Consumer<KeyListener> tickConsumer)
@@ -57,11 +39,15 @@ public class KeyBind
         return this;
     }
 
-    public void register(Object eventBus)
+    public KeyBind register()
     {
-        iChunUtil.eC().registerKeyMapping(this.keyListener.keyBinding, eventBus, this.conflictContext);
-
-        iChunUtil.eC().registerClientTickEndListener(this::onClientTick);
+        if(!registered)
+        {
+            registered = true;
+            KeyMappingHelper.registerKeyMapping(this.keyListener.keyBinding);
+            ClientTickEvents.END_CLIENT_TICK.register(this::onClientTick);
+        }
+        return this;
     }
 
     public void onClientTick(Minecraft mc)

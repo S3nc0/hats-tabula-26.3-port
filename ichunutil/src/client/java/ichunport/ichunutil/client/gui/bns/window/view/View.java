@@ -22,6 +22,7 @@ public abstract class View<P extends Window<?,?>> extends Fragment<P>
     @NotNull
     public String title; // we localise when this is set
 
+    @SuppressWarnings("this-escape") // BNS builds child elements in the constructor (original design)
     public View(@NotNull P parent, @NotNull String s)
     {
         super(parent);
@@ -46,7 +47,7 @@ public abstract class View<P extends Window<?,?>> extends Fragment<P>
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        setScissor();
+        setScissor(graphics);
         //render our background
         renderBackground(graphics);
 
@@ -56,7 +57,7 @@ public abstract class View<P extends Window<?,?>> extends Fragment<P>
             element.extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
 
-        resetScissorToParent();
+        resetScissorToParent(graphics);
     }
 
     public void renderBackground(GuiGraphicsExtractor graphics)

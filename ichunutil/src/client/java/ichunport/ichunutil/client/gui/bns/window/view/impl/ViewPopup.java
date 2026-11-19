@@ -17,6 +17,7 @@ import java.util.function.Consumer;
 
 public class ViewPopup extends View<Window<?,?>>
 {
+    @SuppressWarnings("this-escape") // BNS builds child elements in the constructor (original design)
     public <W extends Workspace<W>> ViewPopup(@NotNull Window<W,?> parent, String title, @Nullable Consumer<W> callback, String... text)
     {
         super(parent, title);

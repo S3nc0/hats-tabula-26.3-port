@@ -15,6 +15,7 @@ import java.util.function.Consumer;
 
 public class ViewYesNoCancel extends View<Window<?,?>>
 {
+    @SuppressWarnings("this-escape") // BNS builds child elements in the constructor (original design)
     public <W extends Workspace<W>> ViewYesNoCancel(@NotNull Window<W,?> parent, String title, String text1, @Nullable Consumer<W> callbackYes, @Nullable Consumer<W> callbackNo, @Nullable Consumer<W> callbackCancel)
     {
         super(parent, title);

@@ -1,19 +1,18 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.input.MouseButtonEvent;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.TextureDefinition;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Locale;
 import java.util.function.Predicate;
@@ -38,6 +37,7 @@ public class ElementNumberInput extends ElementTextField
         this.isDouble = isDouble;
     }
 
+    @SuppressWarnings("unchecked") // self-typed builder return
     public <T extends ElementNumberInput> T setMin(double d)
     {
         min = s -> {
@@ -58,6 +58,7 @@ public class ElementNumberInput extends ElementTextField
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed builder return
     public <T extends ElementNumberInput> T setMax(double d)
     {
         max = s -> {
@@ -78,6 +79,7 @@ public class ElementNumberInput extends ElementTextField
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed builder return
     public <T extends ElementNumberInput> T setMaxDec(int i)
     {
         decimals = Math.max(0, i); //keep it above 0
@@ -103,22 +105,21 @@ public class ElementNumberInput extends ElementTextField
     @Override
     public void drawTextBox(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        PoseStack stack = graphics.pose();
+        Matrix3x2fStack stack = graphics.pose();
         if(renderMinecraftStyle() > 0)
         {
             widget.setBordered(true);
             widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
-            RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
 
-            renderMinecraftStyleButton(stack, getRight() - BUTTON_WIDTH, getTop(), BUTTON_WIDTH, (int)(height / 2d), clickUp ? ButtonState.CLICK : (isMouseBetween(mouseX, getRight() - BUTTON_WIDTH, getRight()) && isMouseBetween(mouseY, getTop(), getTop() + (height / 2D))) ? ButtonState.HOVER : ButtonState.IDLE); //top half
-            renderMinecraftStyleButton(stack, getRight() - BUTTON_WIDTH, getTop() + (int)(height / 2d), BUTTON_WIDTH, (int)(height / 2d), clickDown ? ButtonState.CLICK : (isMouseBetween(mouseX, getRight() - BUTTON_WIDTH, getRight()) && isMouseBetween(mouseY, getTop() + (height / 2D), getBottom())) ? ButtonState.HOVER : ButtonState.IDLE); //top half
+            renderMinecraftStyleButton(graphics, getRight() - BUTTON_WIDTH, getTop(), BUTTON_WIDTH, (int)(height / 2d), clickUp ? ButtonState.CLICK : (isMouseBetween(mouseX, getRight() - BUTTON_WIDTH, getRight()) && isMouseBetween(mouseY, getTop(), getTop() + (height / 2D))) ? ButtonState.HOVER : ButtonState.IDLE); //top half
+            renderMinecraftStyleButton(graphics, getRight() - BUTTON_WIDTH, getTop() + (int)(height / 2d), BUTTON_WIDTH, (int)(height / 2d), clickDown ? ButtonState.CLICK : (isMouseBetween(mouseX, getRight() - BUTTON_WIDTH, getRight()) && isMouseBetween(mouseY, getTop() + (height / 2D), getBottom())) ? ButtonState.HOVER : ButtonState.IDLE); //top half
 
             int size = 4;
             double[] coords = TEXDEF_UP.getCoords(TextureDefinition.DrawType.FILL);
-            RenderHelper.draw(resourceUp(), stack, getRight() - size - 3, getTop() + ((height / 2d) / 2) - size / 2d, size, size, 0, coords[0], coords[1], coords[2], coords[3]); //up icon
+            RenderHelper.draw(graphics, resourceUp(), getRight() - size - 3, getTop() + ((height / 2d) / 2) - size / 2d, size, size, 0, coords[0], coords[1], coords[2], coords[3]); //up icon
 
             coords = TEXDEF_DOWN.getCoords(TextureDefinition.DrawType.FILL);
-            RenderHelper.draw(resourceDown(), stack, getRight() - size - 3, getTop() + (((height - 0.5D) / 2d) / 2 * 3) - size / 2d, size, size, 0, coords[0], coords[1], coords[2], coords[3]); //down icon
+            RenderHelper.draw(graphics, resourceDown(), getRight() - size - 3, getTop() + (((height - 0.5D) / 2d) / 2 * 3) - size / 2d, size, size, 0, coords[0], coords[1], coords[2], coords[3]); //down icon
         }
         else
         {
@@ -135,7 +136,6 @@ public class ElementNumberInput extends ElementTextField
             fill(graphics, colour, 1);
             widget.setBordered(false);
             widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
-            RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
 
             //handle top half
             if(clickUp)
@@ -167,12 +167,12 @@ public class ElementNumberInput extends ElementTextField
                 colour = getTheme().elementInputBorder;
             }
             RenderHelper.drawColour(graphics, colour[0], colour[1], colour[2], 255, getRight() - BUTTON_WIDTH, getTop() + (height / 2d), BUTTON_WIDTH, (height / 2d), 0); //bottom half
-            stack.pushPose();
+            stack.pushMatrix();
             float scale = 0.5F;
-            stack.scale(scale, scale, scale);
+            stack.scale(scale, scale);
             drawString(graphics, "\u25B2", (getRight() - BUTTON_WIDTH + 4) / scale, (getTop() + 2.5F + (float)(((height / 2d) / 2) - getFontRenderer().lineHeight / 2d)) / scale);
             drawString(graphics, "\u25BC", (getRight() - BUTTON_WIDTH + 4) / scale, (getTop() + 2.5F + (float)((((height - 0.5D) / 2d) / 2 * 3) - getFontRenderer().lineHeight / 2d)) / scale);
-            stack.popPose();
+            stack.popMatrix();
         }
     }
 
@@ -206,11 +206,11 @@ public class ElementNumberInput extends ElementTextField
         {
             setFocused(widget);
             widget.setFocused(true);
-            if(button == GLFW.GLFW_MOUSE_BUTTON_RIGHT)
+            if(button == InputConstants.MOUSE_BUTTON_RIGHT)
             {
                 widget.setValue("");
             }
-            else if(button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE)
+            else if(button == InputConstants.MOUSE_BUTTON_MIDDLE)
             {
                 widget.insertText(Minecraft.getInstance().keyboardHandler.getClipboard());
             }
@@ -238,7 +238,7 @@ public class ElementNumberInput extends ElementTextField
             clickUp = false;
             if(isMouseBetween(mouseX, getRight() - BUTTON_WIDTH, getRight()) && isMouseBetween(mouseY, getTop(), getTop() + (height / 2D)))
             {
-                changeValue(true, Screen.hasShiftDown(), Screen.hasControlDown());
+                changeValue(true, Minecraft.getInstance().hasShiftDown(), Minecraft.getInstance().hasControlDown());
                 if(renderMinecraftStyle() > 0)
                 {
                     Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
@@ -250,7 +250,7 @@ public class ElementNumberInput extends ElementTextField
             clickDown = false;
             if(isMouseBetween(mouseX, getRight() - BUTTON_WIDTH, getRight()) && isMouseBetween(mouseY, getTop() + (height / 2D), getBottom()))
             {
-                changeValue(false, Screen.hasShiftDown(), Screen.hasControlDown());
+                changeValue(false, Minecraft.getInstance().hasShiftDown(), Minecraft.getInstance().hasControlDown());
                 if(renderMinecraftStyle() > 0)
                 {
                     Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
@@ -265,7 +265,7 @@ public class ElementNumberInput extends ElementTextField
     {
         if(isMouseBetween(mouseX, getLeft(), getLeft() + width - BUTTON_WIDTH) && isMouseBetween(mouseY, getTop(), getTop() + height))
         {
-            changeValue(scrollY > 0, Screen.hasShiftDown(), Screen.hasControlDown());
+            changeValue(scrollY > 0, Minecraft.getInstance().hasShiftDown(), Minecraft.getInstance().hasControlDown());
             return true;
         }
         return false;
@@ -310,7 +310,7 @@ public class ElementNumberInput extends ElementTextField
         {
             amp = Math.max(1, amp);
             int i = Integer.parseInt(s);
-            i += (up ? 1 : -1) * amp;
+            i = (int)(i + (up ? 1 : -1) * amp); // explicit: same truncation as the original compound assignment
             String newVal = Integer.toString(i);
             if(finalValidator.test(newVal))
             {

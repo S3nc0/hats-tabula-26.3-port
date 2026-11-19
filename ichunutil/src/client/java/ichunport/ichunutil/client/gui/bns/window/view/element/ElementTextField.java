@@ -1,17 +1,19 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
+import ichunport.ichunutil.client.gui.bns.BnsSettings;
+
 import net.minecraft.client.input.KeyEvent;
 
 import net.minecraft.client.input.MouseButtonEvent;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.network.chat.Component;
@@ -19,7 +21,6 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
@@ -87,7 +88,7 @@ public class ElementTextField extends Element<Fragment<?>>
         return !s.startsWith(".");
     };
 
-    protected EditBox widget;
+    protected FilteredEditBox widget;
     private String defaultText = "";
     private int maxStringLength = 32767;
     private Predicate<String> validator = s -> true;
@@ -153,12 +154,12 @@ public class ElementTextField extends Element<Fragment<?>>
     public void init()
     {
         super.init();
-        widget = new EditBox(getFontRenderer(), getLeft(), getTop(), width, height, Component.literal("Text Field"));
+        widget = new FilteredEditBox(getFontRenderer(), getLeft(), getTop(), width, height, Component.literal("Text Field"));
         widget.setMaxLength(maxStringLength);
         widget.setValue(defaultText);
         widget.setFilter(validator);
         widget.setResponder(responder);
-        widget.setFormatter(textFormatter);
+        widget.addFormatter(textFormatter::apply); // 26.3: setFormatter became addFormatter(TextFormatter)
         //        children.add(widget);
         adjustWidget();
 
@@ -199,7 +200,7 @@ public class ElementTextField extends Element<Fragment<?>>
         }
         else
         {
-            PoseStack stack = graphics.pose();
+            Matrix3x2fStack stack = graphics.pose();
             int[] colour;
             if(isMouseOver(mouseX, mouseY))
             {
@@ -214,7 +215,6 @@ public class ElementTextField extends Element<Fragment<?>>
             widget.setBordered(false);
             widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
-        RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
     }
 
     @Override
@@ -250,7 +250,7 @@ public class ElementTextField extends Element<Fragment<?>>
     {
         int keyCode = event.key(); int p_keyPressed_2_ = event.keycode(); int p_keyPressed_3_ = event.modifiers();
         boolean flag = super.keyPressed(event);
-        if((keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) && enterResponder != null)
+        if(event.isConfirmation() && enterResponder != null)
         {
             enterResponder.accept(getText());
         }
@@ -264,11 +264,11 @@ public class ElementTextField extends Element<Fragment<?>>
         if(isMouseOver(mouseX, mouseY))
         {
             focus();
-            if(button == GLFW.GLFW_MOUSE_BUTTON_RIGHT)
+            if(button == InputConstants.MOUSE_BUTTON_RIGHT)
             {
                 widget.setValue("");
             }
-            else if(button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE)
+            else if(button == InputConstants.MOUSE_BUTTON_MIDDLE)
             {
                 widget.insertText(Minecraft.getInstance().keyboardHandler.getClipboard());
             }
@@ -319,7 +319,7 @@ public class ElementTextField extends Element<Fragment<?>>
         return widget.getValue();
     }
 
-    public EditBox getTextField()
+    public FilteredEditBox getTextField()
     {
         return widget;
     }

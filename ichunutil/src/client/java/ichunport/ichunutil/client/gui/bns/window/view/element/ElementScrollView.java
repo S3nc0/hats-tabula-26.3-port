@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
-import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -87,9 +86,9 @@ public class ElementScrollView extends ElementFertile<Fragment<?>>
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        setScissor();
+        setScissor(graphics);
         elements.forEach(item -> item.extractRenderState(graphics, mouseX, mouseY, partialTick));
-        resetScissorToParent();
+        resetScissorToParent(graphics);
     }
 
     @Override
@@ -104,7 +103,7 @@ public class ElementScrollView extends ElementFertile<Fragment<?>>
             }
             else
             {
-                if(Screen.hasShiftDown())
+                if(Minecraft.getInstance().hasShiftDown())
                 {
                     if(scrollHori != null)
                     {

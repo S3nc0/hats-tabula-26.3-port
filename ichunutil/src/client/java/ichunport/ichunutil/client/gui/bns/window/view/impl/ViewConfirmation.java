@@ -16,6 +16,7 @@ import java.util.function.Consumer;
 public class ViewConfirmation extends View<Window<?,?>>
 {
     //title will be localised, text won't.
+    @SuppressWarnings("this-escape") // BNS builds child elements in the constructor (original design)
     public <W extends Workspace<W>> ViewConfirmation(@NotNull Window<W,?> parent, String title, String text1, @Nullable Consumer<W> callbackOk, @Nullable Consumer<W> callbackCancel, boolean isYesNo)
     {
         super(parent, title);

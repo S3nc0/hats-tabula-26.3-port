@@ -30,7 +30,7 @@ public class ViewEditList<W extends Window<?,?>, I> extends View<W>
         this(parent, s, objectList, validator, responder, null);
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "this-escape"}) // this-escape: BNS builds child elements in the constructor (original design)
     public ViewEditList(@NotNull W parent, @NotNull String s, @NotNull List<I> objectList, @NotNull Predicate<String> validator, @NotNull Consumer<ElementList<ViewEditList<W, I>, I>> responder, @Nullable BiFunction<String, Integer, FormattedCharSequence> textFormatter)
     {
         super(parent, s);

@@ -1,5 +1,7 @@
 package ichunport.ichunutil.client.gui.bns.window;
 
+import ichunport.ichunutil.client.gui.bns.BnsSettings;
+
 import net.minecraft.client.input.MouseButtonEvent;
 
 import ichunport.ichunutil.client.gui.bns.Fragment;
@@ -14,6 +16,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
+@SuppressWarnings("unchecked") // Window#getWorkspace implements Rectangle's raw generic method (original BNS design)
 public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
 {
     //TODO change dock behaviour - window reference is kept, we take the views and render that instead
@@ -22,6 +25,7 @@ public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
     public HashMap<Window<W,?>, WindowSize> dockedOriSize = new HashMap<>();
     public HashSet<Constraint.Property.Type> disabledDocks = new HashSet<>();
 
+    @SuppressWarnings("this-escape") // BNS builds child elements in the constructor (original design)
     public WindowDock(W parent)
     {
         super(parent);
@@ -351,11 +355,11 @@ public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
                     {
                         if(constrainable != null && !(constrainable instanceof WindowDock))
                         {
-                            constraint = constraint.type(type1, constrainable, type1.getOpposite(), -(Integer)window.borderSize.get() + borderSize.get());
+                            constraint = constraint.type(type1, constrainable, type1.getOpposite(), -window.borderSize.get() + borderSize.get());
                         }
                         else
                         {
-                            constraint = constraint.type(type1, this, type1, -(Integer)window.borderSize.get() + borderSize.get());
+                            constraint = constraint.type(type1, this, type1, -window.borderSize.get() + borderSize.get());
                         }
                     }
                 }
@@ -402,11 +406,11 @@ public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
             {
                 if(constrainable != null)
                 {
-                    constraint = constraint.type(type1, constrainable, type1.getOpposite(), -(Integer)window.borderSize.get() + borderSize.get());
+                    constraint = constraint.type(type1, constrainable, type1.getOpposite(), -window.borderSize.get() + borderSize.get());
                 }
                 else
                 {
-                    constraint = constraint.type(type1, this, type1, -(Integer)window.borderSize.get() + borderSize.get());
+                    constraint = constraint.type(type1, this, type1, -window.borderSize.get() + borderSize.get());
                 }
             }
         }
@@ -483,11 +487,11 @@ public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
                                 Rectangle constrainable = getAnchor(type, dockWindow);
                                 if(constrainable != null && constrainable != dockWindow)
                                 {
-                                    constraint.type(type, constrainable, type.getOpposite(), -(Integer)dockWindow.borderSize.get() + borderSize.get());
+                                    constraint.type(type, constrainable, type.getOpposite(), -dockWindow.borderSize.get() + borderSize.get());
                                 }
                                 else
                                 {
-                                    constraint.type(type, this, type, -(Integer)dockWindow.borderSize.get() + borderSize.get());
+                                    constraint.type(type, this, type, -dockWindow.borderSize.get() + borderSize.get());
                                 }
                             }
                             else
@@ -533,11 +537,11 @@ public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
                             {
                                 if(constrainable != null && !(constrainable instanceof WindowDock))
                                 {
-                                    constraint = constraint.type(type1, constrainable, type1.getOpposite(), -(Integer)dockWindow.borderSize.get() + borderSize.get());
+                                    constraint = constraint.type(type1, constrainable, type1.getOpposite(), -dockWindow.borderSize.get() + borderSize.get());
                                 }
                                 else
                                 {
-                                    constraint = constraint.type(type1, this, type1, -(Integer)dockWindow.borderSize.get() + borderSize.get());
+                                    constraint = constraint.type(type1, this, type1, -dockWindow.borderSize.get() + borderSize.get());
                                 }
                             }
                         }

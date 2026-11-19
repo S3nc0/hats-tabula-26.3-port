@@ -1,7 +1,6 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.apache.commons.lang3.function.TriConsumer;
@@ -41,15 +40,15 @@ public class ElementButtonRotatable extends ElementButtonAbstract<ElementButtonR
         {
             String s = reString(text, (rotationCount % 2 != 0 ? height : width) - 4);
 
-            PoseStack stack = graphics.pose();
-            stack.pushPose();
-            stack.translate(getLeft() + (width / 2F), getTop() + (height / 2F), 0F);
-            stack.mulPose(Axis.ZP.rotationDegrees(90F * rotationCount));
-            stack.translate(- getFontRenderer().width(s) / 2F,  - (getFontRenderer().lineHeight) / 2F + 1, 0F);
+            Matrix3x2fStack stack = graphics.pose();
+            stack.pushMatrix();
+            stack.translate(getLeft() + (width / 2F), getTop() + (height / 2F));
+            stack.rotate((float)Math.toRadians(90F * rotationCount));
+            stack.translate(- getFontRenderer().width(s) / 2F, - (getFontRenderer().lineHeight) / 2F + 1);
 
             //draw the text
             drawString(graphics, s, 0, 0);
-            stack.popPose();
+            stack.popMatrix();
         }
     }
 
