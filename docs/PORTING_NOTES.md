@@ -38,3 +38,7 @@ These compiled cleanly and only failed in-game. Check for them in every GUI port
 
 ### In-game GUI test
 `scripts/client-gametest.sh` runs Fabric client gametests (`fabric-client-gametest-api-v1`; Loom `fabricApi.configureTests`, source set `ichunutil/src/gametest`). `BnsClientGameTest` opens `WorkspaceBnsDemo` and drives it with simulated SDL input: click, type, backspace, validator, checkbox, wheel scroll, list selection, popup, Escape, plus SDL text-input start/stop checks. Screenshots: `ichunutil/build/run/clientGameTest/screenshots/`. It needs a display, so it is not in `ci.sh`.
+- **Config editor (WorkspaceConfigs) verified in-game** by `ConfigEditorClientGameTest`: open, edit a number, pick a theme from the dropdown, close; the TOML file, the config fields and `BnsSettings` all update. 22/22 checks across both gametests, no WARN/ERROR from our mods.
+- **Original bug fixed:** choosing a theme in the config editor never reached the file (`ViewValues#save` only writes when a text/number/toggle control changed). `ConfigClient`'s theme override now calls `save()`.
+- `ResourceHelper` (client) is ported for themes only. Bundled themes are copied from a fixed list, not unzipped by entry name (the original `themes.zip` extraction had no zip-slip check). Theme names from config are rejected if they contain `/`, `\` or `..`. Malformed theme JSON is a WARN, and the current theme stays.
+- The config editor has no menu entry yet (the original used ModMenu). Wiring it to an entry point is Phase 5 (HAT-15).

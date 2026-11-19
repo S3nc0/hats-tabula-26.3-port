@@ -1,17 +1,16 @@
 package ichunport.ichunutil.client.gui.bns;
 
-import com.google.common.io.ByteStreams;
+import com.google.gson.JsonParseException;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -107,32 +106,31 @@ public class Theme
         }
     }
 
+    // Port: a malformed theme file (bad JSON, wrong types) logged a stack trace and could throw out of the caller.
+    // Now it is a WARN and the current theme stays.
     public static boolean loadTheme(Path path)
     {
+        if(!Files.isRegularFile(path))
+        {
+            BnsSettings.LOGGER.warn("Theme file does not exist: {}", path);
+            return false;
+        }
         try
         {
-            if(Files.exists(path))
+            Theme theme = BnsText.GSON.fromJson(Files.readString(path, StandardCharsets.UTF_8), Theme.class);
+            if(theme == null)
             {
-                InputStream con = new FileInputStream(path.toFile());
-                String data = new String(ByteStreams.toByteArray(con));
-                con.close();
-
-                Theme theme = BnsText.GSON.fromJson(data, Theme.class);
-
-                Theme.loadTheme(theme);
-                return true;
+                BnsSettings.LOGGER.warn("Theme file is empty: {}", path);
+                return false;
             }
-            else
-            {
-                BnsSettings.LOGGER.error("Theme file does not exist: {}", path);
-            }
+            Theme.loadTheme(theme);
+            return true;
         }
-        catch(IOException e)
+        catch(IOException | JsonParseException e)
         {
-            BnsSettings.LOGGER.error("Error reading theme from {}", path, e);
+            BnsSettings.LOGGER.warn("Could not read theme {}: {}", path, e.getMessage());
+            return false;
         }
-
-        return false;
     }
 
     public static void changeColour(int[] set, int r, int g, int b)
