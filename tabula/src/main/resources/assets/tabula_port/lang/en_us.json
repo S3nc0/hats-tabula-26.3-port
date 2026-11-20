@@ -17,5 +17,21 @@
   "tabula.gui.tree.root.tooltip": "Move selected part to root",
   "tabula.gui.tree.shown": "V",
   "tabula.gui.tree.hidden": "-",
-  "tabula.gui.tree.visibility.tooltip": "Toggle part visibility"
+  "tabula.gui.tree.visibility.tooltip": "Toggle part visibility",
+  "tabula.gui.window.partInfo": "Part Info",
+  "tabula.gui.part.name": "Name",
+  "tabula.gui.part.tex": "Tex",
+  "tabula.gui.part.match": "Match",
+  "tabula.gui.part.match.tooltip": "Match project texture dimensions",
+  "tabula.gui.part.uv": "UV",
+  "tabula.gui.part.mirror": "Mir",
+  "tabula.gui.part.mirror.tooltip": "Mirror part UVs",
+  "tabula.gui.part.pos": "RotP",
+  "tabula.gui.part.rot": "RotA",
+  "tabula.gui.window.boxInfo": "Box Info",
+  "tabula.gui.box.name": "Name",
+  "tabula.gui.box.dim": "Dim",
+  "tabula.gui.box.pos": "Pos",
+  "tabula.gui.box.expand": "Exp",
+  "tabula.gui.box.uv": "UV"
 }

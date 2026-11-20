@@ -79,7 +79,7 @@ public class WindowModelTree extends Window<WorkspaceTabula, WindowModelTree.Vie
             int buttonRowHeight = 16;
 
             ElementScrollBar sv = new ElementScrollBar(this, ElementScrollBar.Orientation.VERTICAL, 0.6F);
-            sv.setWidth(8);
+            sv.setWidth(14);
             sv.setConstraint(new Constraint(sv)
                     .top(this, Constraint.Property.Type.TOP, 1)
                     .bottom(this, Constraint.Property.Type.BOTTOM, buttonRowHeight + 2)
