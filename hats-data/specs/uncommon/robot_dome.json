@@ -1,0 +1,94 @@
+{
+  "id": "robot_dome",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.robot_dome",
+  "descriptionKey": "hats_port.hat.robot_dome.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "m": "#9BA4B0",
+      "d": "#5A626E",
+      "h": "#CBD4DE",
+      "g": "#FF5733"
+    }
+  },
+  "cubes": [
+    {
+      "name": "rim",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "dmmdmmdmd",
+          "mmmmmmmmm"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["d"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "dome_top",
+      "from": [-3, 5.5, -3],
+      "size": [6, 1, 6],
+      "fill": { "type": "solid", "colors": ["h"], "outline": "d" }
+    },
+    {
+      "name": "dome_main",
+      "from": [-4, 1.5, -4],
+      "size": [8, 4, 8],
+      "fill": { "type": "gradient", "colors": ["h", "m"], "direction": "vertical" },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "hhhdhhmh",
+            "mmmdmmmm",
+            "dmmddmmd",
+            "mmmmmmmm"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "bolt_l_head",
+      "from": [-6.5, 0, -1],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["h"], "outline": "d" }
+    },
+    {
+      "name": "bolt_r_head",
+      "from": [5.5, 0, -1],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["h"], "outline": "d" }
+    },
+    {
+      "name": "antenna_light",
+      "from": [-1, 8.5, -1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "antenna_post",
+      "from": [-0.5, 6.5, -0.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "bolt_l_shaft",
+      "from": [-5.5, 0.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "bolt_r_shaft",
+      "from": [4.5, 0.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    }
+  ]
+}
