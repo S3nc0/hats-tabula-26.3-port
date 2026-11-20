@@ -134,4 +134,11 @@ class HatNotesTest {
         assertEquals(List.of("hats-unknown-key:foo"), parsed.unknownNotes());
         assertEquals(4, parsed.warnings().size());
     }
+
+    @Test
+    void langKeyNoteIsKeptWithoutAWarning() {
+        HatNotes parsed = HatNotes.parse(List.of("hats-rarity:RARE", "hats-lang-key:hats_port.hat.sample"));
+        assertEquals(List.of("hats-lang-key:hats_port.hat.sample"), parsed.unknownNotes());
+        assertTrue(parsed.warnings().isEmpty(), parsed.warnings().toString());
+    }
 }

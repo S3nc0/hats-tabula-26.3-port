@@ -41,6 +41,8 @@ public record HatNotes(
     private static final String KEY_ACCESSORY_PARENT = "hats-accessory-parent:";
     private static final String KEY_HIDE_PARENT_PART = "hats-accessory-hide-parent-part:";
     private static final String KEY_DESCRIPTION = "hats-description:";
+    /** Port addition (HAT_PLAN.md): lang key of the display name. Kept in {@link #unknownNotes()} so it round-trips. */
+    public static final String KEY_LANG_KEY = "hats-lang-key:";
 
     /**
      * Pure-Java representation of Hats rarity tiers (`EnumRarity` in Hats 1.16).
@@ -138,7 +140,7 @@ public record HatNotes(
                 description = note.substring(KEY_DESCRIPTION.length()).trim();
             } else {
                 unknownNotes.add(note);
-                if (note.startsWith("hat")) {
+                if (note.startsWith("hat") && !note.startsWith(KEY_LANG_KEY)) {
                     warnings.add("Unrecognized hat metadata note: " + note);
                 }
             }
