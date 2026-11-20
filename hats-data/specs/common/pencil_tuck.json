@@ -1,0 +1,57 @@
+{
+  "id": "pencil_tuck",
+  "tier": "common",
+  "nameKey": "hats_port.hat.pencil_tuck",
+  "descriptionKey": "hats_port.hat.pencil_tuck.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "b": "#2F3D52",
+      "y": "#F2BC2C",
+      "p": "#E87C87"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band_arch",
+      "from": [-4.5, 0, -0.5],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "band_l",
+      "from": [-4.6, -3.5, -0.5],
+      "size": [1, 4, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "band_r",
+      "from": [3.6, -3.5, -0.5],
+      "size": [1, 4, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "pencil_shaft",
+      "pivot": [-5.4, -1.5, 0],
+      "from": [-0.5, -0.5, -3.5],
+      "size": [1, 1, 8],
+      "rotation": [-18, -10, 0],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "pencil_eraser",
+      "parent": "pencil_shaft",
+      "from": [-0.5, -0.5, -5.5],
+      "size": [1, 1, 2],
+      "fill": { "type": "solid", "colors": ["p"] }
+    },
+    {
+      "name": "pencil_tip",
+      "parent": "pencil_shaft",
+      "from": [-0.5, -0.5, 4.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    }
+  ]
+}
