@@ -57,8 +57,14 @@ public class ElementSharedSpace extends ElementFertile<Fragment<?>>
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         setScissor(graphics);
-        elements.forEach(e -> e.extractRenderState(graphics, mouseX, mouseY, partialTick));
-        resetScissorToParent(graphics);
+        try
+        {
+            elements.forEach(e -> e.extractRenderState(graphics, mouseX, mouseY, partialTick));
+        }
+        finally
+        {
+            resetScissorToParent(graphics);
+        }
     }
 
     @Override

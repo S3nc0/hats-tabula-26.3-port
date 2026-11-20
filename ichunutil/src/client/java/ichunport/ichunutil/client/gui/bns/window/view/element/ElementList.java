@@ -196,14 +196,19 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         }
 
         setScissor(graphics);
-        items.forEach(item -> item.extractRenderState(graphics, mouseX, mouseY, partialTick));
-
-        if(getFocused() instanceof Item)
+        try
         {
-            ((Item<I>)getFocused()).extractRenderState(graphics, mouseX, mouseY, partialTick);
-        }
+            items.forEach(item -> item.extractRenderState(graphics, mouseX, mouseY, partialTick));
 
-        resetScissorToParent(graphics);
+            if(getFocused() instanceof Item)
+            {
+                ((Item<I>)getFocused()).extractRenderState(graphics, mouseX, mouseY, partialTick);
+            }
+        }
+        finally
+        {
+            resetScissorToParent(graphics);
+        }
     }
 
     public Item<I> getItemAt(double mouseX, double mouseY)

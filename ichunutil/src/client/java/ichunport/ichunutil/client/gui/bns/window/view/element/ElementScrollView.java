@@ -87,8 +87,14 @@ public class ElementScrollView extends ElementFertile<Fragment<?>>
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         setScissor(graphics);
-        elements.forEach(item -> item.extractRenderState(graphics, mouseX, mouseY, partialTick));
-        resetScissorToParent(graphics);
+        try
+        {
+            elements.forEach(item -> item.extractRenderState(graphics, mouseX, mouseY, partialTick));
+        }
+        finally
+        {
+            resetScissorToParent(graphics);
+        }
     }
 
     @Override

@@ -48,16 +48,21 @@ public abstract class View<P extends Window<?,?>> extends Fragment<P>
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         setScissor(graphics);
-        //render our background
-        renderBackground(graphics);
-
-        //render attached elements
-        for(Element<?> element : elements)
+        try
         {
-            element.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        }
+            //render our background
+            renderBackground(graphics);
 
-        resetScissorToParent(graphics);
+            //render attached elements
+            for(Element<?> element : elements)
+            {
+                element.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            }
+        }
+        finally
+        {
+            resetScissorToParent(graphics);
+        }
     }
 
     public void renderBackground(GuiGraphicsExtractor graphics)

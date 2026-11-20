@@ -397,18 +397,22 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
         renderDockHighlight(graphics, mouseX, mouseY, partialTick);
 
         setScissor(graphics);
-
-        //render our background
-        renderBackground(graphics);
-        if(hasTitle())
+        try
         {
-            drawString(graphics, currentView.title, getLeft() + borderSize.get() + 1, getTop() + borderSize.get());
+            //render our background
+            renderBackground(graphics);
+            if(hasTitle())
+            {
+                drawString(graphics, currentView.title, getLeft() + borderSize.get() + 1, getTop() + borderSize.get());
+            }
+
+            //render the current view
+            currentView.extractRenderState(graphics, mouseX, mouseY, partialTick);
         }
-
-        //render the current view
-        currentView.extractRenderState(graphics, mouseX, mouseY, partialTick);
-
-        endScissor(graphics);
+        finally
+        {
+            endScissor(graphics);
+        }
     }
 
     public void renderBackground(GuiGraphicsExtractor graphics)
