@@ -1,0 +1,285 @@
+{
+  "id": "orbital_station",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.orbital_station",
+  "descriptionKey": "hats_port.hat.orbital_station.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "w": "#ECEFF4",
+      "s": "#9AA5B4",
+      "d": "#374151",
+      "b": "#1E3A8A",
+      "c": "#38BDF8",
+      "a": "#FBBF24",
+      "l": "#22D3EE"
+    }
+  },
+  "cubes": [
+    {
+      "name": "mount_band",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "dddlldddd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "pylon_left",
+      "pivot": [-3, 1, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [0, 0, -24],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "pylon_right",
+      "pivot": [3, 1, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [0, 0, 24],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "hub_core",
+      "from": [-2.5, 3, -2.5],
+      "size": [5, 6, 5],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wwsww",
+            "wlllw",
+            "wwsww",
+            "ssdss",
+            "wwaaw",
+            "sssss"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "wwsww",
+            "wlllw",
+            "wwsww",
+            "sssss",
+            "wwwww",
+            "sssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "hub_cupola",
+      "from": [-1.5, 9, -1.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["l"], "outline": "w" }
+      }
+    },
+    {
+      "name": "hub_keel",
+      "from": [-1.5, 1.5, -1.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "ring_front",
+      "from": [-4.5, 4.5, 4],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wwswwswww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ring_back",
+      "from": [-4.5, 4.5, -5],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "ring_left",
+      "from": [-5, 4.5, -4],
+      "size": [1, 1, 8],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "ring_right",
+      "from": [4, 4.5, -4],
+      "size": [1, 1, 8],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "spoke_f",
+      "from": [-0.5, 4.5, 2.5],
+      "size": [1, 1, 2],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "spoke_b",
+      "from": [-0.5, 4.5, -4],
+      "size": [1, 1, 2],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "docking_port_f",
+      "from": [-1, 4, 5],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": { "type": "solid", "colors": ["a"], "outline": "d" }
+      }
+    },
+    {
+      "name": "truss_left",
+      "from": [-10.5, 6.5, -0.5],
+      "size": [8, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "truss_right",
+      "from": [2.5, 6.5, -0.5],
+      "size": [8, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "solar_l_front",
+      "pivot": [-7.5, 7, 0.5],
+      "from": [-3, -0.5, 0],
+      "size": [6, 1, 3],
+      "rotation": [28, 0, 0],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cbcbcb",
+            "bbbbbb",
+            "cbcbcb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "solar_l_back",
+      "pivot": [-7.5, 7, -0.5],
+      "from": [-3, -0.5, -3],
+      "size": [6, 1, 3],
+      "rotation": [28, 0, 0],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cbcbcb",
+            "bbbbbb",
+            "cbcbcb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "solar_r_front",
+      "pivot": [7.5, 7, 0.5],
+      "from": [-3, -0.5, 0],
+      "size": [6, 1, 3],
+      "rotation": [28, 0, 0],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cbcbcb",
+            "bbbbbb",
+            "cbcbcb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "solar_r_back",
+      "pivot": [7.5, 7, -0.5],
+      "from": [-3, -0.5, -3],
+      "size": [6, 1, 3],
+      "rotation": [28, 0, 0],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cbcbcb",
+            "bbbbbb",
+            "cbcbcb"
+          ]
+        }
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "comms_dish_array",
+      "nameKey": "hats_port.hat.comms_dish_array",
+      "cubes": [
+        {
+          "name": "comms_mast",
+          "from": [-0.5, 11, -0.5],
+          "size": [1, 3, 1],
+          "fill": { "type": "solid", "colors": ["s"] }
+        },
+        {
+          "name": "comms_dish",
+          "pivot": [0, 14, 0],
+          "from": [-1.5, 0, -1.5],
+          "size": [3, 1, 3],
+          "rotation": [22, 0, 0],
+          "fill": { "type": "solid", "colors": ["w"] },
+          "faces": {
+            "up": { "type": "solid", "colors": ["c"], "outline": "w" }
+          }
+        },
+        {
+          "name": "comms_tip",
+          "from": [-0.5, 15, 0.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["a"] }
+        }
+      ]
+    },
+    {
+      "id": "docked_shuttle",
+      "nameKey": "hats_port.hat.docked_shuttle",
+      "cubes": [
+        {
+          "name": "shuttle_hull",
+          "from": [-1, 4, 6],
+          "size": [2, 2, 3],
+          "fill": { "type": "solid", "colors": ["w"] },
+          "faces": {
+            "front": { "type": "solid", "colors": ["l"], "outline": "d" }
+          }
+        },
+        {
+          "name": "shuttle_tail",
+          "from": [-0.5, 6, 7.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["a"] }
+        }
+      ]
+    }
+  ]
+}
