@@ -19,6 +19,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Consumer;
 
 @SuppressWarnings("unchecked")
 public class WindowSetColouriser extends Window<WorkspaceHats, WindowSetColouriser.ViewSetColouriser>
@@ -37,13 +40,20 @@ public class WindowSetColouriser extends Window<WorkspaceHats, WindowSetColouris
     public static final String ID_CANCEL = "colouriser_cancel";
 
     private final HatPart originalSelected;
+    private final @Nullable Consumer<HatPart> onSaved;
     private boolean saved;
 
-    @SuppressWarnings("this-escape")
     public WindowSetColouriser(@NotNull WorkspaceHats parent, HatPart hatOrigin, HatPart hatLevel)
+    {
+        this(parent, hatOrigin, hatLevel, null);
+    }
+
+    @SuppressWarnings("this-escape")
+    public WindowSetColouriser(@NotNull WorkspaceHats parent, HatPart hatOrigin, HatPart hatLevel, @Nullable Consumer<HatPart> onSaved)
     {
         super(parent);
         this.originalSelected = parent.selected;
+        this.onSaved = onSaved;
 
         disableDockingEntirely();
         disableDrag();
@@ -282,6 +292,10 @@ public class WindowSetColouriser extends Window<WorkspaceHats, WindowSetColouris
             parent.saved = true;
             WorkspaceHats workspace = parent.parent;
             workspace.applyCustomisation(updatedOrigin, true);
+            if(parent.onSaved != null)
+            {
+                parent.onSaved.accept(updatedOrigin);
+            }
             if(ClientHatHandler.wornHat().isAHat() && ClientHatHandler.wornHat().name().equals(updatedOrigin.name()))
             {
                 ClientHatHandler.requestWear(updatedOrigin.withShowing(true));

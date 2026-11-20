@@ -154,7 +154,7 @@ public class ElementHatRender extends ElementClickable<ElementHatRender>
         {
             workspace.openAccessorizer(this);
         }
-        else if(Minecraft.getInstance().hasShiftDown())
+        else if(Minecraft.getInstance().hasShiftDown() && workspace.isOwnedInInventory(hatOrigin.name()))
         {
             workspace.openColouriser(this);
         }

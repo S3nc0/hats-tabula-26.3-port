@@ -14,7 +14,9 @@ import ichunport.hats.client.gui.element.ElementHatPreview;
 import ichunport.hats.client.gui.element.ElementHatRender;
 import ichunport.hats.client.gui.element.ElementHatsScrollView;
 import ichunport.hats.client.gui.sort.SortHandler;
+import ichunport.hats.client.gui.window.WindowHatOptions;
 import ichunport.hats.client.gui.window.WindowHatSorter;
+import ichunport.hats.client.gui.window.WindowSetAccessory;
 import ichunport.hats.client.gui.window.WindowSetColouriser;
 import ichunport.hats.common.data.PlayerHats;
 import ichunport.hats.common.hats.HatInfo;
@@ -39,6 +41,7 @@ import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -49,6 +52,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import java.util.function.Consumer;
 
 @SuppressWarnings("unchecked") // inherits getWorkspace, which implements Rectangle's raw generic <W extends Workspace> W getWorkspace() (original BNS design)
 public class WorkspaceHats extends Workspace<WorkspaceHats>
@@ -170,17 +174,32 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
 
     public void openHatOptions(ElementHatRender cell)
     {
-        // Wired in WindowHatOptions commit.
+        openHatOptions(cell, null);
+    }
+
+    public void openHatOptions(ElementHatRender cell, @Nullable Consumer<HatPart> onTreeUpdated)
+    {
+        openModalWindow(new WindowHatOptions(this, cell, onTreeUpdated));
     }
 
     public void openColouriser(ElementHatRender cell)
     {
-        openModalWindow(new WindowSetColouriser(this, cell.hatOrigin, cell.hatLevel));
+        openColouriser(cell.hatOrigin, cell.hatLevel, null);
+    }
+
+    public void openColouriser(HatPart hatOrigin, HatPart hatLevel, @Nullable Consumer<HatPart> onSaved)
+    {
+        openModalWindow(new WindowSetColouriser(this, hatOrigin, hatLevel, onSaved));
     }
 
     public void openAccessorizer(ElementHatRender cell)
     {
-        // Wired in WindowSetAccessory commit.
+        openAccessorizer(cell.hatOrigin, cell.hatLevel, null);
+    }
+
+    public void openAccessorizer(HatPart hatOrigin, HatPart hatLevel, @Nullable Consumer<HatPart> onTreeUpdated)
+    {
+        openModalWindow(new WindowSetAccessory(this, hatOrigin, hatLevel, onTreeUpdated));
     }
 
     public void openModalWindow(Window<WorkspaceHats, ?> window)
@@ -215,6 +234,23 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
     public void openSorter()
     {
         openModalWindow(new WindowHatSorter(this));
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event)
+    {
+        if(event.isEscape())
+        {
+            for(Window<WorkspaceHats, ?> w : windows)
+            {
+                if(w != listWindow && w != previewWindow && !(w instanceof WindowGreyout<?>) && (!canDockWindows() || w != getDock()))
+                {
+                    closeModalWindow(w);
+                    return true;
+                }
+            }
+        }
+        return super.keyPressed(event);
     }
 
     /** Lays out both windows proportionally so every control remains on screen from GUI scale 1-4 and small windows. */
