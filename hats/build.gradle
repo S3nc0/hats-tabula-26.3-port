@@ -32,6 +32,18 @@ loom {
     }
 }
 
+// Client gametests (in-game hat checks). Loom adds a `gametest` source set and `runClientGameTest`.
+// They need a display, so they run by hand (scripts/client-gametest.sh hats), not in CI.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "hats_port_gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
 processResources {
     // Capture at configuration time: reading Task.project during execution is deprecated (fails in Gradle 10).
     def modVersion = project.version.toString()
