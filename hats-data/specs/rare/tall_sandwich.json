@@ -1,0 +1,174 @@
+{
+  "id": "tall_sandwich",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.tall_sandwich",
+  "descriptionKey": "hats_port.hat.tall_sandwich.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "b": "#B8722E",
+      "c": "#F2D291",
+      "g": "#52B844",
+      "r": "#DC382E",
+      "y": "#F7C839",
+      "w": "#F5EFE0"
+    }
+  },
+  "cubes": [
+    {
+      "name": "bread_bottom",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": { "type": "solid", "colors": ["c"], "outline": "b" },
+        "back": { "type": "solid", "colors": ["c"], "outline": "b" },
+        "left": { "type": "solid", "colors": ["c"], "outline": "b" },
+        "right": { "type": "solid", "colors": ["c"], "outline": "b" }
+      }
+    },
+    {
+      "name": "lettuce_low",
+      "from": [-5, 2, -5],
+      "size": [10, 1, 10],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "cheese_low",
+      "from": [-4.8, 3, -4.8],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "cheese_flap_f",
+      "pivot": [2, 3.2, 4.2],
+      "from": [-1.5, -1, -0.5],
+      "size": [3, 1, 1],
+      "rotation": [28, 0, 0],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "tomato_l",
+      "from": [-4.8, 4, -4],
+      "size": [5, 1, 8],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": ["ryryr"] },
+        "left": { "type": "pixels", "pixels": ["rryrryrr"] }
+      }
+    },
+    {
+      "name": "tomato_r",
+      "from": [0.2, 4, -3.5],
+      "size": [5, 1, 8],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": ["ryryr"] },
+        "right": { "type": "pixels", "pixels": ["rryrryrr"] }
+      }
+    },
+    {
+      "name": "bread_mid",
+      "from": [-4.5, 5, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "lettuce_high",
+      "from": [-4.7, 6, -5.2],
+      "size": [10, 1, 10],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "cheese_high",
+      "from": [-4.5, 7, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "bread_top_base",
+      "from": [-4.5, 8, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": ["bbbbbbbbb", "ccccccccc"] },
+        "back": { "type": "pixels", "pixels": ["bbbbbbbbb", "ccccccccc"] },
+        "left": { "type": "pixels", "pixels": ["bbbbbbbbb", "ccccccccc"] },
+        "right": { "type": "pixels", "pixels": ["bbbbbbbbb", "ccccccccc"] }
+      }
+    },
+    {
+      "name": "bread_top_crown",
+      "from": [-3.5, 10, -3.5],
+      "size": [7, 1, 7],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "bbbbbbb",
+            "bwbbbwb",
+            "bbbwbbb",
+            "bwbbbwb",
+            "bbbbwbb",
+            "bwbbbwb",
+            "bbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "toothpick",
+      "from": [-0.5, 11, -0.5],
+      "size": [1, 5, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "flag_main",
+      "from": [0.5, 13.5, -0.5],
+      "size": [3, 2, 1],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "flag_tip",
+      "from": [3.5, 14, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["r"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "pickle_spear",
+      "nameKey": "hats_port.hat.pickle_spear",
+      "cubes": [
+        {
+          "name": "pickle_body",
+          "pivot": [-2.2, 11.2, 1.5],
+          "from": [-1, 0, -1],
+          "size": [2, 4, 2],
+          "rotation": [12, 0, 26],
+          "fill": { "type": "solid", "colors": ["g"] },
+          "faces": {
+            "front": { "type": "pixels", "pixels": ["gg", "gc", "gg", "cg"] },
+            "left": { "type": "pixels", "pixels": ["gc", "gg", "cg", "gg"] }
+          }
+        },
+        {
+          "name": "pickle_tip_f",
+          "parent": "pickle_body",
+          "from": [-0.5, 4, -0.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["g"] }
+        },
+        {
+          "name": "pickle_tip_b",
+          "parent": "pickle_body",
+          "from": [-0.5, 5, -0.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        }
+      ]
+    }
+  ]
+}
