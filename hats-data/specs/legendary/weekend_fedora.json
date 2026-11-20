@@ -1,0 +1,352 @@
+{
+  "id": "weekend_fedora",
+  "tier": "legendary",
+  "nameKey": "hats_port.hat.weekend_fedora",
+  "descriptionKey": "hats_port.hat.weekend_fedora.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "f": "#5B4636",
+      "d": "#3D2E23",
+      "t": "#7D624D",
+      "r": "#A82E3A",
+      "g": "#E6B840",
+      "c": "#F4ECE0",
+      "b": "#4A90C2",
+      "k": "#1E2229"
+    }
+  },
+  "cubes": [
+    {
+      "name": "brim_core",
+      "from": [-6, 0, -6],
+      "size": [12, 1, 12],
+      "fill": { "type": "solid", "colors": ["f"] },
+      "faces": {
+        "up": { "type": "noise", "colors": ["f", "f", "t"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "brim_front",
+      "pivot": [0, 0.5, 6],
+      "from": [-5, -0.5, 0],
+      "size": [10, 1, 2],
+      "rotation": [14, 0, 0],
+      "fill": { "type": "solid", "colors": ["f"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ffffffffff",
+            "dttttttttd"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "brim_back",
+      "pivot": [0, 0.5, -6],
+      "from": [-5, -0.5, -2],
+      "size": [10, 1, 2],
+      "rotation": [18, 0, 0],
+      "fill": { "type": "solid", "colors": ["f"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "dttttttttd",
+            "ffffffffff"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "brim_left",
+      "pivot": [-6, 0.5, 0],
+      "from": [-1, -0.5, -5],
+      "size": [1, 1, 10],
+      "rotation": [0, 0, -14],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "brim_right",
+      "pivot": [6, 0.5, 0],
+      "from": [0, -0.5, -5],
+      "size": [1, 1, 10],
+      "rotation": [0, 0, 14],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "ribbon_band",
+      "from": [-4.5, 1, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rrrrrrrrr",
+            "drdrdrdrd"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["r"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "crown_back",
+      "from": [-4, 3, -4],
+      "size": [8, 3, 5],
+      "fill": { "type": "noise", "colors": ["f", "f", "t"] }
+    },
+    {
+      "name": "crown_cheek_l",
+      "from": [-3.5, 3, 1],
+      "size": [2, 3, 3],
+      "fill": { "type": "noise", "colors": ["f", "f", "t"] }
+    },
+    {
+      "name": "crown_cheek_r",
+      "from": [1.5, 3, 1],
+      "size": [2, 3, 3],
+      "fill": { "type": "noise", "colors": ["f", "f", "t"] }
+    },
+    {
+      "name": "crown_front_bridge",
+      "from": [-2.5, 3, 2],
+      "size": [5, 2, 2],
+      "fill": { "type": "solid", "colors": ["f"] },
+      "faces": {
+        "front": { "type": "gradient", "colors": ["d", "f"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "crown_pinch_l",
+      "from": [-2.5, 4, 2.5],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "crown_pinch_r",
+      "from": [1.5, 4, 2.5],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "crown_top_l",
+      "from": [-3.5, 6, -3.5],
+      "size": [2, 1, 6],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "crown_top_r",
+      "from": [1.5, 6, -3.5],
+      "size": [2, 1, 6],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "crown_dent",
+      "from": [-1.5, 5, -3],
+      "size": [3, 1, 6],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "crown_back_ridge",
+      "from": [-3, 6, -4],
+      "size": [6, 1, 1],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "ribbon_fold_top",
+      "from": [-5, 2, -2],
+      "size": [1, 1, 3],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "ribbon_fold_bot",
+      "from": [-5, 1, -2],
+      "size": [1, 1, 3],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "ribbon_knot",
+      "from": [-5.5, 1, -1],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "brass_pin",
+      "from": [-5.5, 2, 0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "left": { "type": "solid", "colors": ["c"] },
+        "front": { "type": "solid", "colors": ["g"] }
+      }
+    },
+    {
+      "name": "feather_quill",
+      "pivot": [-4.75, 2.5, -1],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [-22, 0, 6],
+      "fill": { "type": "solid", "colors": ["c"] }
+    },
+    {
+      "name": "feather_vane_1",
+      "parent": "feather_quill",
+      "pivot": [0, 2, 0],
+      "from": [-0.5, 0, -1],
+      "size": [1, 3, 2],
+      "rotation": [-10, 0, 2],
+      "fill": { "type": "stripes", "colors": ["c", "r"], "direction": "vertical", "period": 1 }
+    },
+    {
+      "name": "feather_vane_2",
+      "parent": "feather_vane_1",
+      "pivot": [0, 3, 0],
+      "from": [-0.5, 0, -1],
+      "size": [1, 2, 2],
+      "rotation": [-12, 0, 2],
+      "fill": { "type": "stripes", "colors": ["c", "k"], "direction": "vertical", "period": 1 }
+    },
+    {
+      "name": "feather_tip",
+      "parent": "feather_vane_2",
+      "pivot": [0, 2, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [-10, 0, 0],
+      "fill": { "type": "solid", "colors": ["k"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "perched_songbird",
+      "nameKey": "hats_port.hat.perched_songbird",
+      "cubes": [
+        {
+          "name": "bird_feet",
+          "from": [4.5, 1, 2],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["g"] }
+        },
+        {
+          "name": "bird_body",
+          "pivot": [5, 2, 2],
+          "from": [-1, 0, -1.5],
+          "size": [2, 2, 3],
+          "rotation": [12, -25, 0],
+          "fill": { "type": "solid", "colors": ["b"] },
+          "faces": {
+            "down": { "type": "solid", "colors": ["c"] }
+          }
+        },
+        {
+          "name": "bird_breast",
+          "parent": "bird_body",
+          "from": [-1, 0, 0.5],
+          "size": [2, 2, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "bird_head",
+          "parent": "bird_body",
+          "pivot": [0, 2, 1],
+          "from": [-1, 0, -1],
+          "size": [2, 2, 2],
+          "rotation": [-8, 12, 0],
+          "fill": { "type": "solid", "colors": ["b"] },
+          "faces": {
+            "left": {
+              "type": "pixels",
+              "pixels": [
+                "bk",
+                "bc"
+              ]
+            },
+            "right": {
+              "type": "pixels",
+              "pixels": [
+                "kb",
+                "cb"
+              ]
+            },
+            "front": {
+              "type": "pixels",
+              "pixels": [
+                "bb",
+                "cc"
+              ]
+            }
+          }
+        },
+        {
+          "name": "bird_beak",
+          "parent": "bird_head",
+          "from": [-0.5, 0.5, 1],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["g"] }
+        },
+        {
+          "name": "bird_wing_l",
+          "parent": "bird_body",
+          "from": [-1.5, 0.5, -1],
+          "size": [1, 1, 2],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "bird_wing_r",
+          "parent": "bird_body",
+          "from": [0.5, 0.5, -1],
+          "size": [1, 1, 2],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "bird_tail",
+          "parent": "bird_body",
+          "pivot": [0, 1, -1.5],
+          "from": [-0.5, -0.5, -2],
+          "size": [1, 1, 2],
+          "rotation": [-28, 0, 0],
+          "fill": { "type": "solid", "colors": ["b"] },
+          "faces": {
+            "back": { "type": "solid", "colors": ["k"] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fedora_tickets",
+      "nameKey": "hats_port.hat.fedora_tickets",
+      "cubes": [
+        {
+          "name": "ticket_1",
+          "pivot": [4.5, 2, -1.5],
+          "from": [0, 0, -1],
+          "size": [1, 3, 2],
+          "rotation": [-10, 0, -14],
+          "fill": { "type": "stripes", "colors": ["c", "r"], "direction": "vertical", "period": 1 }
+        },
+        {
+          "name": "ticket_2",
+          "pivot": [4.5, 2, -0.5],
+          "from": [0, 0, -0.5],
+          "size": [1, 2, 2],
+          "rotation": [8, 0, -18],
+          "fill": { "type": "solid", "colors": ["g"] }
+        }
+      ]
+    }
+  ]
+}
