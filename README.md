@@ -14,13 +14,13 @@ This project is an unofficial port of iChun's **Hats** and **Tabula** mods (and 
 - `:tabula`: Tabula in-game model editor mod for 26.3 Fabric.
 
 ## Installing
-Requires Minecraft 26.3, Fabric Loader 0.20.1+ and Fabric API 0.166.2+26.3.
+Requires Minecraft 26.3, Fabric Loader 0.20.1+, Fabric API 0.166.2+26.3 and Java 25. The `.tbl` library is bundled inside the Hats and Tabula jars.
 
 | Jar | Needs | Side |
 |---|---|---|
 | `ichunutil-<version>.jar` | Fabric API | client and server |
 | `hats-<version>.jar` | iChunUtil | client and server (the server decides who wears what) |
-| `tabula-<version>.jar` | iChunUtil | client only |
+| `tabula-<version>.jar` | iChunUtil | client (the editor is client-side; harmless on a server) |
 
 On first start Hats extracts its bundled hats into `config/hats/`. Put your own `.tbl` hats in that folder and run `/hats reload`.
 
