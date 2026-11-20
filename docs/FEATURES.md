@@ -41,6 +41,27 @@ This document specifies all user-visible features across the **Hats** and **Tabu
 | `TAB-13` | Tabula | Tabula Rasa In-World Display Block | Later | High | Block entity with custom in-world model renderer |
 | `TAB-14` | Tabula | Multiplayer Collaborative Sessions | Later | High | Multi-client session synchronization, fragment packets, chat |
 
+### Port status (updated at each gate)
+
+Evidence is a gametest name (`scripts/client-gametest.sh <module>`), a production-server run, or "UNVERIFIED".
+
+| Feature ID | Status | Evidence |
+|---|---|---|
+| `HAT-01` | Done (Gate 4) | `HatsClientGameTest`: 213 bundled hats extracted and loaded; production server log "213 hats, 275 accessories"; `/hats reload` |
+| `HAT-02` | Done (Gate 4) | Seeded rarity pools (`HatPools`); mob rolls in `HatsClientGameTest`. Worth/selling is part of HAT-10 (Later) |
+| `HAT-03` | Done (Gate 4) | `HeadInfoClientGameTest` + mob hat sync checks; config chance/weights in `hats_port-server.toml` |
+| `HAT-04` | Done (Gate 4) | `HatsClientGameTest`: kill unlocks hat and accessories. Unlock toast is HAT-13 (Later); an action-bar message is shown |
+| `HAT-05` | Done (Gate 4) | `HatsClientGameTest`: inventory, worn and mob hats persist across world reload; production server restart keeps a mob hat |
+| `HAT-06` | In progress (Phase 5) | Core screen: `HatsGuiClientGameTest` (H opens it, select, Wear, Take off, Options). Full 1.16 layout pending |
+| `HAT-07` | Partial | HSB/colour rendering done (Gate 4); colouriser GUI pending (Phase 5) |
+| `HAT-08` | Partial | Accessory rendering and part hiding done (Gate 4); accessory GUI pending (Phase 5) |
+| `HAT-09` | Done (Gate 4) | Render layer on players and all 93 vanilla living entities; screenshots `hats_on_zombie`, `hats_on_player`, `head_info_group_1..5` |
+| `HAT-11` | Done (Gate 4) | Server-authoritative wear/customise packets (rate-limited); dedicated-server sync check in `HatsClientGameTest`. Literal two-client LAN test: UNVERIFIED |
+| `HAT-12` | Done (Gate 4) | `CommandsClientGameTest` (all subcommands); `setHat`/`getHat` on a production server |
+| `HAT-14` | Done (Gate 4) | `docs/HEAD_INFO_AUDIT.md` (93/93 paths checked against 26.3 models); `HeadInfoClientGameTest` screenshots of the flagged mobs |
+| `HAT-15` | Partial | H key binding (`HatsGuiClientGameTest`); client options in the iChunUtil config editor |
+| `TAB-01`..`TAB-06`, `TAB-11`, `TAB-12` | Not started (Phase 6) | |
+
 ---
 
 ## 2. Hats Detailed Feature Specifications
