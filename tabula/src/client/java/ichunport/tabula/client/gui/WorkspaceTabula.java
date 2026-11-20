@@ -31,6 +31,10 @@ import ichunport.tabula.client.gui.window.WindowNamePrompt;
 import ichunport.tabula.client.gui.window.WindowPartInfo;
 import ichunport.tabula.client.gui.window.WindowProjectProps;
 import ichunport.tabula.client.gui.window.WindowTexture;
+import ichunport.tabula.format.TblReadResult;
+import ichunport.tabula.format.TblReader;
+import ichunport.tabula.format.TblWriter;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputQuirks;
@@ -42,8 +46,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -481,14 +488,101 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
 
     public void onNewHat()
     {
-        // Implemented in TAB-11 step.
-        ViewPopup.popup(this, 260, 120, "tabula.gui.popup.error", null, "Hat template loading not wired yet.");
+        confirmDiscardThen(this::loadHatTemplate);
+    }
+
+    private void loadHatTemplate()
+    {
+        try(InputStream in = WorkspaceTabula.class.getResourceAsStream("/tabula_port/HatTemplate.tbl"))
+        {
+            if(in == null)
+            {
+                ViewPopup.popup(this, 270, 124, "tabula.gui.popup.error", null,
+                        I18n.get("tabula.gui.error.hatTemplateMissing"));
+                return;
+            }
+            TblReadResult result = TblReader.read(in, "HatTemplate.tbl");
+            if(result instanceof TblReadResult.Ok ok)
+            {
+                setSession(new EditorSession(ok.project(), null));
+            }
+            else
+            {
+                String reason = ((TblReadResult.Failed)result).reason();
+                ViewPopup.popup(this, 280, 130, "tabula.gui.popup.openFailed", null, reason);
+            }
+        }
+        catch(IOException e)
+        {
+            String msg = e.getMessage() != null && !e.getMessage().isBlank() ? e.getMessage() : e.getClass().getSimpleName();
+            ViewPopup.popup(this, 280, 130, "tabula.gui.popup.openFailed", null, msg);
+        }
     }
 
     public void onExportToHats()
     {
-        // Implemented in TAB-11 step.
-        ViewPopup.popup(this, 260, 120, "tabula.gui.popup.error", null, "Hats export not wired yet.");
+        session.endMerge();
+        Path existing = session.file();
+        String suggested = existing != null
+                ? TabulaPaths.stripExtension(existing.getFileName().toString(), ".tbl")
+                : TabulaPaths.sanitizeSuggestedName(session.project().name(), "hat");
+        WindowNamePrompt.open(
+                this,
+                "tabula.gui.window.exportHats",
+                "tabula.gui.prompt.exportHats",
+                suggested,
+                "tabula.gui.button.export",
+                rawName -> {
+                    String hatName = TabulaPaths.stripExtension(rawName.trim(), ".tbl");
+                    if(!TabulaPaths.isValidFileName(hatName))
+                    {
+                        ViewPopup.popup(this, 260, 120, "tabula.gui.popup.error", null,
+                                I18n.get("tabula.gui.error.invalidFilename"));
+                        return;
+                    }
+                    Path target = TabulaPaths.hatsDir().resolve(hatName + ".tbl");
+                    if(Files.exists(target))
+                    {
+                        ViewConfirmation.popup(this, 270, 124, "tabula.gui.popup.overwriteTitle",
+                                I18n.get("tabula.gui.popup.overwriteBody", target.getFileName().toString()),
+                                w -> w.exportHatToPath(target),
+                                null);
+                    }
+                    else
+                    {
+                        exportHatToPath(target);
+                    }
+                }
+        );
+    }
+
+    private void exportHatToPath(Path target)
+    {
+        try
+        {
+            Files.createDirectories(target.getParent());
+            Path temp = target.resolveSibling(target.getFileName() + ".tmp");
+            TblWriter.write(session.project(), temp);
+            try
+            {
+                Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            }
+            catch(AtomicMoveNotSupportedException e)
+            {
+                Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
+            }
+            for(Runnable listener : FabricLoader.getInstance().getEntrypoints("tabula_port:hats_exported", Runnable.class))
+            {
+                listener.run();
+            }
+            ViewPopup.popup(this, 270, 124, "tabula.gui.popup.exportedTitle", null,
+                    I18n.get("tabula.gui.popup.exportedBody", target.getFileName().toString()));
+        }
+        catch(IOException e)
+        {
+            String msg = e.getMessage() != null && !e.getMessage().isBlank() ? e.getMessage() : e.getClass().getSimpleName();
+            ViewPopup.popup(this, 280, 130, "tabula.gui.popup.exportFailed", null, msg);
+        }
     }
 
     // ---- views -------------------------------------------------------------------------------------------------------
