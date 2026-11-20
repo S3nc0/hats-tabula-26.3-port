@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0-alpha.1 (unreleased)
+## 1.0.0-alpha.2 (2026-11-20)
 
-First port of Hats, Tabula and iChunUtil to Minecraft 26.3 Fabric. Feature-by-feature status and the test behind each
+First full port of Hats, Tabula and iChunUtil to Minecraft 26.3 Fabric. Feature-by-feature status and the test behind each
 claim are in `docs/FEATURES.md`; differences from 1.16 are in `docs/PORTING_NOTES.md`.
 
 ### Hats
