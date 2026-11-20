@@ -6,6 +6,7 @@
 package ichunport.ichunutil.gametest;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.TextInputManager;
 import ichunport.ichunutil.client.IChunUtilClient;
 import ichunport.ichunutil.client.gui.bns.BnsSettings;
 import ichunport.ichunutil.client.gui.bns.Fragment;
@@ -26,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -54,6 +56,20 @@ public class ConfigEditorClientGameTest implements FabricClientGameTest
         input.pressKey(InputConstants.KEY_BACKSPACE);
         input.typeChars("12");
         context.waitTick();
+        check(context.computeOnClient(mc -> textInputEnabled(mc)), "focusing a number field in a list row starts SDL text input");
+
+        // 1b. Review MAJOR-1: focus moving outside the list (the CLIENT tab) must release SDL text input.
+        double[] tab = context.computeOnClient(mc -> {
+            ViewValues values = workspace(mc).viewValues;
+            Fragment<?> t = values.elements.stream().filter(e -> ViewValues.ID_CONFIG_TYPE.equals(e.id)).findFirst()
+                    .orElseThrow(() -> new AssertionError("no config type tab"));
+            return toWindow(mc, t.getLeft() + t.width / 2D, t.getTop() + t.height / 2D);
+        });
+        input.setCursorPos(tab[0], tab[1]);
+        context.waitTick();
+        input.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+        check(!context.computeOnClient(mc -> textInputEnabled(mc)), "clicking outside the list releases SDL text input");
 
         // 2. Theme dropdown: open it and pick the first theme (sorted: aztec).
         clickControl(context, "bnsTheme");
@@ -74,9 +90,12 @@ public class ConfigEditorClientGameTest implements FabricClientGameTest
         check("Aztec".equals(themeName), "picking a theme loads it live, got " + themeName);
         context.takeScreenshot("config_editor_theme");
 
-        // 3. Close: the workspace saves on close.
+        // 3. Close with a list-row text field focused (review MAJOR-1): the workspace saves on close and text input stops.
+        clickControl(context, "bnsDockBorder");
+        check(context.computeOnClient(mc -> textInputEnabled(mc)), "number field focused again before closing");
         input.pressKey(InputConstants.KEY_ESCAPE);
         context.waitForScreen(TitleScreen.class);
+        check(!context.computeOnClient(mc -> textInputEnabled(mc)), "closing the editor releases SDL text input");
         int border = context.computeOnClient(mc -> IChunUtilClient.configClient.bnsDockBorder);
         check(border == 12, "config field updated, bnsDockBorder=" + border);
         check(context.computeOnClient(mc -> BnsSettings.dockBorder) == 12, "BnsSettings.dockBorder follows the config");
@@ -94,6 +113,21 @@ public class ConfigEditorClientGameTest implements FabricClientGameTest
         check(read(file).contains("bnsDockBorder = 8"), "reset to defaults");
 
         LOGGER.info("Config editor client gametest passed");
+    }
+
+    /** TextInputManager has no public getter; test-only reflection on a Mojang-named field. */
+    private static boolean textInputEnabled(Minecraft mc)
+    {
+        try
+        {
+            Field field = TextInputManager.class.getDeclaredField("textInputEnabled");
+            field.setAccessible(true);
+            return field.getBoolean(mc.textInputManager());
+        }
+        catch(ReflectiveOperationException e)
+        {
+            throw new AssertionError("cannot read TextInputManager.textInputEnabled", e);
+        }
     }
 
     private static String read(Path file)
