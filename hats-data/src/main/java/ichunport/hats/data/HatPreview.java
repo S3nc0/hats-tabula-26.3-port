@@ -46,6 +46,9 @@ public final class HatPreview
         }
     }
 
+    /** LayerHat's {@code head.headScale() * 1.005F}, with the default head scale of 1. */
+    static final double HAT_SCALE = 1.005;
+
     /** A model to draw: its cubes, their placement in the texture and the painted texture. */
     public record Model(List<CubeSpec> cubes, Map<String, int[]> uvs, BufferedImage texture) {}
 
@@ -61,9 +64,12 @@ public final class HatPreview
         double cx = SIZE / 2.0, cy = SIZE * 0.62; // the head sits low so tall hats fit
 
         drawModel(head(), cam, cx, cy, px, depth);
+        // LayerHat scales hats by 1.005 about the head-top origin (against z-fighting), so a cube flush with the head
+        // (e.g. a band at z = 4) is drawn over it; do the same here.
+        Mat hatCam = cam.mul(new Mat(new double[] { HAT_SCALE, 0, 0, 0, 0, HAT_SCALE, 0, 0, 0, 0, HAT_SCALE, 0, 0, 0, 0, 1 }));
         for(Model m : models)
         {
-            drawModel(m, cam, cx, cy, px, depth);
+            drawModel(m, hatCam, cx, cy, px, depth);
         }
         img.setRGB(0, 0, SIZE, SIZE, px, 0, SIZE);
         return img;

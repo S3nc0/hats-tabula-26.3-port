@@ -6,7 +6,6 @@ package ichunport.hats.data;
 import ichunport.hats.data.HatSpec.CubeSpec;
 import ichunport.hats.data.HatSpec.FaceSpec;
 import ichunport.hats.data.HatSpec.TextureSpec;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.awt.image.BufferedImage;
@@ -100,7 +99,6 @@ class HatPreviewTest
     }
 
     @Test
-    @Disabled("bug: HatPreview draws head first without 1.005x scale and drops z <= depth, hiding flush headbands")
     void flushHeadbandAtZ4IsVisibleOverReferenceHead()
     {
         // LayerHat scales hats by 1.005F so cubes flush with the head (z=4) render over it; HatPreview omits this and uses z <= depth[i].
