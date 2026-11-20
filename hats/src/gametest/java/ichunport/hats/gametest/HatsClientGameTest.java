@@ -17,6 +17,8 @@ import ichunport.hats.common.hats.HatResourceHandler;
 import ichunport.hats.common.head.HeadHandler;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
 import net.minecraft.client.CameraType;
@@ -37,6 +39,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Properties;
 
 public class HatsClientGameTest implements FabricClientGameTest
 {
@@ -158,6 +161,27 @@ public class HatsClientGameTest implements FabricClientGameTest
                 return n;
             });
             check(found >= 1, "mob hat persisted across reload, found " + found);
+        }
+
+        // 7. Dedicated server (real network path): a mob's hat reaches a connected client.
+        Properties props = new Properties();
+        props.setProperty("online-mode", "false");
+        try(TestDedicatedServerContext server = context.worldBuilder().createServer(props))
+        {
+            try(TestDedicatedServerConnection connection = server.connect())
+            {
+                connection.waitForChunksRender();
+                HatPart mobHat = hat.asHatPart(1).mapTree(p -> p.withShowing(true));
+                int id = server.computeOnServer(srv -> spawnZombie(srv, mobHat, 3, 0)).getId();
+                context.waitTicks(20);
+                String seen = context.computeOnClient(mc -> {
+                    Entity e = mc.level.getEntity(id);
+                    EntityHat h = e != null ? e.getAttached(HatAttachments.ENTITY_HAT) : null;
+                    return h != null ? h.hat().name() : null;
+                });
+                check(name.equals(seen), "dedicated server synced the mob hat to the client, got " + seen);
+                context.takeScreenshot("hats_dedicated_server");
+            }
         }
     }
 
