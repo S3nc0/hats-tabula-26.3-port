@@ -122,6 +122,7 @@ public class TextField extends EditBox
         UiDraw.box(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL, on ? t.surfaceRaised() : t.disabledFill(), border);
         setTextColor(t.textPrimary());
         setTextColorUneditable(t.disabledText());
+        setTextShadow(false); // ADR-010 typography: no shadow on body text (EditBox draws one by default)
         g.enableScissor(getX() + 1, getY() + 1, getRight() - 1, getBottom() - 1);
         super.extractWidgetRenderState(g, mouseX, mouseY, a);
         g.disableScissor();
