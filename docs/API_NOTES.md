@@ -251,3 +251,24 @@ All signatures were read in the decompiled 26.3 / Fabric API 0.166.2 sources (`m
 | `EntityTypes.ZOMBIE` | `public static final EntityType<Zombie> ZOMBIE` (26.3 moved the constants from `EntityType` to `EntityTypes`) | `net/minecraft/world/entity/EntityTypes.java:1076` | 2026-11-20 |
 | `Commands.performPrefixedCommand` | `public void performPrefixedCommand(CommandSourceStack sender, String command)` (26.3 `time set` goes through world clocks, so tests use the command) | `net/minecraft/commands/Commands.java:316` | 2026-11-20 |
 | `TextureManager.byPath` | `private final Map<Identifier, AbstractTexture> byPath`, read by reflection in the hardening gametest only | `net/minecraft/client/renderer/texture/TextureManager.java:30` | 2026-11-20 |
+
+## UI kit (ADR-010, verified by Opus 2026-11-21 against the decompiled 26.3 sources)
+
+| Symbol | Signature / behaviour | Source | Used by |
+|---|---|---|---|
+| `AbstractWidget.extractWidgetRenderState` | `protected abstract void extractWidgetRenderState(GuiGraphicsExtractor, int mouseX, int mouseY, float a)` | `net/minecraft/client/gui/components/AbstractWidget.java:90` | every widget |
+| `AbstractWidget.nextFocusPath` | `public @Nullable ComponentPath nextFocusPath(FocusNavigationEvent)`; returning null skips the widget in Tab order | `.../AbstractWidget.java:152` | `ScrubLabel` |
+| `AbstractButton` | `public abstract void onPress(InputWithModifiers)` and `protected abstract void extractContents(GuiGraphicsExtractor, int, int, float)`; `keyPressed` presses on `isSelection()` (Enter/Space/keypad Enter) | `.../AbstractButton.java:29,37,61` | `TextButton`, `IconButton`, `Toggle`, `Dropdown` |
+| `AbstractSliderButton` | `protected abstract void updateMessage()`, `protected abstract void applyValue()`, `protected void setValue(double)` (0..1) | `.../AbstractSliderButton.java:132,158,160` | `Slider` |
+| `EditBox.isBordered` / `getInnerWidth` | sprite drawn only when `isBordered()`; text placed from the private `bordered` field; `getInnerWidth()` uses `isBordered()` | `.../EditBox.java:404,492,513,573` | `TextField` restyle |
+| `EditBox.setFocused` | calls `Minecraft.onTextInputFocusChange(this, focused)` when editable: SDL3 text input follows focus | `.../EditBox.java:531-542` | `TextField` (SDL3 rule) |
+| `GuiGraphicsExtractor` | `fill`, `fillGradient(x0,y0,x1,y1,top,bottom)` (vertical), `outline`, `enableScissor`/`disableScissor`, `requestCursor(CursorType)`, `setTooltipForNextFrame(Font, Component, x, y)`, `entity(EntityRenderState, float scale, Vector3fc, Quaternionfc, Quaternionfc, x0, y0, x1, y1)` | `net/minecraft/client/gui/GuiGraphicsExtractor.java:129,157,190,210,218,1008,1130` | `UiDraw`, `ColorPicker`, `ModelPreview` |
+| Overlay screen pattern | parent `extractBackground` + `nextStratum()` + parent `extractRenderState(g, -1, -1, a)` + `nextStratum()` | `net/minecraft/client/gui/screens/friends/FriendsOverlayScreen.java:136-140` | `OverlayScreen`, `ConfirmDialog`, `Dropdown` popup |
+| `Toast` | `getWantedVisibility()`, `update(ToastManager, long)`, `extractRenderState(GuiGraphicsExtractor, Font, long)`, `width()` default 160, `height()` | `net/minecraft/client/gui/components/toasts/Toast.java:17-45` | `UiToast` |
+| `ToastManager.addToast` / `getNotificationDisplayTimeMultiplier` | `public void addToast(Toast)`, `public double getNotificationDisplayTimeMultiplier()`; the manager is `Minecraft.gui.toastManager()` | `.../toasts/ToastManager.java:141,162` | `UiToast` |
+| `Mth.hsvToRgb` | `public static int hsvToRgb(float hue, float saturation, float value)` (hue 0..1) | `net/minecraft/util/Mth.java:465` | `ColorPicker` |
+| `ARGB.srgbLerp` | `public static int srgbLerp(float alpha, int p0, int p1)` | `net/minecraft/util/ARGB.java:251` | `UiDraw.mix` |
+| `MouseHandler.isLeftPressed` | `public boolean isLeftPressed()` | `net/minecraft/client/MouseHandler.java:347` | pressed state of buttons |
+| `InputType.isKeyboard` | true for `KEYBOARD_ARROW`/`KEYBOARD_TAB`; `Minecraft.getLastInputType()` | `net/minecraft/client/InputType.java:13` | focus ring only after keyboard input |
+| `Minecraft.resizeGui` | recomputes the GUI scale from `options.guiScale()` and resizes the open screen | `net/minecraft/client/Minecraft.java:1512` | `UiKitClientGameTest` scale sweep |
+| `TestInput.resizeWindow` | `void resizeWindow(int width, int height)` | `fabric-client-gametest-api-v1/.../TestInput.java:407` | `UiKitClientGameTest` |
