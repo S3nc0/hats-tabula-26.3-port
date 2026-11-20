@@ -1,0 +1,168 @@
+{
+  "id": "blaze_rod_crown",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.blaze_rod_crown",
+  "descriptionKey": "hats_port.hat.blaze_rod_crown.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "k": "#2A2328",
+      "d": "#7A2416",
+      "o": "#E85D1A",
+      "g": "#FFB627",
+      "y": "#FFF2A6",
+      "c": "#FF7733C8"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["k"], "outline": "d" }
+    },
+    {
+      "name": "clasp_l",
+      "from": [-2.5, -0.5, 4.2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "clasp_r",
+      "from": [1.5, -0.5, 4.2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "rod_f",
+      "pivot": [0, 0.5, 4.5],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 6, 1],
+      "rotation": [6, 0, 0],
+      "fill": { "type": "gradient", "colors": ["y", "o"], "direction": "vertical" }
+    },
+    {
+      "name": "rod_b",
+      "pivot": [0, 0.5, -4.5],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 6, 1],
+      "rotation": [-6, 0, 0],
+      "fill": { "type": "gradient", "colors": ["y", "o"], "direction": "vertical" }
+    },
+    {
+      "name": "rod_l",
+      "pivot": [-4.5, 0.5, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 6, 1],
+      "rotation": [0, 0, 6],
+      "fill": { "type": "gradient", "colors": ["y", "o"], "direction": "vertical" }
+    },
+    {
+      "name": "rod_r",
+      "pivot": [4.5, 0.5, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 6, 1],
+      "rotation": [0, 0, -6],
+      "fill": { "type": "gradient", "colors": ["y", "o"], "direction": "vertical" }
+    },
+    {
+      "name": "rod_fl",
+      "pivot": [-3.4, 2, 3.4],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 7, 1],
+      "rotation": [6, 0, 6],
+      "fill": { "type": "gradient", "colors": ["y", "g"], "direction": "vertical" }
+    },
+    {
+      "name": "rod_fr",
+      "pivot": [3.4, 2, 3.4],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 7, 1],
+      "rotation": [6, 0, -6],
+      "fill": { "type": "gradient", "colors": ["y", "g"], "direction": "vertical" }
+    },
+    {
+      "name": "rod_bl",
+      "pivot": [-3.4, 2, -3.4],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 7, 1],
+      "rotation": [-6, 0, 6],
+      "fill": { "type": "gradient", "colors": ["y", "g"], "direction": "vertical" }
+    },
+    {
+      "name": "rod_br",
+      "pivot": [3.4, 2, -3.4],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 7, 1],
+      "rotation": [-6, 0, -6],
+      "fill": { "type": "gradient", "colors": ["y", "g"], "direction": "vertical" }
+    },
+    {
+      "name": "ember_1",
+      "pivot": [-2, 4, 4.5],
+      "from": [-0.5, -0.5, -0.5],
+      "size": [1, 1, 1],
+      "rotation": [25, 30, 15],
+      "fill": { "type": "solid", "colors": ["o"] }
+    },
+    {
+      "name": "ember_2",
+      "pivot": [2.2, 5.5, 4.2],
+      "from": [-0.5, -0.5, -0.5],
+      "size": [1, 1, 1],
+      "rotation": [15, -35, 25],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "ember_3",
+      "pivot": [4.6, 3.5, -1.8],
+      "from": [-0.5, -0.5, -0.5],
+      "size": [1, 1, 1],
+      "rotation": [30, 20, -15],
+      "fill": { "type": "solid", "colors": ["o"] }
+    },
+    {
+      "name": "ember_4",
+      "pivot": [-4.6, 6, 1.5],
+      "from": [-0.5, -0.5, -0.5],
+      "size": [1, 1, 1],
+      "rotation": [-20, 40, 20],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "ember_core",
+      "pivot": [0, 8, 0],
+      "from": [-1, -1, -1],
+      "size": [2, 2, 2],
+      "rotation": [35, 45, 0],
+      "fill": { "type": "gradient", "colors": ["y", "o"], "direction": "vertical" }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "cinder_sparks",
+      "nameKey": "hats_port.hat.cinder_sparks",
+      "cubes": [
+        {
+          "name": "spark_1",
+          "from": [-2, 10, 1],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "spark_2",
+          "from": [1.5, 11, -1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "spark_3",
+          "from": [0, 12, 2],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        }
+      ]
+    }
+  ]
+}
