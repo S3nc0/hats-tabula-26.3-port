@@ -162,3 +162,18 @@ All signatures were read in the decompiled 26.3 / Fabric API 0.166.2 sources (`m
 | `DamageSource.getEntity` | `public @Nullable Entity getEntity()` (the "true source" of 1.16) | `minecraft-common!.../damagesource/DamageSource.java` | 2026-11-20 |
 | `StreamCodec` | `composite(...)`, `map(Function, Function)`, `apply(CodecOperation)`, `cast()`; `ByteBufCodecs.list(int)`, `stringUtf8(int)`, `VAR_INT`, `BOOL` | `minecraft-common!net/minecraft/network/codec/{StreamCodec,ByteBufCodecs}.java` | 2026-11-20 |
 | `Codec.recursive` / `listOf(int,int)` | DFU 10.0.21 `public static <A> Codec<A> recursive(String, Function<Codec<A>, Codec<A>>)`; `listOf(int, int)` | `javap` on `datafixerupper-10.0.21.jar` | 2026-11-20 |
+
+## Phase 4: /hats commands & Suggestions (verified 2026-11-20 against decompiled 26.3 + Fabric sources)
+
+| Symbol | Exact Signature | Source File Verified In | Date |
+|---|---|---|---|
+| `Commands.LEVEL_GAMEMASTERS` | `public static final PermissionCheck LEVEL_GAMEMASTERS = new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)` (`PermissionLevel.GAMEMASTERS` id = 2) | `net/minecraft/commands/Commands.java:167`, `Permissions.java`, `PermissionLevel.java` | 2026-11-20 |
+| `Commands.hasPermission` | `public static <T extends PermissionSetSupplier> PermissionProviderCheck<T> hasPermission(final PermissionCheck permission)` | `net/minecraft/commands/Commands.java:543` | 2026-11-20 |
+| `Commands.literal` / `argument` / `getDispatcher` | `static LiteralArgumentBuilder<CommandSourceStack> literal(String)`, `static <T> RequiredArgumentBuilder<CommandSourceStack, T> argument(String, ArgumentType<T>)`, `CommandDispatcher<CommandSourceStack> getDispatcher()` | `net/minecraft/commands/Commands.java:443,447,462` | 2026-11-20 |
+| `CommandSourceStack.sendSuccess` / `sendFailure` / `getServer` | `void sendSuccess(Supplier<Component>, boolean)`, `void sendFailure(Component)`, `MinecraftServer getServer()` | `net/minecraft/commands/CommandSourceStack.java:431,474,505` | 2026-11-20 |
+| `EntityArgument` | `static EntityArgument entity()`, `static Entity getEntity(CommandContext<CommandSourceStack>, String)`, `static EntityArgument entities()`, `static Collection<? extends Entity> getEntities(...)`, `static EntityArgument player()`, `static ServerPlayer getPlayer(...)` | `net/minecraft/commands/arguments/EntityArgument.java:46-80` | 2026-11-20 |
+| `SharedSuggestionProvider.suggest` | `static CompletableFuture<Suggestions> suggest(Iterable<String> values, SuggestionsBuilder builder)` | `net/minecraft/commands/SharedSuggestionProvider.java:240` | 2026-11-20 |
+| `Component.literal` / `translatable` / `translatableEscape` | `static MutableComponent literal(String)`, `static MutableComponent translatable(String, Object...)`, `static MutableComponent translatableEscape(String, Object...)` | `net/minecraft/network/chat/Component.java:135-147` | 2026-11-20 |
+| `MinecraftServer.getCommands` | `public Commands getCommands()` (`MinecraftServer` inherits `BlockableEventLoop.execute(Runnable)`) | `net/minecraft/server/MinecraftServer.java:1665` | 2026-11-20 |
+| `TestServerContext.runCommand` | `void runCommand(String command)` | `fabric-client-gametest-api-v1/.../TestServerContext.java` | 2026-11-20 |
+

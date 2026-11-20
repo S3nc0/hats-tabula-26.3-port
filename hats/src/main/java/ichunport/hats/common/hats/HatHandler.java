@@ -245,6 +245,126 @@ public final class HatHandler
         return newNames;
     }
 
+    /**
+     * Adjusts inventory counts for {@code hatToAdd} (positive or negative, clamped to {@code [0, MAX_COUNT]}) using the
+     * same recursive merge as {@link #addHat}. Unlike {@link #addHat}, accepts zero/negative counts on the root or
+     * accessories so commands can decrement counts or add accessories without changing the base hat's count.
+     */
+    public static void addCount(ServerPlayer player, HatPart hatToAdd)
+    {
+        if(hatToAdd.name().isEmpty())
+        {
+            return;
+        }
+        HatInfo info = HatResourceHandler.snapshot().get(hatToAdd.name());
+        if(info == null && !HatResourceHandler.snapshot().hats().isEmpty())
+        {
+            return;
+        }
+        HatPart valid = (info != null ? validateChildren(hatToAdd, info) : hatToAdd).mapTree(p -> p.withShowing(false));
+        PlayerHats hats = getPlayerHats(player);
+        HatPart existing = hats.get(valid.name());
+        if(existing == null)
+        {
+            HatPart positiveOnly = pruneUnownedNonPositive(null, valid);
+            if(positiveOnly == null)
+            {
+                return;
+            }
+            existing = HatPart.of(positiveOnly.name()).withCount(0).withShowing(false);
+            HatPart merged = add(existing, positiveOnly).withNew(true);
+            player.setAttached(HatAttachments.PLAYER_HATS, hats.with(merged));
+            return;
+        }
+        HatPart filtered = pruneUnownedNonPositive(existing, valid);
+        if(filtered == null)
+        {
+            return;
+        }
+        List<String> newNames = new ArrayList<>();
+        collectNewNames(existing, filtered, newNames);
+        HatPart merged = add(existing, filtered);
+        if(!newNames.isEmpty())
+        {
+            merged = merged.withNew(true);
+        }
+        player.setAttached(HatAttachments.PLAYER_HATS, hats.with(merged));
+    }
+
+    private static HatPart pruneUnownedNonPositive(HatPart existing, HatPart delta)
+    {
+        boolean ownedHere = existing != null;
+        List<HatPart> keptChildren = new ArrayList<>();
+        for(HatPart child : delta.children())
+        {
+            HatPart existingChild = existing != null ? existing.child(child.name()) : null;
+            HatPart kept = pruneUnownedNonPositive(existingChild, child);
+            if(kept != null)
+            {
+                keptChildren.add(kept);
+            }
+        }
+        if(!ownedHere && delta.count() <= 0 && keptChildren.isEmpty())
+        {
+            return null;
+        }
+        int clamped = !ownedHere && delta.count() < 0 ? 0 : delta.count();
+        return delta.withCount(clamped).withChildren(keptChildren);
+    }
+
+    /** Removes a base hat (when {@code accessoryName} is null) or an accessory anywhere under it from the player's inventory. */
+    public static boolean removeHat(ServerPlayer player, String baseName, String accessoryName)
+    {
+        PlayerHats hats = getPlayerHats(player);
+        if(accessoryName == null)
+        {
+            if(hats.get(baseName) == null)
+            {
+                return false;
+            }
+            List<HatPart> remaining = new ArrayList<>(hats.inventory().size());
+            for(HatPart part : hats.inventory())
+            {
+                if(!part.name().equals(baseName))
+                {
+                    remaining.add(part);
+                }
+            }
+            player.setAttached(HatAttachments.PLAYER_HATS, new PlayerHats(PlayerHats.CURRENT_VERSION, remaining));
+            return true;
+        }
+        HatPart base = hats.get(baseName);
+        if(base == null)
+        {
+            return false;
+        }
+        boolean[] removed = {false};
+        HatPart updated = removeChild(base, accessoryName, removed);
+        if(!removed[0])
+        {
+            return false;
+        }
+        player.setAttached(HatAttachments.PLAYER_HATS, hats.with(updated));
+        return true;
+    }
+
+    private static HatPart removeChild(HatPart parent, String targetName, boolean[] removed)
+    {
+        List<HatPart> kept = new ArrayList<>(parent.children().size());
+        for(HatPart child : parent.children())
+        {
+            if(child.name().equals(targetName))
+            {
+                removed[0] = true;
+            }
+            else
+            {
+                kept.add(removeChild(child, targetName, removed));
+            }
+        }
+        return parent.withChildren(kept);
+    }
+
     /** 1.16 HatPart.add: sums counts recursively; accessories the target lacks are appended and marked new. */
     static HatPart add(HatPart target, HatPart source)
     {

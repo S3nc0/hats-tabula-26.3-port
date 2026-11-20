@@ -39,5 +39,17 @@
   "config.hats_port.prop.invisibleEntityInHatSelector.desc": "Draw the preview player invisible in the hat selection GUI, so only the hat shows.",
   "config.hats_port.prop.filterSorterConfig.name": "Filters And Sorters",
   "config.hats_port.prop.filterSorterConfig.desc": "Filters and sorters used by the hat selection GUI, in order.",
-  "hats.unlock.new": "New hat: %s"
+  "hats.unlock.new": "New hat: %s",
+  "commands.hats_port.setHat.success": "Successfully rehatified %s entities.",
+  "commands.hats_port.getHat.value": "Worn hat: %s",
+  "commands.hats_port.getHat.fail": "That entity does not have a hat.",
+  "commands.hats_port.addCount.success": "Successfully added count of %1$s to %2$s.",
+  "commands.hats_port.remove.success": "Successfully removed %1$s from %2$s.",
+  "commands.hats_port.remove.fail": "Failed to remove %1$s from %2$s. Not found.",
+  "commands.hats_port.clear.success": "Successfully removed all of %s's Hats. I hope you're happy. You monster.",
+  "commands.hats_port.reload.success": "Reloaded %s hats.",
+  "commands.hats_port.reextract.success": "Successfully reextracted and reloaded %s files.",
+  "commands.hats_port.reextract.failed": "Failed to reextract and reload all files. Check server console for more information.",
+  "commands.hats_port.hat.unknown": "Unknown hat: %s",
+  "commands.hats_port.accessory.unknown": "Unknown accessory '%1$s' for hat '%2$s'"
 }

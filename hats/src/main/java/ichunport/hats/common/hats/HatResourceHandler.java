@@ -100,6 +100,49 @@ public final class HatResourceHandler
         return pending;
     }
 
+    /**
+     * Re-extracts missing files from the bundled {@code hats.zip} without overwriting existing files, then reloads
+     * the hat snapshot on the loader executor. Returns the number of extracted files, or {@code -1} on failure.
+     */
+    public static synchronized CompletableFuture<Integer> reextract()
+    {
+        CompletableFuture<Integer> result = new CompletableFuture<>();
+        pending = CompletableFuture.supplyAsync(() -> {
+            int extracted = -1;
+            try
+            {
+                Path dir = getHatsDir();
+                Files.createDirectories(dir);
+                try(InputStream in = HatResourceHandler.class.getResourceAsStream("/hats.zip"))
+                {
+                    if(in == null)
+                    {
+                        LOGGER.error("Error reextracting hats.zip. InputStream was null.");
+                    }
+                    else
+                    {
+                        extracted = extract(dir, in);
+                        Path marker = dir.resolve("files.extracted");
+                        if(!Files.exists(marker))
+                        {
+                            Files.writeString(marker, "");
+                        }
+                        LOGGER.info("Reextracted {} Hat files.", extracted);
+                    }
+                }
+            }
+            catch(IOException | RuntimeException e)
+            {
+                LOGGER.error("Error reextracting hats.zip into {}", getHatsDir(), e);
+                extracted = -1;
+            }
+            Snapshot snapshot = extracted >= 0 ? loadNow() : SNAPSHOT.get();
+            result.complete(extracted);
+            return snapshot;
+        }, EXECUTOR);
+        return result;
+    }
+
     /** Waits for the load in progress (if any). Used before the server starts spawning mobs. */
     public static Snapshot awaitLoaded()
     {
