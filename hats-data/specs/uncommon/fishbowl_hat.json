@@ -1,0 +1,215 @@
+{
+  "id": "fishbowl_hat",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.fishbowl_hat",
+  "descriptionKey": "hats_port.hat.fishbowl_hat.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "g": "#BFEAF5",
+      "b": "#358FD6",
+      "w": "#EFF9FD",
+      "o": "#F47B20"
+    }
+  },
+  "cubes": [
+    {
+      "name": "bowl_base",
+      "from": [-3, 0, -3],
+      "size": [6, 1, 6],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "water_pool",
+      "from": [-4, 1, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "bbbbbbbb",
+            "bbwbbwbb",
+            "bbbbbbbb",
+            "bwbbbbwb",
+            "bbbbbbbb",
+            "bbbwbbbb",
+            "bbbbbwbb",
+            "bbbbbbbb"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "gbbbbbbg",
+            "gbbbbbbg",
+            "gggggggg"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "gbbbbbbg",
+            "gbbbbbbg",
+            "gggggggg"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "gbbbbbbg",
+            "gbbbbbbg",
+            "gggggggg"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "gbbbbbbg",
+            "gbbbbbbg",
+            "gggggggg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "glass_upper",
+      "from": [-4.5, 4, -4.5],
+      "size": [9, 3, 9],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "ggggggggg"
+          ]
+        },
+        "down": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "g.......g",
+            "ggggggggg"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "g.......g",
+            "g.......g"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "g.......g",
+            "g.......g"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "g.......g",
+            "g.......g"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "g.......g",
+            "g.......g"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bowl_rim_f",
+      "from": [-3, 7, 2.5],
+      "size": [6, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "bowl_rim_b",
+      "from": [-3, 7, -3.5],
+      "size": [6, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "bowl_rim_l",
+      "from": [-3.5, 7, -2.5],
+      "size": [1, 1, 5],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "bowl_rim_r",
+      "from": [2.5, 7, -2.5],
+      "size": [1, 1, 5],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "fish_body",
+      "pivot": [0.5, 4.6, 0],
+      "from": [-1.5, -0.5, -1],
+      "size": [3, 2, 2],
+      "rotation": [0, -10, 0],
+      "fill": { "type": "solid", "colors": ["o"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "oow",
+            "ooo"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "woo",
+            "ooo"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "wo",
+            "oo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_tail",
+      "parent": "fish_body",
+      "pivot": [-1.5, 0.5, 0],
+      "from": [-2, -1, -0.5],
+      "size": [2, 2, 1],
+      "rotation": [0, 18, 0],
+      "fill": { "type": "solid", "colors": ["o"] }
+    },
+    {
+      "name": "bubble",
+      "from": [1.5, 6, 0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    }
+  ]
+}
