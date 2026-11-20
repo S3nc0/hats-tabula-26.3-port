@@ -1,0 +1,128 @@
+{
+  "id": "cracked_eggshell",
+  "tier": "common",
+  "nameKey": "hats_port.hat.cracked_eggshell",
+  "descriptionKey": "hats_port.hat.cracked_eggshell.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "w": "#F8F2E4",
+      "s": "#DDD0B8",
+      "d": "#A89578"
+    }
+  },
+  "cubes": [
+    {
+      "name": "shell_base",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 3, 9],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "wwwwwwdww",
+          "wswwwdwww",
+          "dwwdwwwww"
+        ]
+      },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwdwwww",
+            "wwwdwwsww",
+            "dwwwwwdww"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "wwswwwwdw",
+            "wwwwwdwww",
+            "wwdwwwwsw"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "dwwwwwwsw",
+            "wdwwwwwww",
+            "wwdwwwdww"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["w"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "shell_mid",
+      "from": [-4, 3, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwww",
+            "wwswwdww",
+            "wwwwdwww"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwww",
+            "dwwswwww",
+            "wdwwwwww"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["w"], "outline": "s" }
+      }
+    },
+    {
+      "name": "shell_top",
+      "from": [-3, 6, -3],
+      "size": [6, 2, 6],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"], "outline": "s" }
+      }
+    },
+    {
+      "name": "tooth_front_l",
+      "from": [-3.5, -2, 3.5],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["w"], "outline": "d" },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wd",
+            "dw"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tooth_front_r",
+      "from": [1.5, -1.5, 3.5],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["w"], "outline": "d" },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "sw",
+            "wd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tooth_back",
+      "from": [-2, -2, -4.5],
+      "size": [4, 2, 1],
+      "fill": { "type": "solid", "colors": ["s"], "outline": "d" }
+    }
+  ]
+}

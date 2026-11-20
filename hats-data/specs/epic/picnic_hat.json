@@ -1,0 +1,252 @@
+{
+  "id": "picnic_hat",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.picnic_hat",
+  "descriptionKey": "hats_port.hat.picnic_hat.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "s": "#E4C88A",
+      "t": "#B88B4A",
+      "r": "#D63C3C",
+      "w": "#F7F2E8",
+      "g": "#58A83E",
+      "y": "#F0C438",
+      "b": "#6E4220"
+    }
+  },
+  "cubes": [
+    {
+      "name": "crown",
+      "from": [-4.5, 1, -4.5],
+      "size": [9, 4, 9],
+      "fill": { "type": "stripes", "colors": ["s", "t"], "direction": "vertical", "period": 1 },
+      "faces": {
+        "up": { "type": "solid", "colors": ["s"], "outline": "t" }
+      }
+    },
+    {
+      "name": "brim_core",
+      "from": [-8, 0, -8],
+      "size": [16, 1, 16],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "checker", "colors": ["s", "t"], "period": 2 },
+        "down": { "type": "solid", "colors": ["t"] }
+      }
+    },
+    {
+      "name": "brim_front",
+      "from": [-6, 0, 8],
+      "size": [12, 1, 2],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["s", "t"], "direction": "vertical", "period": 1 }
+      }
+    },
+    {
+      "name": "brim_back",
+      "from": [-6, 0, -10],
+      "size": [12, 1, 2],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["t", "s"], "direction": "vertical", "period": 1 }
+      }
+    },
+    {
+      "name": "brim_left",
+      "from": [-10, 0, -6],
+      "size": [2, 1, 12],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["t", "s"], "direction": "horizontal", "period": 1 }
+      }
+    },
+    {
+      "name": "brim_right",
+      "from": [8, 0, -6],
+      "size": [2, 1, 12],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["s", "t"], "direction": "horizontal", "period": 1 }
+      }
+    },
+    {
+      "name": "blanket_flat",
+      "from": [-7.5, 1, 2],
+      "size": [8, 1, 7],
+      "fill": { "type": "checker", "colors": ["r", "w"], "period": 1 }
+    },
+    {
+      "name": "blanket_drape",
+      "pivot": [-3.5, 1.5, 9],
+      "from": [-4, -0.5, 0],
+      "size": [8, 1, 1],
+      "rotation": [30, 0, 0],
+      "fill": { "type": "checker", "colors": ["r", "w"], "period": 1 }
+    },
+    {
+      "name": "napkin_crown",
+      "from": [-2.5, 5, -2],
+      "size": [5, 1, 5],
+      "fill": { "type": "checker", "colors": ["r", "w"], "period": 1 }
+    },
+    {
+      "name": "basket_body",
+      "from": [3.5, 1, -1.5],
+      "size": [5, 3, 5],
+      "fill": { "type": "checker", "colors": ["t", "b"], "period": 1 }
+    },
+    {
+      "name": "basket_lid_l",
+      "pivot": [3.5, 4, -1.5],
+      "from": [0, 0, 0],
+      "size": [3, 1, 5],
+      "rotation": [0, 0, -24],
+      "fill": { "type": "solid", "colors": ["t"], "outline": "b" }
+    },
+    {
+      "name": "basket_lid_r",
+      "from": [6.5, 4, -1.5],
+      "size": [2, 1, 5],
+      "fill": { "type": "solid", "colors": ["t"], "outline": "b" }
+    },
+    {
+      "name": "basket_handle",
+      "from": [5.5, 4, 0],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "bread_bottom",
+      "from": [-6.5, 2, 4],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"], "outline": "t" }
+      }
+    },
+    {
+      "name": "lettuce",
+      "from": [-7, 3, 3.5],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "cheese",
+      "from": [-6.5, 3.5, 4],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "tomato",
+      "from": [-6, 4, 4.5],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "bread_top",
+      "from": [-6.5, 4.5, 4],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["t"], "outline": "b" }
+      }
+    },
+    {
+      "name": "plate",
+      "from": [-2.5, 2, 4.5],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"], "outline": "r" }
+      }
+    },
+    {
+      "name": "apple",
+      "from": [-2, 3, 5],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rw",
+            "rr"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "rg",
+            "rr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cup",
+      "from": [1, 1, 5.5],
+      "size": [2, 2, 2],
+      "fill": { "type": "stripes", "colors": ["w", "r"], "direction": "vertical", "period": 1 },
+      "faces": {
+        "up": { "type": "solid", "colors": ["b"], "outline": "w" }
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "picnic_ribbon",
+      "nameKey": "hats_port.hat.picnic_ribbon",
+      "cubes": [
+        {
+          "name": "ribbon_front",
+          "from": [-4.5, 1.5, 4.5],
+          "size": [9, 1, 1],
+          "fill": { "type": "solid", "colors": ["r"] }
+        },
+        {
+          "name": "ribbon_bow_l",
+          "pivot": [-1, 2, 5.5],
+          "from": [-2, -0.5, -0.5],
+          "size": [2, 1, 1],
+          "rotation": [0, 15, 15],
+          "fill": { "type": "solid", "colors": ["r"] }
+        },
+        {
+          "name": "ribbon_bow_r",
+          "pivot": [1, 2, 5.5],
+          "from": [0, -0.5, -0.5],
+          "size": [2, 1, 1],
+          "rotation": [0, -15, -15],
+          "fill": { "type": "solid", "colors": ["r"] }
+        }
+      ]
+    },
+    {
+      "id": "picnic_ants",
+      "nameKey": "hats_port.hat.picnic_ants",
+      "cubes": [
+        {
+          "name": "ant_1",
+          "from": [4, 1, 6.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        },
+        {
+          "name": "ant_2",
+          "from": [2.5, 1, 7],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        },
+        {
+          "name": "ant_3",
+          "from": [6, 1, 5.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        }
+      ]
+    }
+  ]
+}

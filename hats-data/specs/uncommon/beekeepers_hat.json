@@ -1,0 +1,240 @@
+{
+  "id": "beekeepers_hat",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.beekeepers_hat",
+  "descriptionKey": "hats_port.hat.beekeepers_hat.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "t": "#D8B878",
+      "b": "#8E6A3E",
+      "m": "#E8ECEF",
+      "k": "#2D323B"
+    }
+  },
+  "cubes": [
+    {
+      "name": "crown_band",
+      "from": [-4.5, 0.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "bbbbbbbbb",
+          "kkkkkkkkk"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["b"] },
+        "down": { "type": "solid", "colors": ["k"] }
+      }
+    },
+    {
+      "name": "crown_top",
+      "from": [-4, 2.5, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "checker", "colors": ["t", "b"], "period": 1 },
+      "faces": {
+        "up": { "type": "solid", "colors": ["t"], "outline": "b" },
+        "down": { "type": "solid", "colors": ["t"] }
+      }
+    },
+    {
+      "name": "brim_core",
+      "from": [-6.5, 0, -6.5],
+      "size": [13, 1, 13],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["t"] },
+        "down": { "type": "solid", "colors": ["b"] }
+      }
+    },
+    {
+      "name": "brim_front",
+      "from": [-4.5, 0, 6.5],
+      "size": [9, 1, 2],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ttttttttt",
+            "bbbbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "brim_back",
+      "from": [-4.5, 0, -8.5],
+      "size": [9, 1, 2],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "bbbbbbbbb",
+            "ttttttttt"
+          ]
+        }
+      }
+    },
+    {
+      "name": "brim_left",
+      "from": [-8.5, 0, -4.5],
+      "size": [2, 1, 9],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "bt",
+            "bt",
+            "bt",
+            "bt",
+            "bt",
+            "bt",
+            "bt",
+            "bt",
+            "bt"
+          ]
+        }
+      }
+    },
+    {
+      "name": "brim_right",
+      "from": [6.5, 0, -4.5],
+      "size": [2, 1, 9],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "tb",
+            "tb",
+            "tb",
+            "tb",
+            "tb",
+            "tb",
+            "tb",
+            "tb",
+            "tb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "veil_left",
+      "from": [-5.5, -6, -5.5],
+      "size": [1, 6, 10],
+      "fill": { "type": "solid", "colors": ["."] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "m.m.m.m.m.",
+            ".m.m.m.m.m",
+            "m.m.m.m.m.",
+            ".m.m.m.m.m",
+            "m.m.m.m.m.",
+            "kkkkkkkkkk"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            ".m.m.m.m.m",
+            "m.m.m.m.m.",
+            ".m.m.m.m.m",
+            "m.m.m.m.m.",
+            ".m.m.m.m.m",
+            "kkkkkkkkkk"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "m",
+            ".",
+            "m",
+            ".",
+            "m",
+            "k"
+          ]
+        }
+      }
+    },
+    {
+      "name": "veil_right",
+      "from": [4.5, -6, -5.5],
+      "size": [1, 6, 10],
+      "fill": { "type": "solid", "colors": ["."] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "m.m.m.m.m.",
+            ".m.m.m.m.m",
+            "m.m.m.m.m.",
+            ".m.m.m.m.m",
+            "m.m.m.m.m.",
+            "kkkkkkkkkk"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            ".m.m.m.m.m",
+            "m.m.m.m.m.",
+            ".m.m.m.m.m",
+            "m.m.m.m.m.",
+            ".m.m.m.m.m",
+            "kkkkkkkkkk"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "m",
+            ".",
+            "m",
+            ".",
+            "m",
+            "k"
+          ]
+        }
+      }
+    },
+    {
+      "name": "veil_back",
+      "from": [-4.5, -6, -5.5],
+      "size": [9, 6, 1],
+      "fill": { "type": "solid", "colors": ["."] },
+      "faces": {
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "m.m.m.m.m",
+            ".m.m.m.m.",
+            "m.m.m.m.m",
+            ".m.m.m.m.",
+            "m.m.m.m.m",
+            "kkkkkkkkk"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            ".m.m.m.m.",
+            "m.m.m.m.m",
+            ".m.m.m.m.",
+            "m.m.m.m.m",
+            ".m.m.m.m.",
+            "kkkkkkkkk"
+          ]
+        }
+      }
+    }
+  ]
+}
