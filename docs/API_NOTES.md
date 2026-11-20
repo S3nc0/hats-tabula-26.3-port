@@ -209,3 +209,15 @@ All signatures were read in the decompiled 26.3 / Fabric API 0.166.2 sources (`m
 | `InputWithModifiers` / `KeyEvent` | `hasControlDownWithQuirk()` (Cmd on macOS, `InputQuirks.EDIT_SHORTCUT_KEY_MODIFIER`), `hasShiftDown()`; `KeyEvent.key()` is the SDL scancode, `shortcutKey()` the layout keycode | `InputWithModifiers.java`, `KeyEvent.java`, `InputQuirks.java` | 2026-11-20 |
 | `InputConstants.isKeyDown` / mouse buttons | `public static boolean isKeyDown(final int key)`; `KEY_LCONTROL 224`, `KEY_LGUI 227`, `KEY_RCONTROL 228`, `KEY_RGUI 231`, `KEY_DELETE 76`, `KEY_HOME 74`; `MOUSE_BUTTON_LEFT 1`, `MIDDLE 2`, `RIGHT 3` | `InputConstants.java` | 2026-11-20 |
 | `TestInput` (Fabric client gametest) | key events are sent with modifiers `0`; `holdControl()` holds `KEY_LGUI` on macOS, `KEY_LCONTROL` elsewhere, so shortcuts also read the live key state | `fabric-client-gametest-api-v1!impl/.../TestInputImpl.java:108,192` | 2026-11-20 |
+
+## Phase 6: Tabula panels & Hats export (verified 2026-11-20)
+| Symbol | Exact signature | Verified in | Date |
+|---|---|---|---|
+| `FabricLoader.getGameDir` | `Path getGameDir()` | `fabric-loader-0.20.1.jar!net/fabricmc/loader/api/FabricLoader.java` | 2026-11-20 |
+| `FabricLoader.getEntrypoints` | `<T> List<T> getEntrypoints(String key, Class<T> type)` | `fabric-loader-0.20.1.jar!net/fabricmc/loader/api/FabricLoader.java` | 2026-11-20 |
+| `EditBox.setEditable` / `keyPressed` | `public void setEditable(final boolean isEditable)`; `public boolean keyPressed(final KeyEvent event)` (handles Backspace/Delete/arrows directly when focused) | `net/minecraft/client/gui/components/EditBox.java:272,548` | 2026-11-20 |
+| `Screen.keyPressed` / `onClose` | checks `event.isEscape() && this.shouldCloseOnEsc()` before widget delegation and invokes `onClose()` | `net/minecraft/client/gui/screens/Screen.java:129,204` | 2026-11-20 |
+| `I18n.get` | `public static String get(final String id, final Object... args)` | `net/minecraft/client/resources/language/I18n.java:11` | 2026-11-20 |
+| `Mth.clamp` | `public static float clamp(final float value, final float min, final float max)` | `net/minecraft/util/Mth.java:102` | 2026-11-20 |
+| `GuiGraphicsExtractor.enableScissor` / `disableScissor` | `public void enableScissor(final int x0, final int y0, final int x1, final int y1)`; `public void disableScissor()` | `net/minecraft/client/gui/GuiGraphicsExtractor.java:157,162` | 2026-11-20 |
+
