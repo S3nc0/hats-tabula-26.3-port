@@ -26,7 +26,7 @@ def hatTask = { String name, String description, List<Object> taskArgs ->
         mainClass = 'ichunport.hats.data.HatsData'
         systemProperty 'java.awt.headless', 'true'
         args(taskArgs.collect { it instanceof Provider ? it.get().asFile.path : it.toString() })
-        inputs.dir(specsDir)
+        inputs.dir(specsDir).optional() // the specs folder may not exist yet (review RISK-5)
         inputs.file(langFile)
     }
 }
