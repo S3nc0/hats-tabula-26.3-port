@@ -16,7 +16,7 @@ import ichunport.hats.common.hats.HatResourceHandler;
 import ichunport.ichunutil.client.key.KeyBind;
 import ichunport.ichunutil.common.config.ConfigHandler;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.minecraft.client.KeyMapping;
@@ -52,7 +52,14 @@ public class HatsClient implements ClientModInitializer
 
         //A reload swaps the snapshot on the loader thread; GPU textures are freed on the render thread.
         HatResourceHandler.addListener(snapshot -> Minecraft.getInstance().execute(HatModelCache::clear));
-        ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> client.execute(HatModelCache::clear));
+        //Leaving the game: DISCONNECT runs while the level is still set, so a later frame would bake the hats again.
+        //Clearing once no level is left catches every way out (disconnect, quit to title, failed join).
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if(client.level == null && (HatModelCache.size() > 0 || HatModelCache.liveTextures() > 0))
+            {
+                HatModelCache.clear();
+            }
+        });
     }
 
     /**

@@ -42,3 +42,18 @@ These compiled cleanly and only failed in-game. Check for them in every GUI port
 - **Original bug fixed:** choosing a theme in the config editor never reached the file (`ViewValues#save` only writes when a text/number/toggle control changed). `ConfigClient`'s theme override now calls `save()`.
 - `ResourceHelper` (client) is ported for themes only. Bundled themes are copied from a fixed list, not unzipped by entry name (the original `themes.zip` extraction had no zip-slip check). Theme names from config are rejected if they contain `/`, `\` or `..`. Malformed theme JSON is a WARN, and the current theme stays.
 - The config editor has no menu entry yet (the original used ModMenu). Wiring it to an entry point is Phase 5 (HAT-15).
+
+## Hats: texture lifetime and hardening (Phase 7, 2026-11-20)
+
+- `HatModelCache` owns every hat texture it registers (`hats_port:dynamic/...`): base textures per baked hat and HSB
+  variants (LRU). All releases go through one helper that keeps `liveTextures()`, so tests can count them.
+- 1.16 dropped its hat cache on world unload. Fabric's `ClientPlayConnectionEvents.DISCONNECT` fires on the render thread
+  while `Minecraft.level` is still set, so a clear there ran at once and the next frame baked the visible hats again,
+  keeping their textures alive on the title screen. The cache now clears on `ClientTickEvents.END_CLIENT_TICK` once
+  `client.level` is null.
+- F3+T does not touch our `DynamicTexture`s (TextureManager only reloads `ReloadableTexture`s), so a resource reload
+  keeps the cache; a hat reload (`/hats reload`) bumps the snapshot generation and the cache rebuilds.
+- `HardeningClientGameTest` (one run on this Mac, 854x480, 100 zombies, 20 different hats):
+  median frame 3.5 ms without hats, 6.9 ms with; max 17-18 ms in both, i.e. no spike caused by hats. Five F3+T + hat
+  reloads: 20 textures every time, TextureManager count equal; 0 after leaving the world. Numbers vary per machine; the
+  test only fails on gross regressions (3x median, 6x-median spikes).

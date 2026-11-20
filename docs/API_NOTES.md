@@ -193,3 +193,16 @@ All signatures were read in the decompiled 26.3 / Fabric API 0.166.2 sources (`m
 | `Minecraft.resizeGui` | `public void resizeGui()` (recomputes `window.calculateScale` and calls `gui.screen().resize(...)`) | `net/minecraft/client/Minecraft.java:1512` | 2026-11-20 |
 | `Window.getGuiScale` | `public int getGuiScale()` | `com/mojang/blaze3d/platform/Window.java:701` | 2026-11-20 |
 | `TestInput.resizeWindow` | `void resizeWindow(int width, int height)` | `net/fabricmc/fabric/api/client/gametest/v1/TestInput.java:407` | 2026-11-20 |
+
+
+## Phase 7 hardening
+
+| Symbol | Signature | Source | Checked |
+|---|---|---|---|
+| `ClientTickEvents.END_CLIENT_TICK` | `Event<EndTick>`, `EndTick.onEndTick(Minecraft client)` | `fabric-lifecycle-events-v1/.../api/client/event/lifecycle/v1/ClientTickEvents.java:41,74` | 2026-11-20 |
+| `Minecraft.reloadResourcePacks` | `public CompletableFuture<Void> reloadResourcePacks()` (what F3+T calls) | `net/minecraft/client/Minecraft.java:1027` | 2026-11-20 |
+| `Minecraft.getFrameTimeNs` | `public long getFrameTimeNs()`: ns spent rendering the last frame | `net/minecraft/client/Minecraft.java:1543` | 2026-11-20 |
+| `Gui.overlay` | `public @Nullable Overlay overlay()`: the loading overlay while a reload runs (`Minecraft.gui` is public final) | `net/minecraft/client/gui/Gui.java:296` | 2026-11-20 |
+| `EntityTypes.ZOMBIE` | `public static final EntityType<Zombie> ZOMBIE` (26.3 moved the constants from `EntityType` to `EntityTypes`) | `net/minecraft/world/entity/EntityTypes.java:1076` | 2026-11-20 |
+| `Commands.performPrefixedCommand` | `public void performPrefixedCommand(CommandSourceStack sender, String command)` (26.3 `time set` goes through world clocks, so tests use the command) | `net/minecraft/commands/Commands.java:316` | 2026-11-20 |
+| `TextureManager.byPath` | `private final Map<Identifier, AbstractTexture> byPath`, read by reflection in the hardening gametest only | `net/minecraft/client/renderer/texture/TextureManager.java:30` | 2026-11-20 |
