@@ -24,7 +24,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.TreeSet;
 
-@SuppressWarnings("unchecked") // Workspace#getWorkspace implements Rectangle's raw generic method (original BNS design)
+@SuppressWarnings("unchecked") // inherits getWorkspace, which implements Rectangle's raw generic <W extends Workspace> W getWorkspace() (original BNS design)
 public class WorkspaceConfigs extends Workspace<WorkspaceConfigs>
 {
     public final LinkedHashMap<String, TreeSet<ConfigBase>> modToConfig = new LinkedHashMap<>();

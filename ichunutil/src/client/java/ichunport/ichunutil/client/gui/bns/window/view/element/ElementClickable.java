@@ -14,7 +14,6 @@ import org.apache.commons.lang3.function.TriConsumer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-@SuppressWarnings("unchecked")
 public abstract class ElementClickable<T extends ElementClickable<T>> extends Element<Fragment<?>> //we reset our focus when we're clicked.
 {
     public @NotNull TriConsumer<T, Double, Double> callback;
@@ -34,12 +33,14 @@ public abstract class ElementClickable<T extends ElementClickable<T>> extends El
         this(parent, callback, null);
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public T setDisabled(boolean flag)
     {
         disabled = flag;
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public T setRightClickCallback(TriConsumer<T, Double, Double> rightClickCallback)
     {
         this.rightClickCallback = rightClickCallback;
@@ -76,6 +77,7 @@ public abstract class ElementClickable<T extends ElementClickable<T>> extends El
         return flag;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public void trigger(double mouseX, double mouseY)
     {
         if(renderMinecraftStyle() > 0)
@@ -86,6 +88,7 @@ public abstract class ElementClickable<T extends ElementClickable<T>> extends El
         callback.accept((T)this, mouseX, mouseY);
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public void triggerRMB(double mouseX, double mouseY)
     {
         if(renderMinecraftStyle() > 0)

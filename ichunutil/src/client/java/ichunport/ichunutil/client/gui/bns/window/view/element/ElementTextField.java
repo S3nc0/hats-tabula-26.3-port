@@ -25,7 +25,6 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-@SuppressWarnings("unchecked")
 public class ElementTextField extends Element<Fragment<?>>
 {
     public static final Predicate<String> INTEGERS = (s) ->
@@ -103,12 +102,14 @@ public class ElementTextField extends Element<Fragment<?>>
         super(parent);
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextField> T setDefaultText(String s)
     {
         defaultText = s;
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextField> T setValidator(Predicate<String> validator)
     {
         this.validator = validator;
@@ -120,6 +121,7 @@ public class ElementTextField extends Element<Fragment<?>>
         return this.validator;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextField> T setResponder(Consumer<String> responder)
     {
         this.responder = responder;
@@ -131,18 +133,21 @@ public class ElementTextField extends Element<Fragment<?>>
         return this.responder;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextField> T setEnterResponder(Consumer<String> responder)
     {
         this.enterResponder = responder;
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextField> T setMaxStringLength(int i)
     {
         this.maxStringLength = i;
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextField> T setTextFormatter(BiFunction<String, Integer, FormattedCharSequence> textFormatter)
     {
         this.textFormatter = textFormatter;

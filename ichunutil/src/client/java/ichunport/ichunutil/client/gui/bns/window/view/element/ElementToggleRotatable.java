@@ -20,7 +20,7 @@ public class ElementToggleRotatable extends ElementToggleAbstract<ElementToggleR
     }
 
     @Override
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings("unchecked") // super.setSize is the self-typed <T> builder; T is this class (original BNS design)
     public ElementToggleRotatable setSize(int width, int height)
     {
         if(rotationCount % 2 != 0)

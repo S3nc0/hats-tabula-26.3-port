@@ -33,7 +33,6 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-@SuppressWarnings("unchecked")
 public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
 {
     public List<Item<I>> items = new ArrayList<>();
@@ -52,6 +51,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         super(parent);
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementList<P, I>> T setScrollVertical(ElementScrollBar scroll)
     {
         scrollVert = scroll;
@@ -59,6 +59,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementList<P, I>> T setScrollHorizontal(ElementScrollBar scroll)
     {
         scrollHori = scroll;
@@ -66,18 +67,21 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementList<P, I>> T setDragHandler(BiConsumer<Item<I>, Item<I>> dragHandler)
     {
         this.dragHandler = dragHandler;
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementList<P, I>> T setRearrangeHandler(BiConsumer<Item<I>, Integer> rearrangeHandler)
     {
         this.rearrangeHandler = rearrangeHandler;
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementList<P, I>> T disableBackground() //and border
     {
         this.renderBackground = false;
@@ -214,6 +218,7 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         }
     }
 
+    @SuppressWarnings("unchecked") // children of a list are its Items
     public Item<I> getItemAt(double mouseX, double mouseY)
     {
         Optional<GuiEventListener> child = getChildAt(mouseX, mouseY);

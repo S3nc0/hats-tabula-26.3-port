@@ -17,7 +17,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-@SuppressWarnings("unchecked")
 public abstract class Fragment<P extends Rectangle>
     implements Rectangle, Constrainable, ContainerEventHandler
 {
@@ -88,6 +87,7 @@ public abstract class Fragment<P extends Rectangle>
         this.parent = parent;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends Fragment<?>> T setPos(int x, int y)
     {
         this.posX = x;
@@ -95,6 +95,7 @@ public abstract class Fragment<P extends Rectangle>
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends Fragment<?>> T setSize(int width, int height)
     {
         this.width = width;
@@ -102,6 +103,7 @@ public abstract class Fragment<P extends Rectangle>
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends Fragment<?>> T setConstraint(Constraint constraint)
     {
         this.constraint = constraint;
@@ -118,6 +120,7 @@ public abstract class Fragment<P extends Rectangle>
         return this.constraint;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends Fragment<?>> T setId(String id)
     {
         this.id = id;
@@ -125,6 +128,7 @@ public abstract class Fragment<P extends Rectangle>
     }
 
     @Nullable
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends Fragment<?>> T getById(@NotNull String id)
     {
         if(id.equals(this.id))
@@ -394,7 +398,7 @@ public abstract class Fragment<P extends Rectangle>
     }
 
     @Override
-    @SuppressWarnings("rawtypes")
+    @SuppressWarnings("rawtypes") // signature must match Rectangle#getWorkspace (raw Workspace bound, original BNS design)
     public <W extends Workspace> W getWorkspace()
     {
         return parent.getWorkspace();

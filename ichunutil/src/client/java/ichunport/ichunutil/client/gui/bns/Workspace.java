@@ -27,7 +27,7 @@ import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import java.util.ArrayList;
 import java.util.List;
 
-@SuppressWarnings("unchecked")
+@SuppressWarnings("unchecked") // getWorkspace implements Rectangle's raw generic <W extends Workspace> W getWorkspace(); javac reports that override against the class, so this cannot be narrower. Also covers the self-typed (W)/(T)this casts here (original BNS design)
 public abstract class Workspace<W extends Workspace<W>> extends Screen
     implements Rectangle
 {
@@ -56,7 +56,7 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
 
     public ArrayList<Window<W,?>> windows = new ArrayList<>(); //0 = newest
 
-    @SuppressWarnings("this-escape") // the dock window needs its workspace; it only stores the reference here
+    @SuppressWarnings({"this-escape", "unchecked"}) // the dock window needs its workspace; it only stores the reference here
     protected Workspace(Screen lastScreen, Component title)
     {
         super(title);

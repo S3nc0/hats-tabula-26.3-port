@@ -15,7 +15,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Consumer;
 
-@SuppressWarnings("unchecked")
 public class ElementScrollBar extends Element<Fragment<?>>
 {
     public enum Orientation

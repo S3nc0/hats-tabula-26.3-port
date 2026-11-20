@@ -15,13 +15,14 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
-@SuppressWarnings("unchecked")
+@SuppressWarnings("unchecked") // inherits getWorkspace, which implements Rectangle's raw generic <W extends Workspace> W getWorkspace() (original BNS design)
 public class WindowContextMenu<M extends Workspace<M>, I> extends Window<M, View<?>>
 {
     private final ElementList<ViewContextMenu, I> list;
     private int minWidth = 1;
     private boolean killed;
 
+    @SuppressWarnings("unchecked") // element 1 is the list ViewContextMenu adds
     private WindowContextMenu(M parent)
     {
         super(parent);

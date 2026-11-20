@@ -20,7 +20,7 @@ public interface Rectangle extends Renderable //Yes, ironic that "Boxes & Stuff"
     }
 
     //These methods are for recursiveness to include workspace who has these values
-    @SuppressWarnings("rawtypes")
+    @SuppressWarnings("rawtypes") // original BNS API: callers infer W; a Workspace<?> return would break every call site
     <W extends Workspace> W getWorkspace();
     Minecraft getMinecraft();
     Theme getTheme();

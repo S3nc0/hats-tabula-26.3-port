@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-@SuppressWarnings("unchecked")
+@SuppressWarnings("unchecked") // getWorkspace implements Rectangle's raw generic <W extends Workspace> W getWorkspace(); javac reports that override against the class, so this cannot be narrower. Also covers the self-typed (W)/(T)this casts here (original BNS design)
 public abstract class Window<W extends Workspace<W>, V extends View<?>> extends Fragment<W>
 {
     //TODO get rid of this when working with more advanced UI eg Tabula/CCI

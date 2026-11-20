@@ -9,7 +9,6 @@ import org.apache.commons.lang3.function.TriConsumer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-@SuppressWarnings("unchecked")
 public class ElementToggleAbstract<T extends ElementToggleAbstract<T>> extends ElementClickable<T>
 {
     public String text;
@@ -26,6 +25,7 @@ public class ElementToggleAbstract<T extends ElementToggleAbstract<T>> extends E
         this(parent, s, callback, null);
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public T setToggled(boolean flag)
     {
         toggleState = flag;

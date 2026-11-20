@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-@SuppressWarnings("unchecked") // Window#getWorkspace implements Rectangle's raw generic method (original BNS design)
+@SuppressWarnings("unchecked") // inherits getWorkspace, which implements Rectangle's raw generic <W extends Workspace> W getWorkspace() (original BNS design)
 public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
 {
     //TODO change dock behaviour - window reference is kept, we take the views and render that instead

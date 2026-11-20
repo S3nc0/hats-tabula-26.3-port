@@ -16,7 +16,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Collections;
 import java.util.List;
 
-@SuppressWarnings("unchecked")
 public abstract class Element<P extends Fragment<?>> extends Fragment<P>
 {
     public final static List<Element<?>> INFERTILE = Collections.emptyList();
@@ -28,6 +27,7 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
         super(parent);
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends Element<?>> T setTooltip(String s)
     {
         tooltip = s;

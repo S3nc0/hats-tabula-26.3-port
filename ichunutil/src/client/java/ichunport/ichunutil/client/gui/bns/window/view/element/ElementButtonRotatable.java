@@ -22,7 +22,7 @@ public class ElementButtonRotatable extends ElementButtonAbstract<ElementButtonR
         this(parent, s, rotCount, callback, null);
     }
 
-    @SuppressWarnings({"SuspiciousNameCombination", "unchecked"})
+    @SuppressWarnings({"SuspiciousNameCombination", "unchecked"}) // width/height are swapped on purpose for rotated buttons; super.setSize is the self-typed <T> builder (original BNS design)
     @Override
     public ElementButtonRotatable setSize(int width, int height)
     {

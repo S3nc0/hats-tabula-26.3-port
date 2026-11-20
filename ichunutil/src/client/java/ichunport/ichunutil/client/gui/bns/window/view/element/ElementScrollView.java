@@ -12,7 +12,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-@SuppressWarnings("unchecked")
 public class ElementScrollView extends ElementFertile<Fragment<?>>
 {
     public List<Element<?>> elements = new ArrayList<>();
@@ -26,6 +25,7 @@ public class ElementScrollView extends ElementFertile<Fragment<?>>
         super(parent);
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementScrollView> T setScrollVertical(ElementScrollBar scroll)
     {
         scrollVert = scroll;
@@ -33,6 +33,7 @@ public class ElementScrollView extends ElementFertile<Fragment<?>>
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementScrollView> T setScrollHorizontal(ElementScrollBar scroll)
     {
         scrollHori = scroll;

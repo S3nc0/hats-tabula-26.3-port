@@ -22,7 +22,7 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-@SuppressWarnings("unchecked") // Workspace#getWorkspace implements Rectangle's raw generic method (original BNS design)
+@SuppressWarnings("unchecked") // inherits getWorkspace, which implements Rectangle's raw generic <W extends Workspace> W getWorkspace() (original BNS design)
 public class WorkspaceBnsDemo extends Workspace<WorkspaceBnsDemo>
 {
     public static final String ID_LIST = "demo_list";

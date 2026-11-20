@@ -18,7 +18,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-@SuppressWarnings("unchecked")
 public class ElementTextWrapper extends Element<Fragment<?>>
 {
     private List<String> text = new ArrayList<>();
@@ -33,6 +32,7 @@ public class ElementTextWrapper extends Element<Fragment<?>>
         super(parent);
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextWrapper> T setText(List<String> text)
     {
         this.text.clear();
@@ -40,6 +40,7 @@ public class ElementTextWrapper extends Element<Fragment<?>>
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextWrapper> T setText(String text)
     {
         this.text.clear();
@@ -47,18 +48,21 @@ public class ElementTextWrapper extends Element<Fragment<?>>
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextWrapper> T setCenteredText()
     {
         this.centeredText = true;
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextWrapper> T setNoWrap()
     {
         this.doNotWrap = true;
         return (T)this;
     }
 
+    @SuppressWarnings("unchecked") // self-typed: this is the caller's subtype (original BNS design)
     public <T extends ElementTextWrapper> T setColor(Integer clr)
     {
         this.color = clr;
