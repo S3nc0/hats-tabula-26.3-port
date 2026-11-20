@@ -5,7 +5,8 @@
  * Modified 2026 for the 26.3 Fabric port: the 1.16 handler read heads.zip (class-keyed, SRG field names) and
  * resolved fields by reflection. This one reads entity-id-keyed JSON: the bundled
  * /hats_port/head_info/minecraft.json, then every config/hats_port/head_info/<namespace>.json (for mod mobs, or to
- * override vanilla entries). Bad entries are logged and skipped; nothing here throws into the game.
+ * override vanilla entries). An entry may carry a "baby" object whose fields override the adult ones for babies.
+ * Bad entries are logged and skipped; nothing here throws into the game.
  */
 package ichunport.hats.common.head;
 
@@ -138,7 +139,7 @@ public final class HeadHandler
             }
             try
             {
-                into.put(id, parse(entry.getValue().getAsJsonObject(), true));
+                into.put(id, parse(entry.getValue().getAsJsonObject(), HeadInfo.DEFAULT, true));
             }
             catch(IllegalArgumentException | IllegalStateException | UnsupportedOperationException e)
             {
@@ -147,9 +148,12 @@ public final class HeadHandler
         }
     }
 
-    static HeadInfo parse(JsonObject o, boolean allowAdditional)
+    /**
+     * @param d          the values used for fields the object leaves out (the defaults, or the adult entry for "baby")
+     * @param topLevel   only a top-level entry may have additionalHeads and a baby override
+     */
+    static HeadInfo parse(JsonObject o, HeadInfo d, boolean topLevel)
     {
-        HeadInfo d = HeadInfo.DEFAULT;
         List<String> path = d.modelPath();
         if(o.has("modelPath"))
         {
@@ -171,7 +175,7 @@ public final class HeadHandler
         List<HeadInfo> additional = new ArrayList<>();
         if(o.has("additionalHeads"))
         {
-            if(!allowAdditional)
+            if(!topLevel)
             {
                 throw new IllegalArgumentException("additionalHeads can't be nested");
             }
@@ -182,10 +186,10 @@ public final class HeadHandler
             }
             for(JsonElement e : heads)
             {
-                additional.add(parse(e.getAsJsonObject(), false));
+                additional.add(parse(e.getAsJsonObject(), HeadInfo.DEFAULT, false));
             }
         }
-        return new HeadInfo(path,
+        HeadInfo adult = new HeadInfo(path,
                 bool(o, "isBoss", d.isBoss()),
                 bool(o, "noTopInfo", d.noTopInfo()),
                 bool(o, "affectedByInvisibility", d.affectedByInvisibility()),
@@ -195,9 +199,22 @@ public final class HeadHandler
                 num(o, "hatTiltYaw", d.hatTiltYaw()),
                 vec(o, "headArmorOffset", d.headArmorOffset()),
                 num(o, "headArmorScale", d.headArmorScale()),
-                vec(o, "babyScale", null),
-                vec(o, "babyOffset", null),
+                null,
                 additional);
+        if(o.has("baby"))
+        {
+            if(!topLevel)
+            {
+                throw new IllegalArgumentException("baby can't be nested");
+            }
+            HeadInfo baby = parse(o.getAsJsonObject("baby"), adult, false);
+            adult = new HeadInfo(adult.modelPath(), adult.isBoss(), adult.noTopInfo(), adult.affectedByInvisibility(), adult.headTopCenter(),
+                    adult.headScale(), adult.hatTiltPitch(), adult.hatTiltYaw(), adult.headArmorOffset(), adult.headArmorScale(),
+                    new HeadInfo(baby.modelPath(), adult.isBoss(), baby.noTopInfo(), baby.affectedByInvisibility(), baby.headTopCenter(),
+                            baby.headScale(), baby.hatTiltPitch(), baby.hatTiltYaw(), baby.headArmorOffset(), baby.headArmorScale(), null, List.of()),
+                    adult.additionalHeads());
+        }
+        return adult;
     }
 
     private static boolean bool(JsonObject o, String key, boolean def)

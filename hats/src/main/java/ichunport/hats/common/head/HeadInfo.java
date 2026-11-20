@@ -9,6 +9,8 @@
  */
 package ichunport.hats.common.head;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.List;
 
 /**
@@ -19,17 +21,16 @@ import java.util.List;
  * @param noTopInfo        true when the mob can't wear hats
  * @param headTopCenter    offset from the head pivot to the top-centre of the head, negated (as in 1.16)
  * @param headScale        hat scale compared to a player head
- * @param babyScale        extra scale for baby mobs, or null
- * @param babyOffset       extra translation for baby mobs, or null
+ * @param baby             overrides used when the entity is a baby (26.3 babies often have their own model), or null
  * @param additionalHeads  more heads on the same mob (the wither); each gets its own copy of the hat
  */
 public record HeadInfo(List<String> modelPath, boolean isBoss, boolean noTopInfo, boolean affectedByInvisibility,
                        float[] headTopCenter, float headScale, float hatTiltPitch, float hatTiltYaw,
-                       float[] headArmorOffset, float headArmorScale, float[] babyScale, float[] babyOffset,
+                       float[] headArmorOffset, float headArmorScale, @Nullable HeadInfo baby,
                        List<HeadInfo> additionalHeads)
 {
     public static final HeadInfo DEFAULT = new HeadInfo(List.of("head"), false, false, true, new float[] { 0F, 0.5F, 0F }, 1F, 0F, 0F,
-            new float[] { 0F, 1F / 16F, 0F }, 1.27F, null, null, List.of());
+            new float[] { 0F, 1F / 16F, 0F }, 1.27F, null, List.of());
 
     public HeadInfo
     {
@@ -46,6 +47,12 @@ public record HeadInfo(List<String> modelPath, boolean isBoss, boolean noTopInfo
     public int headCount()
     {
         return 1 + additionalHeads.size();
+    }
+
+    /** This info, or its baby override when {@code baby} is true and one exists. */
+    public HeadInfo forAge(boolean isBaby)
+    {
+        return isBaby && baby != null ? baby : this;
     }
 
     /** The head at {@code index}: 0 is this one, then the additional heads in order. */
