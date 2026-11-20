@@ -16,7 +16,9 @@ claim are in `docs/FEATURES.md`; differences from 1.16 are in `docs/PORTING_NOTE
 
 ### Tabula
 - `.tbl` read/write library (`tabula-format`) that reads 1.16-era projects unchanged.
-- In-game editor: orthographic viewport with picking, move gizmo, ghost player, toolbar, undo/redo for every change.
+- In-game editor (title screen "T" button): orthographic viewport with picking, move gizmo and ghost player; model tree,
+  part/box info, texture panel; New/Open/Save/Save As over `tabula/projects/`; undo/redo for every change.
+- "New Hat" starts from the Hats template and "Export Hats" puts the model straight into Hats.
 
 ### iChunUtil
 - Config system with an in-game editor, BNS window GUI toolkit on the 26.3 GUI pipeline (SDL3 text focus), key handling

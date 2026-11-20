@@ -57,3 +57,22 @@ These compiled cleanly and only failed in-game. Check for them in every GUI port
   median frame 3.5 ms without hats, 6.9 ms with; max 17-18 ms in both, i.e. no spike caused by hats. Five F3+T + hat
   reloads: 20 textures every time, TextureManager count equal; 0 after leaving the world. Numbers vary per machine; the
   test only fails on gross regressions (3x median, 6x-median spikes).
+
+## Tabula editor (Phase 6, 2026-11-20)
+
+- **Viewport is orthographic** (screen = centre + pan + zoom · R · (model − target), R = pitch then yaw). 1.16 used a
+  perspective camera. 26.3 draws GUI 3D through `PictureInPictureRenderer`, which sets an orthographic projection; an
+  orthographic view also keeps picking exact (one ray per pixel, nearer = smaller t). Orbit, pan and zoom behave as in 1.16.
+- **Added a move gizmo** (X/Y/Z handles, ¼-pixel snapping) for the selected part or box. 1.16 moved things only through
+  number fields; those still work.
+- The viewport is not a BNS window: it is drawn as the workspace background, and panels are normal docked windows, so
+  the viewport never steals clicks from panels or the toolbar.
+- Every change goes through `EditorSession.edit` into an immutable project with snapshot undo (limit 1000); drags and
+  typing in one field merge into one step.
+- Files go through an in-game browser over `tabula/projects/` and `tabula/textures/` (no native dialogs; SDL3 and macOS
+  make TinyFD/AWT unreliable). Saves write a temp file and move it into place.
+- Export to Hats: Tabula does not depend on Hats. It writes `config/hats/<name>.tbl` and runs every
+  `tabula_port:hats_exported` entrypoint (`Runnable`); Hats registers `TabulaExportListener`, which reloads hats and clears
+  its model cache.
+- Not ported (FEATURES "Later"): UV dragging on the texture sheet, vanilla model import, Techne/legacy import, Java/JSON
+  export, head/hand info exporter, the in-world display block, multiplayer sessions.

@@ -60,7 +60,14 @@ Evidence is a gametest name (`scripts/client-gametest.sh <module>`), a productio
 | `HAT-12` | Done (Gate 4) | `CommandsClientGameTest` (all subcommands); `setHat`/`getHat` on a production server |
 | `HAT-14` | Done (Gate 4) | `docs/HEAD_INFO_AUDIT.md` (93/93 paths checked against 26.3 models); `HeadInfoClientGameTest` screenshots of the flagged mobs |
 | `HAT-15` | Done (Gate 5) | H key ("Hats Menu", Inventory category), taps shorter than a tick count; client options in the iChunUtil config editor and `WindowHatOptions` |
-| `TAB-01`..`TAB-06`, `TAB-11`, `TAB-12` | Not started (Phase 6) | |
+| `TAB-01` | Done (Gate 6) | `TabulaEditorClientGameTest`: "T" button on the title screen opens the editor; orthographic viewport with grid, axes, picking, orbit/pan/zoom, move gizmo; screenshots `tabula_editor_*`. Orthographic, not 1.16 perspective (PORTING_NOTES) |
+| `TAB-02` | Done (Gate 6) | New / Open / Save / Save As over `tabula/projects/` with an in-game file browser; dirty prompt; Save As then Open gives an identical project |
+| `TAB-03` | Done (Gate 6) | Model tree: click selects, viewport selection shows, visibility toggle, reparent with undo; add/delete/duplicate from the toolbar and shortcuts |
+| `TAB-04` | Done (Gate 6) | Part and box info panels; typed values commit on Enter/focus loss, one undo step per field edit, SDL3 text input on focus, Backspace/Delete edit text instead of deleting the selection |
+| `TAB-05` | Partial (Gate 6) | Texture panel: load/reload/clear a PNG from `tabula/textures/`, UV nets of the boxes drawn over it, saved into the project. Dragging UV rectangles on the sheet is not ported; edit UVs in the info panels |
+| `TAB-06` | Done (Gate 6) | `EditHistoryTest`: 200 random edits undone and redone reproduce every state; drags and typing merge into one step |
+| `TAB-11` | Done (Gate 6) | "New Hat" opens the Hats template; "Export Hats" writes `config/hats/<name>.tbl` (asks before overwriting) and Hats reloads through the `tabula_port:hats_exported` entrypoint; `TabulaExportClientGameTest`: GUI-built hat worn by a zombie, screenshot `hats_exported_on_zombie`. On a remote server the exported hat exists only on that client until the server has the file |
+| `TAB-12` | Done (Gate 6) | Ghost player toggle on the toolbar, translucent player model in the viewport |
 
 ---
 
