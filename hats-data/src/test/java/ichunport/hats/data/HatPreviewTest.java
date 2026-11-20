@@ -121,4 +121,27 @@ class HatPreviewTest
         int sy = (int)Math.round(HatPreview.SIZE * 0.62 - p[1] * HatPreview.SCALE);
         return new int[] { sx, sy };
     }
+
+    /** Like LayerHat, an accessory's hats-accessory-hide-parent-part hides that base part (and its children) in previews. */
+    @Test
+    void viewsHideParentPartsNamedByAccessories()
+    {
+        FaceSpec red = new FaceSpec("solid", List.of("r"), null, null, null, null, null);
+        FaceSpec blue = new FaceSpec("solid", List.of("b"), null, null, null, null, null);
+        CubeSpec crown = new CubeSpec("crown", null, null, new float[] { -2, 0, -2 }, new int[] { 4, 4, 4 }, null, null, null, red, null);
+        CubeSpec plume = new CubeSpec("plume", "crown", null, new float[] { -1, 4, -1 }, new int[] { 2, 4, 2 }, null, null, null, red, null);
+        CubeSpec band = new CubeSpec("band", null, null, new float[] { -1, 0, 3 }, new int[] { 2, 1, 1 }, null, null, null, blue, null);
+        HatSpec spec = new HatSpec("hide_test", "rare", null, null, "hats_port.hat.hide_test", "hats_port.hat.hide_test.desc",
+                new TextureSpec(64, 32, Map.of("r", "#FF0000", "b", "#0000FF")), List.of(crown, plume),
+                List.of(new HatSpec.AccessorySpec("hide_test_band", "hats_port.hat.hide_test_band", List.of(band), List.of("crown"))));
+        Map<String, String> lang = Map.of("hats_port.hat.hide_test", "Hide Test", "hats_port.hat.hide_test.desc", "Preview test.",
+                "hats_port.hat.hide_test_band", "Hide Test Band");
+        BufferedImage front = HatPreview.views(HatBuilder.build(spec, lang), BG)[1];
+        int cx = HatPreview.SIZE / 2;
+        int crownY = (int)(HatPreview.SIZE * 0.62 - 2 * HatPreview.SCALE);
+        int plumeY = (int)(HatPreview.SIZE * 0.62 - 6 * HatPreview.SCALE);
+        assertEquals(BG, front.getRGB(cx, plumeY), "the plume (child of the hidden crown) is hidden too");
+        assertNotEquals(0xFFCC0000, front.getRGB(cx + (int)HatPreview.SCALE, crownY), "the crown is hidden");
+        assertEquals(0xFF0000CC, front.getRGB(cx, (int)(HatPreview.SIZE * 0.62 - 0.5 * HatPreview.SCALE)), "the accessory is drawn");
+    }
 }

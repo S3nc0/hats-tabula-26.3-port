@@ -6,6 +6,7 @@ package ichunport.hats.data;
 import ichunport.hats.data.HatSpec.CubeSpec;
 import ichunport.hats.data.SpecSpace.Face;
 import ichunport.hats.data.SpecSpace.Mat;
+import ichunport.tabula.format.HatNotes;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -14,8 +15,11 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Renders hats without the game: an orthographic, z-buffered, alpha-tested software rasteriser with Minecraft-style
@@ -251,14 +255,47 @@ public final class HatPreview
         return out;
     }
 
-    /** Previews of a hat and its accessories, all shown on together. */
+    /**
+     * Previews of a hat and its accessories, all shown on together. Like LayerHat, the base hat's parts named by an
+     * accessory's {@code hats-accessory-hide-parent-part:} notes are hidden, with their children.
+     */
     public static BufferedImage[] views(List<HatBuilder.Built> built, int background)
     {
-        List<Model> models = new ArrayList<>();
-        for(HatBuilder.Built b : built)
+        Set<String> hidden = new HashSet<>();
+        for(HatBuilder.Built b : built.subList(1, built.size()))
         {
-            models.add(new Model(b.cubes(), b.uvs(), b.texture()));
+            hidden.addAll(HatNotes.parse(b.project()).hideParentParts());
+        }
+        List<Model> models = new ArrayList<>();
+        for(int i = 0; i < built.size(); i++)
+        {
+            HatBuilder.Built b = built.get(i);
+            models.add(new Model(i == 0 ? visible(b.cubes(), hidden) : b.cubes(), b.uvs(), b.texture()));
         }
         return new BufferedImage[] { render(models, View.ISO, background), render(models, View.FRONT, background) };
+    }
+
+    private static List<CubeSpec> visible(List<CubeSpec> cubes, Set<String> hidden)
+    {
+        if(hidden.isEmpty())
+        {
+            return cubes;
+        }
+        Map<String, CubeSpec> byName = new HashMap<>();
+        cubes.forEach(c -> byName.put(c.name(), c));
+        List<CubeSpec> out = new ArrayList<>();
+        for(CubeSpec c : cubes)
+        {
+            boolean show = true;
+            for(CubeSpec at = c; at != null && show; at = at.parent() == null ? null : byName.get(at.parent()))
+            {
+                show = !hidden.contains(at.name());
+            }
+            if(show)
+            {
+                out.add(c);
+            }
+        }
+        return out;
     }
 }
