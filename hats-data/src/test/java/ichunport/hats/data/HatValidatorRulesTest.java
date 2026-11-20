@@ -58,7 +58,7 @@ class HatValidatorRulesTest
         return new HatSpec(
                 "good_rare", "rare", null, null,
                 "hats_port.hat.good_rare", "hats_port.hat.good_rare.desc",
-                new TextureSpec(64, 64, Map.of("a", "#224466", "b", "#88AABB")),
+                new TextureSpec(64, 64, Map.of("a", "#224466", "b", "#88AABB", "c", "#AA4422", "d", "#EEDD88")),
                 cubes,
                 accessories
         );
@@ -208,7 +208,8 @@ class HatValidatorRulesTest
     void tierCubeCountOutOfRange()
     {
         HatSpec g = goodCommonSpec();
-        HatSpec bad = new HatSpec(g.id(), "uncommon", g.pools(), g.worth(), g.nameKey(), g.descriptionKey(), g.texture(), g.cubes(), null);
+        TextureSpec threeColours = new TextureSpec(32, 32, Map.of("a", "#224466", "b", "#88AABB", "c", "#AA4422"));
+        HatSpec bad = new HatSpec(g.id(), "uncommon", g.pools(), g.worth(), g.nameKey(), g.descriptionKey(), threeColours, g.cubes(), null);
         assertSingleProblem("specs/uncommon/good_hat.json", bad, goodLang(), Set.of(), "uncommon hats have 4-10 cubes, this one has 1");
     }
 
@@ -218,7 +219,7 @@ class HatValidatorRulesTest
         HatSpec g = goodCommonSpec();
         AccessorySpec acc = new AccessorySpec("good_acc", "hats_port.hat.good_acc", List.of(goodCube("acc_cube")), null);
         HatSpec bad = new HatSpec(g.id(), g.tier(), g.pools(), g.worth(), g.nameKey(), g.descriptionKey(), g.texture(), g.cubes(), List.of(acc));
-        assertSingleProblem(GOOD_PATH, bad, goodLang(), Set.of(), "common hats have at most 0 accessories");
+        assertSingleProblem(GOOD_PATH, bad, goodLang(), Set.of(), "common hats have 0-0 accessories, this one has 1");
     }
 
     @Test
@@ -463,7 +464,7 @@ class HatValidatorRulesTest
         HatSpec other = new HatSpec(
                 "other_hat", "common", null, null,
                 "hats_port.hat.other_hat", "hats_port.hat.other_hat.desc",
-                new TextureSpec(32, 32, Map.of("a", "#224466")),
+                new TextureSpec(32, 32, Map.of("a", "#224466", "b", "#88AABB")),
                 List.of(goodCube("crown")),
                 null
         );
@@ -511,5 +512,29 @@ class HatValidatorRulesTest
         {
             Locale.setDefault(saved);
         }
+    }
+
+    @Test
+    void epicNeedsAnAccessory()
+    {
+        HatSpec r = goodRareSpec(null);
+        List<CubeSpec> cubes = new ArrayList<>(r.cubes());
+        for(int i = cubes.size(); i < 14; i++)
+        {
+            cubes.add(new CubeSpec("e" + i, null, null, new float[] { -2, i, -2 }, new int[] { 2, 1, 2 }, null, null, null, solidA(), null));
+        }
+        Map<String, String> pal = new LinkedHashMap<>(r.texture().palette());
+        pal.put("e", "#336633");
+        HatSpec bad = new HatSpec("good_rare", "epic", null, null, r.nameKey(), r.descriptionKey(), new TextureSpec(64, 64, pal), cubes, null);
+        assertSingleProblem("specs/epic/good_rare.json", bad, goodLang(), Set.of(), "epic hats have 1-2 accessories, this one has 0");
+    }
+
+    @Test
+    void paletteSizeOutsideTierRange()
+    {
+        HatSpec g = goodCommonSpec();
+        Map<String, String> pal = Map.of("a", "#224466", "b", "#88AABB", "c", "#AA4422", "d", "#EEDD88");
+        HatSpec bad = new HatSpec(g.id(), g.tier(), g.pools(), g.worth(), g.nameKey(), g.descriptionKey(), new TextureSpec(32, 32, pal), g.cubes(), null);
+        assertSingleProblem(GOOD_PATH, bad, goodLang(), Set.of(), "common hats use 2-3 palette colours, this one has 4");
     }
 }

@@ -24,9 +24,21 @@ public final class HatLimits
             "epic", new int[] { 14, 30 },
             "legendary", new int[] { 20, 48 });
 
-    /** Maximum accessories per tier. */
-    public static final Map<String, Integer> TIER_ACCESSORIES = Map.of(
-            "common", 0, "uncommon", 0, "rare", 1, "epic", 2, "legendary", 3);
+    /** Accessories per tier: {min, max}. */
+    public static final Map<String, int[]> TIER_ACCESSORIES = Map.of(
+            "common", new int[] { 0, 0 },
+            "uncommon", new int[] { 0, 0 },
+            "rare", new int[] { 0, 1 },
+            "epic", new int[] { 1, 2 },
+            "legendary", new int[] { 1, 3 });
+
+    /** Palette colours per tier (the hat's texture palette, accessories included): {min, max}. */
+    public static final Map<String, int[]> TIER_PALETTE = Map.of(
+            "common", new int[] { 2, 3 },
+            "uncommon", new int[] { 3, 4 },
+            "rare", new int[] { 4, 6 },
+            "epic", new int[] { 5, 7 },
+            "legendary", new int[] { 6, 8 });
 
     /**
      * Every corner of every cube (after rotation) must lie inside this box: {minX, minY, minZ, maxX, maxY, maxZ}.

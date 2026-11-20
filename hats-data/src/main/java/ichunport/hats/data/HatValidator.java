@@ -134,9 +134,17 @@ public final class HatValidator
         {
             problems.add(spec.tier() + " hats have " + range[0] + "-" + range[1] + " cubes, this one has " + count);
         }
-        if(spec.accessoriesOrEmpty().size() > HatLimits.TIER_ACCESSORIES.get(spec.tier()))
+        int[] accessories = HatLimits.TIER_ACCESSORIES.get(spec.tier());
+        int accessoryCount = spec.accessoriesOrEmpty().size();
+        if(accessoryCount < accessories[0] || accessoryCount > accessories[1])
         {
-            problems.add(spec.tier() + " hats have at most " + HatLimits.TIER_ACCESSORIES.get(spec.tier()) + " accessories");
+            problems.add(spec.tier() + " hats have " + accessories[0] + "-" + accessories[1] + " accessories, this one has " + accessoryCount);
+        }
+        int[] palette = HatLimits.TIER_PALETTE.get(spec.tier());
+        int colours = spec.texture().palette().size();
+        if(colours < palette[0] || colours > palette[1])
+        {
+            problems.add(spec.tier() + " hats use " + palette[0] + "-" + palette[1] + " palette colours, this one has " + colours);
         }
         checkModel(spec, spec.id(), spec.cubes(), problems);
         Set<String> parentCubes = new HashSet<>();
