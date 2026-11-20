@@ -1,0 +1,240 @@
+{
+  "id": "four_seasons_tree",
+  "tier": "legendary",
+  "nameKey": "hats_port.hat.four_seasons_tree",
+  "descriptionKey": "hats_port.hat.four_seasons_tree.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "d": "#4E3322",
+      "b": "#754F36",
+      "p": "#F5A4C4",
+      "k": "#FFE0EE",
+      "g": "#3CA340",
+      "o": "#EA6D20",
+      "w": "#F2F7FB",
+      "i": "#9AC8E8"
+    }
+  },
+  "cubes": [
+    {
+      "name": "base_spring",
+      "from": [-5, 0, 0],
+      "size": [5, 1, 5],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "up": { "type": "noise", "colors": ["g", "p", "k"], "seed": 921 },
+        "front": { "type": "pixels", "pixels": ["gpkgp"] }
+      }
+    },
+    {
+      "name": "base_summer",
+      "from": [0, 0, 0],
+      "size": [5, 1, 5],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "base_autumn",
+      "from": [-5, 0, -5],
+      "size": [5, 1, 5],
+      "fill": { "type": "solid", "colors": ["o"] },
+      "faces": {
+        "up": { "type": "noise", "colors": ["o", "b"], "seed": 922 }
+      }
+    },
+    {
+      "name": "base_winter",
+      "from": [0, 0, -5],
+      "size": [5, 1, 5],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": { "type": "noise", "colors": ["w", "i"], "seed": 923 }
+      }
+    },
+    {
+      "name": "trunk_base",
+      "from": [-1.5, 1, -1.5],
+      "size": [3, 4, 3],
+      "fill": { "type": "stripes", "colors": ["d", "b"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "trunk_upper",
+      "from": [-1, 5, -1],
+      "size": [2, 4, 2],
+      "fill": { "type": "stripes", "colors": ["d", "b"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "bough_spring",
+      "pivot": [-1, 7, 1],
+      "from": [-2.5, -0.5, -0.5],
+      "size": [3, 1, 1],
+      "rotation": [0, 45, -24],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "bough_summer",
+      "pivot": [1, 7, 1],
+      "from": [-0.5, -0.5, -0.5],
+      "size": [3, 1, 1],
+      "rotation": [0, -45, 24],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "bough_autumn",
+      "pivot": [-1, 7, -1],
+      "from": [-2.5, -0.5, -0.5],
+      "size": [3, 1, 1],
+      "rotation": [0, -45, -24],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "bough_winter",
+      "pivot": [1, 7, -1],
+      "from": [-0.5, -0.5, -0.5],
+      "size": [3, 1, 1],
+      "rotation": [0, 45, 24],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "q_spring_core",
+      "from": [-5, 8, -4.5],
+      "size": [5, 4, 9],
+      "fill": { "type": "noise", "colors": ["p", "k"], "seed": 931 }
+    },
+    {
+      "name": "q_spring_out",
+      "from": [-6, 9, -3.5],
+      "size": [1, 3, 7],
+      "fill": { "type": "noise", "colors": ["p", "k"], "seed": 932 }
+    },
+    {
+      "name": "q_spring_front",
+      "from": [-4, 9, 4.5],
+      "size": [4, 3, 1],
+      "fill": { "type": "noise", "colors": ["p", "k"], "seed": 933 }
+    },
+    {
+      "name": "q_spring_back",
+      "from": [-4, 9, -5.5],
+      "size": [4, 3, 1],
+      "fill": { "type": "noise", "colors": ["p", "k"], "seed": 934 }
+    },
+    {
+      "name": "q_summer_core",
+      "from": [0, 8, -4.5],
+      "size": [5, 4, 9],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "q_summer_out",
+      "from": [5, 9, -3.5],
+      "size": [1, 3, 7],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "q_summer_front",
+      "from": [0, 9, 4.5],
+      "size": [4, 3, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "q_summer_back",
+      "from": [0, 9, -5.5],
+      "size": [4, 3, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "q_autumn_tier1",
+      "from": [-5, 12, -4.5],
+      "size": [5, 2, 9],
+      "fill": { "type": "solid", "colors": ["o"] }
+    },
+    {
+      "name": "q_autumn_tier2",
+      "from": [-4, 14, -3.5],
+      "size": [4, 1, 7],
+      "fill": { "type": "solid", "colors": ["o"] }
+    },
+    {
+      "name": "q_autumn_crest",
+      "from": [-3, 15, -2.5],
+      "size": [3, 1, 5],
+      "fill": { "type": "solid", "colors": ["o"] }
+    },
+    {
+      "name": "q_winter_tier1",
+      "from": [0, 12, -4.5],
+      "size": [5, 2, 9],
+      "fill": { "type": "noise", "colors": ["w", "i"], "seed": 937 }
+    },
+    {
+      "name": "q_winter_tier2",
+      "from": [0, 14, -3.5],
+      "size": [4, 1, 7],
+      "fill": { "type": "noise", "colors": ["w", "i"], "seed": 938 }
+    },
+    {
+      "name": "q_winter_crest",
+      "from": [0, 15, -2.5],
+      "size": [3, 1, 5],
+      "fill": { "type": "solid", "colors": ["w"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "seasonal_drifts",
+      "nameKey": "hats_port.hat.seasonal_drifts",
+      "cubes": [
+        {
+          "name": "drift_petal",
+          "from": [-6.2, 6.2, 2.8],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "drift_leaf_summer",
+          "from": [5.6, 6.4, 2.8],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["g"] }
+        },
+        {
+          "name": "drift_leaf_autumn",
+          "from": [-6.2, 13.0, 2.0],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["o"] }
+        },
+        {
+          "name": "drift_snowflake",
+          "from": [5.4, 13.4, 2.0],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        }
+      ]
+    },
+    {
+      "id": "winter_icicles",
+      "nameKey": "hats_port.hat.winter_icicles",
+      "cubes": [
+        {
+          "name": "icicle_1",
+          "from": [4.5, 11.2, 3.6],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["i"] }
+        },
+        {
+          "name": "icicle_2",
+          "from": [4.5, 11.0, -4.6],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["i"] }
+        },
+        {
+          "name": "icicle_3",
+          "from": [2.0, 12.0, 4.6],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        }
+      ]
+    }
+  ]
+}

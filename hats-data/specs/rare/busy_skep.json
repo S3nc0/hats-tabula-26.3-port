@@ -1,0 +1,211 @@
+{
+  "id": "busy_skep",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.busy_skep",
+  "descriptionKey": "hats_port.hat.busy_skep.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "s": "#D4A854",
+      "d": "#A67930",
+      "k": "#241911",
+      "y": "#F4C430",
+      "w": "#EBF5FA",
+      "g": "#5D993E"
+    }
+  },
+  "cubes": [
+    {
+      "name": "skep_base",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "stripes", "colors": ["s", "d"], "direction": "vertical", "period": 1 }
+    },
+    {
+      "name": "skep_mid",
+      "from": [-4, 2, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "stripes", "colors": ["s", "d"], "direction": "vertical", "period": 1 }
+    },
+    {
+      "name": "skep_upper",
+      "from": [-3, 5, -3],
+      "size": [6, 2, 6],
+      "fill": { "type": "stripes", "colors": ["s", "d"], "direction": "vertical", "period": 1 }
+    },
+    {
+      "name": "skep_top",
+      "from": [-2, 7, -2],
+      "size": [4, 2, 4],
+      "fill": { "type": "stripes", "colors": ["s", "d"], "direction": "vertical", "period": 1 }
+    },
+    {
+      "name": "skep_cap",
+      "from": [-1, 9, -1],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "entrance_rim",
+      "from": [-1.5, 0.5, 3.8],
+      "size": [3, 3, 1],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ddd",
+            "dkd",
+            "dkd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "leaf_sprig",
+      "pivot": [-2, 7.5, 1.5],
+      "from": [-2, 0, -0.5],
+      "size": [2, 1, 2],
+      "rotation": [12, 15, -25],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "bee1_body",
+      "pivot": [-5.8, 4.5, 2.5],
+      "from": [-1, -0.5, -1],
+      "size": [2, 1, 2],
+      "rotation": [10, 35, 0],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "kk",
+            "yy"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ky"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bee1_wing_l",
+      "parent": "bee1_body",
+      "from": [-1.5, 0.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "bee1_wing_r",
+      "parent": "bee1_body",
+      "from": [0.5, 0.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "bee2_body",
+      "pivot": [5.8, 5.5, 1.5],
+      "from": [-1, -0.5, -1],
+      "size": [2, 1, 2],
+      "rotation": [-8, -30, 0],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "kk",
+            "yy"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "yk"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bee2_wing_l",
+      "parent": "bee2_body",
+      "from": [-1.5, 0.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "bee2_wing_r",
+      "parent": "bee2_body",
+      "from": [0.5, 0.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "bee3_body",
+      "pivot": [2, 11.2, 1],
+      "from": [-1, -0.5, -1],
+      "size": [2, 1, 2],
+      "rotation": [12, -20, 0],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "kk",
+            "yy"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ky"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bee3_wing_l",
+      "parent": "bee3_body",
+      "from": [-1.5, 0.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "bee3_wing_r",
+      "parent": "bee3_body",
+      "from": [0.5, 0.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "honey_drips",
+      "nameKey": "hats_port.hat.honey_drips",
+      "cubes": [
+        {
+          "name": "drip_1",
+          "from": [-0.5, -1, 4.4],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "drip_2",
+          "from": [1.5, -0.5, 4.2],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "drip_3",
+          "from": [-2.2, -0.5, 4.1],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        }
+      ]
+    }
+  ]
+}

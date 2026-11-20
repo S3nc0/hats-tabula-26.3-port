@@ -1,0 +1,336 @@
+{
+  "id": "chain_reaction",
+  "tier": "legendary",
+  "nameKey": "hats_port.hat.chain_reaction",
+  "descriptionKey": "hats_port.hat.chain_reaction.desc",
+  "texture": {
+    "width": 128,
+    "height": 128,
+    "palette": {
+      "d": "#3B2416",
+      "w": "#8A552F",
+      "b": "#C78A28",
+      "y": "#FFE054",
+      "s": "#C8D4E0",
+      "r": "#E03B34",
+      "c": "#38E0FF",
+      "t": "#1698BA"
+    }
+  },
+  "cubes": [
+    {
+      "name": "stage_plinth",
+      "from": [-11, 0, -3.5],
+      "size": [22, 1, 7],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "dbddbdwdddbdddbddwddbd"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["d"], "outline": "b" }
+      }
+    },
+    {
+      "name": "ramp_tower",
+      "from": [-10, 1, -1],
+      "size": [2, 11, 2],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bb",
+            "ww",
+            "ww",
+            "dw",
+            "ww",
+            "ww",
+            "dw",
+            "ww",
+            "ww",
+            "dw",
+            "bb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ramp_hopper",
+      "from": [-10.5, 12, -1.5],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "bbb",
+            "bdb",
+            "bbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ramp_brace",
+      "from": [-8, 9, -0.5],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "ramp_chute",
+      "pivot": [-9, 11, 0],
+      "from": [0, 0, -1],
+      "size": [6, 1, 2],
+      "rotation": [0, 0, -28],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bbbbbb"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "bbbbbb",
+            "ssssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "marble",
+      "from": [-4, 6, -1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "sc",
+            "ct"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "sc",
+            "cc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "fulcrum_post",
+      "from": [-0.5, 1, -1],
+      "size": [1, 4, 2],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "fulcrum_axle",
+      "from": [-0.5, 4.5, -1.5],
+      "size": [1, 1, 3],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "lever_beam",
+      "pivot": [0, 5, 0],
+      "from": [-4, -0.5, -0.5],
+      "size": [8, 1, 1],
+      "rotation": [0, 0, 16],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "lever_spoon_l",
+      "parent": "lever_beam",
+      "pivot": [-3.5, 0.5, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "lever_rod_r",
+      "parent": "lever_beam",
+      "pivot": [3.5, 0.5, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 5, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "bucket_post",
+      "from": [3, 1, -2.5],
+      "size": [1, 14, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "bucket_arm",
+      "from": [3, 14, -2.5],
+      "size": [2, 1, 3],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "bucket_body",
+      "pivot": [4.5, 12.5, 0],
+      "from": [-1.5, -1.5, -1.5],
+      "size": [3, 3, 3],
+      "rotation": [0, 0, -35],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "sss",
+            "www",
+            "sss"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "sss",
+            "tct",
+            "sss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bucket_water_lip",
+      "parent": "bucket_body",
+      "pivot": [0, 1.5, 0],
+      "from": [-1, -0.5, -1],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["c"] }
+    },
+    {
+      "name": "water_pour_upper",
+      "from": [5.3, 10, -0.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "stripes", "colors": ["c", "t"], "period": 1, "axis": "y" }
+    },
+    {
+      "name": "water_pour_lower",
+      "from": [5.6, 8.5, -0.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "stripes", "colors": ["c", "t"], "period": 1, "axis": "y" }
+    },
+    {
+      "name": "bell_post",
+      "from": [9.5, 1, -1],
+      "size": [1, 14, 2],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "bell_beam",
+      "from": [6.5, 14, -1],
+      "size": [4, 1, 2],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "striker_arm",
+      "pivot": [7, 14, 0],
+      "from": [-0.5, -6, -0.5],
+      "size": [1, 6, 1],
+      "rotation": [0, 0, -14],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "striker_mallet",
+      "parent": "striker_arm",
+      "pivot": [0, -5.5, 0],
+      "from": [-1, -0.5, -1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rr",
+            "rb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bell_hanger",
+      "from": [8, 12, -0.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "bell_crown",
+      "from": [7.5, 10, -1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "bell_skirt",
+      "from": [7, 8, -1.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "byy",
+            "bbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bell_clapper",
+      "from": [8, 7, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "water_splash",
+      "nameKey": "hats_port.hat.water_splash",
+      "cubes": [
+        {
+          "name": "splash_drop_1",
+          "from": [5, 7, 1],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "splash_drop_2",
+          "from": [6.5, 7, -1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["t"] }
+        },
+        {
+          "name": "splash_drop_3",
+          "from": [5.5, 9.5, 1],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        }
+      ]
+    },
+    {
+      "id": "bell_ring_sparks",
+      "nameKey": "hats_port.hat.bell_ring_sparks",
+      "cubes": [
+        {
+          "name": "ring_spark_l",
+          "from": [6.5, 9.5, 1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "ring_spark_r",
+          "from": [10.5, 9.5, -1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        }
+      ]
+    }
+  ]
+}

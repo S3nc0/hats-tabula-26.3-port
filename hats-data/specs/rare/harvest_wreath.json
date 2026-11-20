@@ -1,0 +1,252 @@
+{
+  "id": "harvest_wreath",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.harvest_wreath",
+  "descriptionKey": "hats_port.hat.harvest_wreath.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "w": "#DFB352",
+      "s": "#B8832E",
+      "o": "#E66E24",
+      "c": "#F2D28B",
+      "r": "#B83B28",
+      "g": "#587A34"
+    }
+  },
+  "cubes": [
+    {
+      "name": "ring_front",
+      "from": [-4.5, 0, 3.5],
+      "size": [9, 2, 2],
+      "fill": { "type": "stripes", "colors": ["w", "s"], "period": 1, "axis": "x" }
+    },
+    {
+      "name": "ring_back",
+      "from": [-4.5, 0, -5.5],
+      "size": [9, 2, 2],
+      "fill": { "type": "stripes", "colors": ["w", "s"], "period": 1, "axis": "x" }
+    },
+    {
+      "name": "ring_left",
+      "from": [-5.5, 0, -4.5],
+      "size": [2, 2, 9],
+      "fill": { "type": "stripes", "colors": ["w", "s"], "period": 1, "axis": "z" }
+    },
+    {
+      "name": "ring_right",
+      "from": [3.5, 0, -4.5],
+      "size": [2, 2, 9],
+      "fill": { "type": "stripes", "colors": ["w", "s"], "period": 1, "axis": "z" }
+    },
+    {
+      "name": "wheat_fl",
+      "pivot": [-4.5, 1, 4.5],
+      "from": [-1.5, -1, -1],
+      "size": [3, 2, 2],
+      "rotation": [0, 45, 0],
+      "fill": { "type": "stripes", "colors": ["w", "c", "s"], "period": 1, "axis": "x" }
+    },
+    {
+      "name": "wheat_fr",
+      "pivot": [4.5, 1, 4.5],
+      "from": [-1.5, -1, -1],
+      "size": [3, 2, 2],
+      "rotation": [0, -45, 0],
+      "fill": { "type": "stripes", "colors": ["w", "c", "s"], "period": 1, "axis": "x" }
+    },
+    {
+      "name": "wheat_bl",
+      "pivot": [-4.5, 1, -4.5],
+      "from": [-1.5, -1, -1],
+      "size": [3, 2, 2],
+      "rotation": [0, -45, 0],
+      "fill": { "type": "stripes", "colors": ["w", "s"], "period": 1, "axis": "x" }
+    },
+    {
+      "name": "wheat_br",
+      "pivot": [4.5, 1, -4.5],
+      "from": [-1.5, -1, -1],
+      "size": [3, 2, 2],
+      "rotation": [0, 45, 0],
+      "fill": { "type": "stripes", "colors": ["w", "s"], "period": 1, "axis": "x" }
+    },
+    {
+      "name": "stalk_left",
+      "pivot": [-5, 2, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 4, 2],
+      "rotation": [-12, 0, 32],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "cw",
+            "wc",
+            "sw",
+            "ws"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "cw",
+            "wc",
+            "sw",
+            "ws"
+          ]
+        }
+      }
+    },
+    {
+      "name": "stalk_right",
+      "pivot": [5, 2, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 4, 2],
+      "rotation": [-12, 0, -32],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wc",
+            "cw",
+            "ws",
+            "sw"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "wc",
+            "cw",
+            "ws",
+            "sw"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gourd_front",
+      "from": [-1.5, 1.5, 4],
+      "size": [3, 3, 3],
+      "fill": { "type": "solid", "colors": ["o"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "oso",
+            "oso",
+            "oso"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ooo",
+            "ogo",
+            "ooo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gourd_front_stem",
+      "from": [-0.5, 4.5, 5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "gourd_cream_left",
+      "from": [-6, 1.5, 1.5],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cs",
+            "gc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gourd_orange_right",
+      "from": [4, 1.5, 2],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["o"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "og",
+            "so"
+          ]
+        }
+      }
+    },
+    {
+      "name": "leaf_front_red",
+      "pivot": [2, 1.5, 5],
+      "from": [-1, 0, -0.5],
+      "size": [2, 2, 1],
+      "rotation": [18, -16, -16],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rr",
+            "gr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "leaf_back_olive",
+      "pivot": [-2, 1.5, -5.5],
+      "from": [-1, 0, -0.5],
+      "size": [2, 2, 1],
+      "rotation": [-18, 16, 16],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "rg",
+            "gg"
+          ]
+        }
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "harvest_berries",
+      "nameKey": "hats_port.hat.harvest_berries",
+      "cubes": [
+        {
+          "name": "berry_left",
+          "from": [-3.5, 2, 4.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["r"] }
+        },
+        {
+          "name": "berry_right",
+          "from": [3, 2, 4],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["r"] }
+        },
+        {
+          "name": "berry_back",
+          "from": [2, 2, -5.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["r"] }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "id": "elder_grove",
+  "tier": "legendary",
+  "nameKey": "hats_port.hat.elder_grove",
+  "descriptionKey": "hats_port.hat.elder_grove.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "b": "#5C3D28",
+      "d": "#3B2416",
+      "m": "#5C9E38",
+      "f": "#2D6930",
+      "l": "#93C94A",
+      "t": "#D2BD9B",
+      "a": "#D97B38",
+      "y": "#FFE45E"
+    }
+  },
+  "cubes": [
+    {
+      "name": "stump_base",
+      "from": [-5, 0, -5],
+      "size": [10, 2, 10],
+      "fill": { "type": "stripes", "colors": ["b", "d"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "root_fl",
+      "pivot": [-4.5, 0.5, 4],
+      "from": [-1, -1, -1],
+      "size": [2, 2, 3],
+      "rotation": [20, -25, 0],
+      "fill": { "type": "solid", "colors": ["b"], "outline": "d" }
+    },
+    {
+      "name": "root_fr",
+      "pivot": [4.5, 0.5, 4],
+      "from": [-1, -1, -1],
+      "size": [2, 2, 3],
+      "rotation": [20, 25, 0],
+      "fill": { "type": "solid", "colors": ["b"], "outline": "d" }
+    },
+    {
+      "name": "root_bl",
+      "pivot": [-4.5, 0.5, -4],
+      "from": [-1, -1, -2],
+      "size": [2, 2, 3],
+      "rotation": [-20, 25, 0],
+      "fill": { "type": "solid", "colors": ["b"], "outline": "d" }
+    },
+    {
+      "name": "root_br",
+      "pivot": [4.5, 0.5, -4],
+      "from": [-1, -1, -2],
+      "size": [2, 2, 3],
+      "rotation": [-20, -25, 0],
+      "fill": { "type": "solid", "colors": ["b"], "outline": "d" }
+    },
+    {
+      "name": "stump_trunk",
+      "from": [-4.5, 2, -4.5],
+      "size": [9, 3, 9],
+      "fill": { "type": "stripes", "colors": ["b", "d"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "mmbmmbmmb",
+            "bddbddddb",
+            "bddddbddb"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "mbmmbmmbm",
+            "bddddbddb",
+            "bddbddddb"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "bmmbmmbmm",
+            "bddbddddb",
+            "bddddbddb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "stump_moss_top",
+      "from": [-5, 5, -5],
+      "size": [10, 1, 10],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "mfmmmfmmmf",
+            "mmmmllmmmm",
+            "fmmmmmllmf",
+            "mmmfmmmmmm",
+            "mlmmmmmfmm",
+            "mmmmfmmmml",
+            "fmmlmmmmmm",
+            "mmmmmffmmm",
+            "mlmmmmmmmf",
+            "mfmmmfmmmm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "oak_trunk",
+      "from": [-1.5, 6, -3],
+      "size": [3, 5, 3],
+      "fill": { "type": "stripes", "colors": ["b", "d"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "oak_canopy_low",
+      "from": [-3.5, 10, -4.5],
+      "size": [7, 3, 6],
+      "fill": { "type": "noise", "colors": ["m", "f"], "seed": 701 }
+    },
+    {
+      "name": "oak_canopy_mid",
+      "from": [-2.5, 13, -3.5],
+      "size": [5, 2, 4],
+      "fill": { "type": "noise", "colors": ["l", "m", "f"], "seed": 702 }
+    },
+    {
+      "name": "oak_canopy_top",
+      "from": [-1.5, 15, -2.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["l"], "outline": "m" }
+    },
+    {
+      "name": "pine_trunk",
+      "from": [-4, 6, 0.5],
+      "size": [2, 3, 2],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "pine_tier_1",
+      "from": [-5.5, 8, -1],
+      "size": [5, 2, 5],
+      "fill": { "type": "solid", "colors": ["f"] }
+    },
+    {
+      "name": "pine_tier_2",
+      "from": [-5, 10, -0.5],
+      "size": [4, 2, 4],
+      "fill": { "type": "solid", "colors": ["f"], "outline": "m" }
+    },
+    {
+      "name": "pine_tier_3",
+      "from": [-4.5, 12, 0],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "pine_tip",
+      "from": [-3.5, 14, 1],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "birch_trunk",
+      "pivot": [3, 6, 1.5],
+      "from": [-1, 0, -1],
+      "size": [2, 5, 2],
+      "rotation": [6, 0, -10],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": ["tt", "dt", "tt", "td", "tt"] },
+        "right": { "type": "pixels", "pixels": ["td", "tt", "dt", "tt", "td"] }
+      }
+    },
+    {
+      "name": "birch_canopy_low",
+      "parent": "birch_trunk",
+      "from": [-2.5, 4, -2.5],
+      "size": [5, 2, 5],
+      "fill": { "type": "noise", "colors": ["l", "m"], "seed": 703 }
+    },
+    {
+      "name": "birch_canopy_top",
+      "parent": "birch_trunk",
+      "from": [-1.5, 6, -1.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "shroom_f_stem",
+      "from": [-1.5, 6, 2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "shroom_f_cap",
+      "from": [-2, 7, 1.5],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["a"] }
+    },
+    {
+      "name": "shroom_side_l",
+      "from": [-5.2, 3, -1],
+      "size": [1, 1, 2],
+      "fill": { "type": "solid", "colors": ["a"] }
+    },
+    {
+      "name": "shroom_side_r",
+      "from": [4.2, 2.5, -1.5],
+      "size": [1, 1, 2],
+      "fill": { "type": "solid", "colors": ["a"] }
+    },
+    {
+      "name": "shroom_top_stem",
+      "from": [0.5, 6, 2.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "shroom_top_cap",
+      "from": [0, 7, 2],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["a"] }
+    },
+    {
+      "name": "lantern_post",
+      "from": [4.5, 5, 1.5],
+      "size": [1, 5, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "lantern_arm",
+      "from": [4.5, 9.5, 1.5],
+      "size": [3, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "lantern_chain",
+      "from": [6.5, 8.5, 1.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "lantern_cap",
+      "from": [6, 7.5, 1],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "lantern_glow",
+      "from": [6, 5.5, 1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "lantern_base",
+      "from": [6, 4.5, 1],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["d"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "firefly_swarm",
+      "nameKey": "hats_port.hat.firefly_swarm",
+      "cubes": [
+        {
+          "name": "firefly_1",
+          "from": [8, 8.5, 2.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "firefly_2",
+          "from": [-6, 11.5, 2.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "firefly_3",
+          "from": [1.5, 16.5, -1],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        }
+      ]
+    },
+    {
+      "id": "grove_owl",
+      "nameKey": "hats_port.hat.grove_owl",
+      "cubes": [
+        {
+          "name": "owl_body",
+          "from": [-5.6, 6, 3.0],
+          "size": [2, 2, 2],
+          "fill": { "type": "solid", "colors": ["t"] },
+          "faces": {
+            "front": { "type": "pixels", "pixels": ["bb", "tt"] }
+          }
+        },
+        {
+          "name": "owl_head",
+          "from": [-5.6, 8, 3.2],
+          "size": [2, 2, 2],
+          "fill": { "type": "solid", "colors": ["b"] },
+          "faces": {
+            "front": { "type": "pixels", "pixels": ["bb", "yy"] }
+          }
+        },
+        {
+          "name": "owl_tuft_l",
+          "from": [-5.8, 10, 3.3],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        }
+      ]
+    }
+  ]
+}

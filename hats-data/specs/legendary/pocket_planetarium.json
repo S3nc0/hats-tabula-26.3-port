@@ -1,0 +1,429 @@
+{
+  "id": "pocket_planetarium",
+  "tier": "legendary",
+  "nameKey": "hats_port.hat.pocket_planetarium",
+  "descriptionKey": "hats_port.hat.pocket_planetarium.desc",
+  "texture": {
+    "width": 128,
+    "height": 128,
+    "palette": {
+      "b": "#D4A138",
+      "k": "#19223B",
+      "y": "#FFE259",
+      "o": "#F57B20",
+      "g": "#43D998",
+      "m": "#E8569C",
+      "c": "#4ABFF7",
+      "v": "#9D68F0"
+    }
+  },
+  "cubes": [
+    {
+      "name": "pedestal_rim",
+      "from": [-5, 0, -5],
+      "size": [10, 1, 10],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bbkbbkbbkb"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "bbkbbkbbkb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "star_dial",
+      "from": [-4, 1, -4],
+      "size": [8, 1, 8],
+      "fill": { "type": "solid", "colors": ["k"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "kykkkkck",
+            "kkkkkkkk",
+            "kkbkkbkk",
+            "kkkbckkk",
+            "kkkcbkkk",
+            "kkbkkbkk",
+            "kkkkkkkk",
+            "kmkkkkvk"
+          ]
+        }
+      }
+    },
+    {
+      "name": "pedestal_lug_n",
+      "from": [-1, 1, -5],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "pedestal_lug_s",
+      "from": [-1, 1, 4],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "pedestal_lug_w",
+      "from": [-5, 1, -1],
+      "size": [1, 1, 2],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "pedestal_lug_e",
+      "from": [4, 1, -1],
+      "size": [1, 1, 2],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "post_lower",
+      "from": [-0.5, 2, -0.5],
+      "size": [1, 5, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "sun_collar",
+      "from": [-1.5, 6, -1.5],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["b"], "outline": "y" }
+    },
+    {
+      "name": "sun_core",
+      "from": [-2, 7, -2],
+      "size": [4, 4, 4],
+      "fill": { "type": "gradient", "colors": ["y", "o"], "direction": "vertical" }
+    },
+    {
+      "name": "sun_cap_x",
+      "from": [-2.5, 7.5, -1.5],
+      "size": [5, 3, 3],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "oyo",
+            "yoy",
+            "oyo"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "oyo",
+            "yoy",
+            "oyo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "sun_cap_z",
+      "from": [-1.5, 7.5, -2.5],
+      "size": [3, 3, 5],
+      "fill": { "type": "solid", "colors": ["o"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "yoy",
+            "oyo",
+            "yoy"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "yoy",
+            "oyo",
+            "yoy"
+          ]
+        }
+      }
+    },
+    {
+      "name": "sun_cap_y",
+      "from": [-1.5, 6.5, -1.5],
+      "size": [3, 5, 3],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "yoy",
+            "oyo",
+            "yoy"
+          ]
+        }
+      }
+    },
+    {
+      "name": "post_upper",
+      "from": [-0.5, 11.5, -0.5],
+      "size": [1, 4, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "post_finial",
+      "from": [-1, 15.5, -1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["b"], "outline": "y" }
+    },
+    {
+      "name": "ring_low_spoke",
+      "from": [0, 4, -0.5],
+      "size": [6, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring_low_n",
+      "from": [-6.5, 4, -6.5],
+      "size": [13, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring_low_s",
+      "from": [-6.5, 4, 5.5],
+      "size": [13, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring_low_w",
+      "from": [-6.5, 4, -5.5],
+      "size": [1, 1, 11],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring_low_e",
+      "from": [5.5, 4, -5.5],
+      "size": [1, 1, 11],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "planet_jade",
+      "from": [-7.5, 3, 2.5],
+      "size": [3, 3, 3],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ggc",
+            "cgg",
+            "gcg"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cgg",
+            "ggc",
+            "cgg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "planet_cerulean",
+      "from": [4.5, 3, -5.5],
+      "size": [3, 3, 3],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ycc",
+            "ccg",
+            "cgc"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "ycc",
+            "ccg",
+            "cyc"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ccc",
+            "cgc",
+            "ycc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ring_high_spoke",
+      "from": [-7, 13.5, -0.5],
+      "size": [7, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring_high_n",
+      "from": [-7.5, 13.5, -7.5],
+      "size": [15, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring_high_s",
+      "from": [-7.5, 13.5, 6.5],
+      "size": [15, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring_high_w",
+      "from": [-7.5, 13.5, -6.5],
+      "size": [1, 1, 13],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring_high_e",
+      "from": [6.5, 13.5, -6.5],
+      "size": [1, 1, 13],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "planet_magenta",
+      "from": [5.5, 12.5, -6.5],
+      "size": [3, 3, 3],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "mmv",
+            "mym",
+            "vmm"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ymv",
+            "mmm",
+            "vmv"
+          ]
+        }
+      }
+    },
+    {
+      "name": "planet_magenta_ring",
+      "from": [4.5, 13.5, -7.5],
+      "size": [5, 1, 5],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            ".yyy.",
+            "y...y",
+            "y...y",
+            "y...y",
+            ".yyy."
+          ]
+        },
+        "down": {
+          "type": "pixels",
+          "pixels": [
+            ".yyy.",
+            "y...y",
+            "y...y",
+            "y...y",
+            ".yyy."
+          ]
+        }
+      }
+    },
+    {
+      "name": "planet_violet",
+      "from": [-8.5, 12.5, -5.5],
+      "size": [3, 3, 3],
+      "fill": { "type": "solid", "colors": ["v"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "vyv",
+            "mvv",
+            "vvm"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "vmv",
+            "yvv",
+            "vvm"
+          ]
+        }
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "tiny_moons",
+      "nameKey": "hats_port.hat.tiny_moons",
+      "cubes": [
+        {
+          "name": "moon_jade",
+          "from": [-8.5, 6.5, 4],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "moon_cerulean",
+          "from": [7.5, 6.5, -4],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "moon_violet",
+          "from": [-9, 16, -4],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        }
+      ]
+    },
+    {
+      "id": "astrolabe_finials",
+      "nameKey": "hats_port.hat.astrolabe_finials",
+      "cubes": [
+        {
+          "name": "finial_fl",
+          "from": [-5.5, 1, 4.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        },
+        {
+          "name": "finial_fr",
+          "from": [4.5, 1, 4.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        },
+        {
+          "name": "finial_bl",
+          "from": [-5.5, 1, -5.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        },
+        {
+          "name": "finial_br",
+          "from": [4.5, 1, -5.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        }
+      ]
+    }
+  ]
+}

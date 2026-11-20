@@ -1,0 +1,88 @@
+{
+  "id": "dish_cap",
+  "tier": "common",
+  "nameKey": "hats_port.hat.dish_cap",
+  "descriptionKey": "hats_port.hat.dish_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "n": "#2F425E",
+      "s": "#DCE5F0",
+      "o": "#FF7A38"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cap_crown",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["n"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "nnnnnnnnn",
+            "noooooonn"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cap_top",
+      "from": [-3.5, 2, -3.5],
+      "size": [7, 1, 7],
+      "fill": { "type": "solid", "colors": ["n"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["n"], "outline": "s" }
+      }
+    },
+    {
+      "name": "cap_visor",
+      "pivot": [0, 0, 4.5],
+      "from": [-3.5, 0, 0],
+      "size": [7, 1, 2],
+      "rotation": [8, 0, 0],
+      "fill": { "type": "solid", "colors": ["n"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["n"], "outline": "o" }
+      }
+    },
+    {
+      "name": "dish_stalk",
+      "pivot": [1.5, 3, -0.5],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [14, -18, 0],
+      "fill": { "type": "solid", "colors": ["n"] }
+    },
+    {
+      "name": "dish_bowl",
+      "parent": "dish_stalk",
+      "pivot": [0, 2, 0],
+      "from": [-2, 0, -2],
+      "size": [4, 1, 4],
+      "rotation": [24, 0, 0],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ssss",
+            "snns",
+            "snns",
+            "ssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_feed",
+      "parent": "dish_bowl",
+      "pivot": [0, 1, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["o"] }
+    }
+  ]
+}

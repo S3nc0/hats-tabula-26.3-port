@@ -1,0 +1,101 @@
+{
+  "id": "double_scoop",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.double_scoop",
+  "descriptionKey": "hats_port.hat.double_scoop.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "c": "#D99A52",
+      "s": "#9E6630",
+      "m": "#7EE0B5",
+      "b": "#6B3D2E"
+    }
+  },
+  "cubes": [
+    {
+      "name": "puddle_base",
+      "from": [-4.2, 0, -4.2],
+      "size": [8, 1, 8],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "scoop_mint",
+      "from": [-3.5, 1, -3.5],
+      "size": [7, 3, 7],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "mbmmmmm",
+            "mmmmbmm",
+            "mmbmmmm"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "mmmbmmm",
+            "mbmmmmm",
+            "mmmmmbm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "melt_drip_mint",
+      "from": [-3.2, -1.5, 3.5],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "scoop_fudge",
+      "from": [-3, 3.8, -3],
+      "size": [6, 3, 6],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "melt_drip_fudge_r",
+      "from": [2.2, 2.2, 2.7],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "melt_drip_fudge_l",
+      "from": [-3.8, 2.0, -1.5],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "cone_rim",
+      "pivot": [0, 6.2, 0],
+      "from": [-3.5, 0, -3.5],
+      "size": [7, 2, 7],
+      "rotation": [-8, 0, 10],
+      "fill": { "type": "checker", "colors": ["c", "s"], "period": 1 }
+    },
+    {
+      "name": "cone_mid",
+      "parent": "cone_rim",
+      "from": [-2.5, 2, -2.5],
+      "size": [5, 3, 5],
+      "fill": { "type": "checker", "colors": ["c", "s"], "period": 1 }
+    },
+    {
+      "name": "cone_upper",
+      "parent": "cone_rim",
+      "from": [-1.5, 5, -1.5],
+      "size": [3, 3, 3],
+      "fill": { "type": "checker", "colors": ["c", "s"], "period": 1 }
+    },
+    {
+      "name": "cone_tip",
+      "parent": "cone_rim",
+      "from": [-1, 8, -1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["c"] }
+    }
+  ]
+}

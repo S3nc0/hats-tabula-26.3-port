@@ -1,0 +1,227 @@
+{
+  "id": "pumpkin_tower",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.pumpkin_tower",
+  "descriptionKey": "hats_port.hat.pumpkin_tower.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "o": "#DF651A",
+      "d": "#8C370C",
+      "h": "#F58F32",
+      "g": "#4A7C34",
+      "l": "#76B550",
+      "y": "#FFE26A",
+      "a": "#FF9F1C"
+    }
+  },
+  "cubes": [
+    {
+      "name": "pumpkin_bot_body",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 5, 9],
+      "fill": { "type": "stripes", "colors": ["o", "h", "d"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "oodooodoo",
+            "oayodoyao",
+            "ooyoooyoo",
+            "dyyyyyyyd",
+            "dyodydoyd"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["o"], "outline": "d" },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "pumpkin_bot_rib_l",
+      "from": [-5, 1, -3],
+      "size": [1, 3, 6],
+      "fill": { "type": "solid", "colors": ["o"], "outline": "d" }
+    },
+    {
+      "name": "pumpkin_bot_rib_r",
+      "from": [4, 1, -3],
+      "size": [1, 3, 6],
+      "fill": { "type": "solid", "colors": ["o"], "outline": "d" }
+    },
+    {
+      "name": "pumpkin_mid_body",
+      "pivot": [0, 7, 0],
+      "from": [-3.5, -2, -3.5],
+      "size": [7, 4, 7],
+      "rotation": [0, 14, -4],
+      "fill": { "type": "stripes", "colors": ["o", "d", "h"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "odyodyo",
+            "oyyoyyo",
+            "ooyyyoo",
+            "oodydoo"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["h"], "outline": "d" },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "pumpkin_mid_rib_l",
+      "parent": "pumpkin_mid_body",
+      "pivot": [0, 0, 0],
+      "from": [-4, -1, -2.5],
+      "size": [1, 2, 5],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["h"] }
+    },
+    {
+      "name": "pumpkin_mid_rib_r",
+      "parent": "pumpkin_mid_body",
+      "pivot": [0, 0, 0],
+      "from": [3, -1, -2.5],
+      "size": [1, 2, 5],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["h"] }
+    },
+    {
+      "name": "pumpkin_top_body",
+      "pivot": [0, 11, 0],
+      "from": [-2.5, -2, -2.5],
+      "size": [5, 4, 5],
+      "rotation": [0, -16, 5],
+      "fill": { "type": "stripes", "colors": ["h", "o", "d"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "oyoyd",
+            "ooooo",
+            "dyyyd",
+            "ddodd"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["o"], "outline": "d" }
+      }
+    },
+    {
+      "name": "pumpkin_top_cap",
+      "parent": "pumpkin_top_body",
+      "pivot": [0, 2, 0],
+      "from": [-2, 0, -2],
+      "size": [4, 1, 4],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["h"], "outline": "d" }
+    },
+    {
+      "name": "stem_base",
+      "parent": "pumpkin_top_body",
+      "pivot": [0, 3, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 2, 2],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "stem_tip",
+      "parent": "stem_base",
+      "pivot": [0, 2, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [-18, 0, 22],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "collar_leaf_1",
+      "pivot": [-4.2, 5.0, 2.5],
+      "from": [-1, -0.5, -1],
+      "size": [2, 1, 2],
+      "rotation": [16, 20, -10],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "collar_leaf_2",
+      "pivot": [4.2, 5.0, 2.5],
+      "from": [-1, -0.5, -1],
+      "size": [2, 1, 2],
+      "rotation": [12, -25, 14],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "collar_leaf_3",
+      "pivot": [-3.2, 9.0, 2.0],
+      "from": [-1, -0.5, -1],
+      "size": [2, 1, 2],
+      "rotation": [18, 12, -15],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "collar_leaf_4",
+      "pivot": [3.2, 9.0, -2.0],
+      "from": [-1, -0.5, -1],
+      "size": [2, 1, 2],
+      "rotation": [-14, 15, 12],
+      "fill": { "type": "solid", "colors": ["l"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "crawling_vines",
+      "nameKey": "hats_port.hat.crawling_vines",
+      "cubes": [
+        {
+          "name": "vine_1",
+          "pivot": [-4.3, 1.5, 2.5],
+          "from": [-0.5, 0, -0.5],
+          "size": [1, 4, 1],
+          "rotation": [0, 0, -12],
+          "fill": { "type": "solid", "colors": ["g"] }
+        },
+        {
+          "name": "vine_2",
+          "pivot": [3.7, 5.0, 2.0],
+          "from": [-0.5, 0, -0.5],
+          "size": [1, 4, 1],
+          "rotation": [0, 0, 14],
+          "fill": { "type": "solid", "colors": ["l"] }
+        },
+        {
+          "name": "vine_curl",
+          "pivot": [-2.7, 9.5, 1.5],
+          "from": [-0.5, 0, -0.5],
+          "size": [1, 3, 1],
+          "rotation": [10, 0, -14],
+          "fill": { "type": "solid", "colors": ["g"] }
+        }
+      ]
+    },
+    {
+      "id": "candle_wisps",
+      "nameKey": "hats_port.hat.candle_wisps",
+      "cubes": [
+        {
+          "name": "wisp_1",
+          "from": [-5.2, 6, 2.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "wisp_2",
+          "from": [4.2, 9.2, 2],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["a"] }
+        },
+        {
+          "name": "wisp_3",
+          "from": [-2.8, 13.5, 1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        }
+      ]
+    }
+  ]
+}

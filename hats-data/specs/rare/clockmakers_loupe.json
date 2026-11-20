@@ -1,0 +1,307 @@
+{
+  "id": "clockmakers_loupe",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.clockmakers_loupe",
+  "descriptionKey": "hats_port.hat.clockmakers_loupe.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "l": "#5C3B28",
+      "b": "#D9A441",
+      "k": "#7A561F",
+      "c": "#929BA3",
+      "g": "#BCEAF5",
+      "w": "#FAF2D8"
+    }
+  },
+  "cubes": [
+    {
+      "name": "leather_band",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["l"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "lblllllbl",
+            "lllllllll"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "lllbllbll",
+            "lllllllll"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "llbllblll",
+            "lllllllll"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["l"], "outline": "k" }
+      }
+    },
+    {
+      "name": "brow_rail",
+      "from": [-4, 1, 4],
+      "size": [8, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wbbbbbbw"
+          ]
+        }
+      }
+    },
+    {
+      "name": "temple_plate_l",
+      "from": [-5, -1, -2.5],
+      "size": [1, 3, 5],
+      "fill": { "type": "solid", "colors": ["k"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "bkkkb",
+            "kkkkk",
+            "bkkkb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "temple_plate_r",
+      "from": [4, -1, -2],
+      "size": [1, 2, 4],
+      "fill": { "type": "solid", "colors": ["k"] }
+    },
+    {
+      "name": "arm_hinge_l",
+      "from": [-5.2, -0.5, 2.5],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "swing_arm_main",
+      "pivot": [-4.8, 0, 4.2],
+      "from": [-0.5, -2.5, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [8, 0, -4],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "loupe_main_bezel",
+      "parent": "swing_arm_main",
+      "pivot": [0, -2.5, 0.5],
+      "from": [0, -2, -0.5],
+      "size": [4, 4, 1],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wbbw",
+            "bg.b",
+            "b.gb",
+            "bbbb"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "bbbb",
+            "b.gb",
+            "bg.b",
+            "bbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "swing_arm_upper",
+      "pivot": [-4.8, 1, 4.0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [20, 0, -6],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "loupe_upper_bezel",
+      "parent": "swing_arm_upper",
+      "pivot": [0.5, 1.8, 0.5],
+      "from": [0, -1.5, -0.5],
+      "size": [3, 3, 1],
+      "rotation": [-12, 0, -6],
+      "fill": { "type": "solid", "colors": ["k"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bbb",
+            "b.b",
+            "bbb"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "bbb",
+            "b.b",
+            "bbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gear_big_l",
+      "pivot": [-5.5, 1.2, -1],
+      "from": [-0.5, -2.5, -2.5],
+      "size": [1, 5, 5],
+      "rotation": [18, 0, 0],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            ".b.b.",
+            "bbkbb",
+            ".kwk.",
+            "bbkbb",
+            ".b.b."
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            ".b.b.",
+            "bbkbb",
+            ".kkk.",
+            "bbkbb",
+            ".b.b."
+          ]
+        }
+      }
+    },
+    {
+      "name": "gear_small_l",
+      "pivot": [-5.4, 3, 2],
+      "from": [-0.5, -1.5, -1.5],
+      "size": [1, 3, 3],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            ".c.",
+            "ckc",
+            ".c."
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            ".c.",
+            "ckc",
+            ".c."
+          ]
+        }
+      }
+    },
+    {
+      "name": "gear_big_r",
+      "pivot": [5.2, 1.2, -0.5],
+      "from": [-0.5, -2.5, -2.5],
+      "size": [1, 5, 5],
+      "rotation": [15, 0, 0],
+      "fill": { "type": "solid", "colors": ["k"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            ".k.k.",
+            "kkbkk",
+            ".bwb.",
+            "kkbkk",
+            ".k.k."
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            ".k.k.",
+            "kkbkk",
+            ".bbb.",
+            "kkbkk",
+            ".k.k."
+          ]
+        }
+      }
+    },
+    {
+      "name": "winding_key",
+      "pivot": [5.2, 2.5, -2.5],
+      "from": [-0.5, -1, -1],
+      "size": [1, 2, 2],
+      "rotation": [20, 0, 0],
+      "fill": { "type": "solid", "colors": ["w"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "jeweler_caliper",
+      "nameKey": "hats_port.hat.jeweler_caliper",
+      "cubes": [
+        {
+          "name": "caliper_arm",
+          "pivot": [4.8, 0.5, 2.5],
+          "from": [-0.5, -0.5, 0],
+          "size": [1, 1, 3],
+          "rotation": [10, 0, 0],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "caliper_lens",
+          "parent": "caliper_arm",
+          "pivot": [0, 0.5, 3],
+          "from": [-0.5, -1, -1.5],
+          "size": [1, 3, 3],
+          "rotation": [0, 0, 14],
+          "fill": { "type": "solid", "colors": ["b"] },
+          "faces": {
+            "left": {
+              "type": "pixels",
+              "pixels": [
+                "bbb",
+                "b.b",
+                "bbb"
+              ]
+            },
+            "right": {
+              "type": "pixels",
+              "pixels": [
+                "bbb",
+                "b.b",
+                "bbb"
+              ]
+            }
+          }
+        },
+        {
+          "name": "caliper_screw",
+          "parent": "caliper_arm",
+          "pivot": [0.5, 0, 1.5],
+          "from": [0, -0.5, -0.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        }
+      ]
+    }
+  ]
+}

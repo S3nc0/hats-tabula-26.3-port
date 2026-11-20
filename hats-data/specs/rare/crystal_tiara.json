@@ -1,0 +1,176 @@
+{
+  "id": "crystal_tiara",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.crystal_tiara",
+  "descriptionKey": "hats_port.hat.crystal_tiara.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "g": "#E6B94C",
+      "b": "#9E7223",
+      "p": "#7B2CBF",
+      "m": "#C77DFF",
+      "k": "#F5B8EE",
+      "w": "#FFF6FF"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band_front",
+      "from": [-4.5, -1.5, 3.6],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"], "outline": "b" },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bgbgggbgg",
+            "ggggggggg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_left",
+      "from": [-4.6, -1.5, -4],
+      "size": [1, 2, 8],
+      "fill": { "type": "solid", "colors": ["g"], "outline": "b" }
+    },
+    {
+      "name": "band_right",
+      "from": [3.6, -1.5, -4],
+      "size": [1, 2, 8],
+      "fill": { "type": "solid", "colors": ["g"], "outline": "b" }
+    },
+    {
+      "name": "band_back",
+      "from": [-4.5, -1.5, -4.6],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "brow_setting",
+      "from": [-3.5, 0.5, 3.5],
+      "size": [7, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "crystal_center_base",
+      "pivot": [0, 0.5, 4],
+      "from": [-1, 0, -1],
+      "size": [2, 6, 2],
+      "rotation": [-6, 0, 0],
+      "fill": { "type": "gradient", "colors": ["m", "p"], "direction": "vertical" },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "km",
+            "km",
+            "mp",
+            "mp",
+            "pp",
+            "pp"
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal_center_tip",
+      "parent": "crystal_center_base",
+      "from": [-0.5, 6, -0.5],
+      "size": [1, 3, 1],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": ["w", "k", "m"] }
+      }
+    },
+    {
+      "name": "crystal_l1",
+      "pivot": [-1.8, 0.8, 3.8],
+      "from": [-1, 0, -1],
+      "size": [2, 6, 2],
+      "rotation": [-6, 0, 18],
+      "fill": { "type": "gradient", "colors": ["k", "m", "p"], "direction": "vertical" }
+    },
+    {
+      "name": "crystal_r1",
+      "pivot": [1.8, 0.8, 3.8],
+      "from": [-1, 0, -1],
+      "size": [2, 6, 2],
+      "rotation": [-6, 0, -18],
+      "fill": { "type": "gradient", "colors": ["k", "m", "p"], "direction": "vertical" }
+    },
+    {
+      "name": "crystal_l2",
+      "pivot": [-3.2, 0.5, 3.4],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 5, 1],
+      "rotation": [-4, 0, 36],
+      "fill": { "type": "gradient", "colors": ["k", "p"], "direction": "vertical" }
+    },
+    {
+      "name": "crystal_r2",
+      "pivot": [3.2, 0.5, 3.4],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 5, 1],
+      "rotation": [-4, 0, -36],
+      "fill": { "type": "gradient", "colors": ["k", "p"], "direction": "vertical" }
+    },
+    {
+      "name": "crystal_l3",
+      "pivot": [-4.1, 0.2, 2.5],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [0, 0, 52],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "crystal_r3",
+      "pivot": [4.1, 0.2, 2.5],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [0, 0, -52],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "side_gem_l",
+      "from": [-5, -0.5, 0],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "side_gem_r",
+      "from": [4, -0.5, 0],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["m"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "prism_glints",
+      "nameKey": "hats_port.hat.prism_glints",
+      "cubes": [
+        {
+          "name": "glint_top",
+          "from": [1.8, 11.2, 3.0],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        },
+        {
+          "name": "glint_l",
+          "from": [-5.2, 7.2, 3.0],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "glint_r",
+          "from": [4.5, 6.8, 3.0],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        }
+      ]
+    }
+  ]
+}

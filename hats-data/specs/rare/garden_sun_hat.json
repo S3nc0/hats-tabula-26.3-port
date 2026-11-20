@@ -1,0 +1,196 @@
+{
+  "id": "garden_sun_hat",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.garden_sun_hat",
+  "descriptionKey": "hats_port.hat.garden_sun_hat.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "s": "#EDE0BE",
+      "w": "#C9B17E",
+      "r": "#C9536B",
+      "d": "#8C3044",
+      "p": "#F5A8BA",
+      "g": "#58964F"
+    }
+  },
+  "cubes": [
+    {
+      "name": "brim_core",
+      "from": [-7.5, 0, -7.5],
+      "size": [15, 1, 15],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "checker", "colors": ["s", "w"], "period": 1 },
+        "down": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "brim_front",
+      "pivot": [0, 0.5, 7.5],
+      "from": [-9.5, -0.5, 0],
+      "size": [19, 1, 3],
+      "rotation": [14, 0, 0],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["s", "w"], "direction": "vertical", "period": 1 },
+        "down": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "brim_back",
+      "pivot": [0, 0.5, -7.5],
+      "from": [-9.5, -0.5, -3],
+      "size": [19, 1, 3],
+      "rotation": [-12, 0, 0],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["s", "w"], "direction": "vertical", "period": 1 },
+        "down": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "brim_left",
+      "pivot": [-7.5, 0.5, 0],
+      "from": [-3, -0.5, -7.5],
+      "size": [3, 1, 15],
+      "rotation": [0, 0, 14],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["s", "w"], "direction": "horizontal", "period": 1 },
+        "down": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "brim_right",
+      "pivot": [7.5, 0.5, 0],
+      "from": [0, -0.5, -7.5],
+      "size": [3, 1, 15],
+      "rotation": [0, 0, -12],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["s", "w"], "direction": "horizontal", "period": 1 },
+        "down": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "ribbon_band",
+      "from": [-4.5, 1, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rrrrrrrrr",
+            "ddddrdddd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "crown_body",
+      "from": [-4, 3, -4],
+      "size": [8, 2, 8],
+      "fill": { "type": "checker", "colors": ["s", "w"], "period": 1 }
+    },
+    {
+      "name": "crown_top",
+      "from": [-3, 5, -3],
+      "size": [6, 1, 6],
+      "fill": { "type": "solid", "colors": ["s"], "outline": "w" }
+    },
+    {
+      "name": "ribbon_tail_l",
+      "pivot": [2, 1.5, -4.5],
+      "from": [-0.5, -0.5, -4],
+      "size": [1, 1, 4],
+      "rotation": [12, 16, 0],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "ribbon_tail_r",
+      "pivot": [3.5, 1.5, -4.5],
+      "from": [-0.5, -0.5, -4],
+      "size": [1, 1, 4],
+      "rotation": [10, -14, 0],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "flower_petals",
+      "pivot": [-5.8, 1.5, 5.2],
+      "from": [-1.5, -0.5, -1.5],
+      "size": [3, 1, 3],
+      "rotation": [14, 20, 12],
+      "fill": { "type": "solid", "colors": ["p"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "prp",
+            "pdp",
+            "prp"
+          ]
+        }
+      }
+    },
+    {
+      "name": "flower_cup",
+      "parent": "flower_petals",
+      "pivot": [0, 0.5, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 1, 2],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "flower_leaf_1",
+      "from": [-7.2, 1.0, 3.8],
+      "size": [2, 1, 2],
+      "rotation": [8, -15, 12],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "flower_leaf_2",
+      "from": [-4.8, 1.0, 6.2],
+      "size": [2, 1, 2],
+      "rotation": [14, 20, 4],
+      "fill": { "type": "solid", "colors": ["g"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "sunhat_butterfly",
+      "nameKey": "hats_port.hat.sunhat_butterfly",
+      "cubes": [
+        {
+          "name": "bf_body",
+          "pivot": [5.5, 2, 4.5],
+          "from": [-0.5, -0.5, -1],
+          "size": [1, 1, 2],
+          "rotation": [12, -25, 10],
+          "fill": { "type": "solid", "colors": ["d"] }
+        },
+        {
+          "name": "bf_wing_l",
+          "parent": "bf_body",
+          "pivot": [-0.5, 0.5, 0],
+          "from": [-2, 0, -1],
+          "size": [2, 1, 2],
+          "rotation": [0, 0, -32],
+          "fill": { "type": "solid", "colors": ["p"], "outline": "r" }
+        },
+        {
+          "name": "bf_wing_r",
+          "parent": "bf_body",
+          "pivot": [0.5, 0.5, 0],
+          "from": [0, 0, -1],
+          "size": [2, 1, 2],
+          "rotation": [0, 0, 32],
+          "fill": { "type": "solid", "colors": ["p"], "outline": "r" }
+        }
+      ]
+    }
+  ]
+}

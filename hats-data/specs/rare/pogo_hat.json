@@ -1,0 +1,206 @@
+{
+  "id": "pogo_hat",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.pogo_hat",
+  "descriptionKey": "hats_port.hat.pogo_hat.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "m": "#D6E2EE",
+      "d": "#4B5B6E",
+      "b": "#2A64B8",
+      "r": "#E03E36",
+      "y": "#F5C542",
+      "w": "#FFF7E6"
+    }
+  },
+  "cubes": [
+    {
+      "name": "head_pad",
+      "from": [-3, 0, -3],
+      "size": [6, 1, 6],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["d"], "outline": "m" }
+      }
+    },
+    {
+      "name": "spring_rod",
+      "from": [-0.5, 1, -0.5],
+      "size": [1, 10, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "coil_1",
+      "pivot": [0, 2.5, 0],
+      "from": [-2, -0.5, -2],
+      "size": [4, 1, 4],
+      "rotation": [10, 0, -14],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wmmw"
+          ]
+        }
+      }
+    },
+    {
+      "name": "coil_2",
+      "pivot": [0, 4.5, 0],
+      "from": [-2, -0.5, -2],
+      "size": [4, 1, 4],
+      "rotation": [-10, 0, 14],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wmmw"
+          ]
+        }
+      }
+    },
+    {
+      "name": "coil_3",
+      "pivot": [0, 6.5, 0],
+      "from": [-2, -0.5, -2],
+      "size": [4, 1, 4],
+      "rotation": [10, 0, -14],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wmmw"
+          ]
+        }
+      }
+    },
+    {
+      "name": "coil_4",
+      "pivot": [0, 8.5, 0],
+      "from": [-2, -0.5, -2],
+      "size": [4, 1, 4],
+      "rotation": [-10, 0, 14],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wmmw"
+          ]
+        }
+      }
+    },
+    {
+      "name": "pogo_bar",
+      "from": [-4.5, 9.5, -0.5],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "grip_left",
+      "from": [-5.5, 9.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "grip_right",
+      "from": [4.5, 9.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "hat_brim",
+      "pivot": [0, 11, 0],
+      "from": [-3.5, -0.5, -3.5],
+      "size": [7, 1, 7],
+      "rotation": [-6, 12, -8],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["b"], "outline": "y" }
+      }
+    },
+    {
+      "name": "hat_band",
+      "parent": "hat_brim",
+      "pivot": [0, 0.5, 0],
+      "from": [-2.5, 0, -2.5],
+      "size": [5, 1, 5],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rryrr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "hat_crown",
+      "parent": "hat_brim",
+      "pivot": [0, 1.5, 0],
+      "from": [-2.5, 0, -2.5],
+      "size": [5, 3, 5],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bbwbb",
+            "bbwbb",
+            "bbbbb"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "bbwbb",
+            "bbwbb",
+            "bbwbb",
+            "bbwbb",
+            "bbwbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "hat_pom",
+      "parent": "hat_brim",
+      "pivot": [0, 4.5, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["y"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "bounce_rings",
+      "nameKey": "hats_port.hat.bounce_rings",
+      "cubes": [
+        {
+          "name": "bounce_spark_l",
+          "from": [-4, 4, 2],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "bounce_spark_r",
+          "from": [3, 6.5, -2.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        },
+        {
+          "name": "bounce_spark_top",
+          "from": [-0.5, 17, -0.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "id": "phoenix_crest",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.phoenix_crest",
+  "descriptionKey": "hats_port.hat.phoenix_crest.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "g": "#E0A82E",
+      "b": "#A16B1A",
+      "d": "#8A2116",
+      "r": "#D93B1C",
+      "o": "#F27B24",
+      "y": "#FFD447",
+      "w": "#FFF4B8"
+    }
+  },
+  "cubes": [
+    {
+      "name": "gold_band",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bgggggggb",
+            "gbbggbbbg"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "bgggggggb",
+            "bbggbggbb"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "bgggggggb",
+            "bbggbggbb"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "bgggggggb",
+            "bbbbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "brow_clasp",
+      "from": [-1.5, 0.5, 4.3],
+      "size": [3, 2, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "brow_spark",
+      "from": [-0.5, 1, 4.8],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "crest_pedestal",
+      "from": [-2.5, 2, -2.5],
+      "size": [5, 2, 6],
+      "fill": { "type": "solid", "colors": ["g"], "outline": "b" }
+    },
+    {
+      "name": "plume_center_low",
+      "pivot": [0, 3.5, 1],
+      "from": [-2, 0, -1],
+      "size": [4, 5, 2],
+      "rotation": [-6, 0, 0],
+      "fill": { "type": "gradient", "colors": ["o", "r", "d"], "direction": "vertical" }
+    },
+    {
+      "name": "plume_center_mid",
+      "parent": "plume_center_low",
+      "pivot": [0, 4.5, 0],
+      "from": [-1.5, 0, -1],
+      "size": [3, 5, 2],
+      "rotation": [-12, 0, 0],
+      "fill": { "type": "gradient", "colors": ["y", "o", "r"], "direction": "vertical" }
+    },
+    {
+      "name": "plume_center_tip",
+      "parent": "plume_center_mid",
+      "pivot": [0, 4.5, 0],
+      "from": [-1, 0, -0.5],
+      "size": [2, 4, 1],
+      "rotation": [-14, 0, 0],
+      "fill": { "type": "gradient", "colors": ["w", "y", "o"], "direction": "vertical" }
+    },
+    {
+      "name": "feather_inner_l",
+      "pivot": [-2, 3.5, 0.5],
+      "from": [-1, 0, -1],
+      "size": [2, 7, 2],
+      "rotation": [-10, 0, 16],
+      "fill": { "type": "gradient", "colors": ["y", "o", "r", "d"], "direction": "vertical" }
+    },
+    {
+      "name": "feather_inner_r",
+      "pivot": [2, 3.5, 0.5],
+      "from": [-1, 0, -1],
+      "size": [2, 7, 2],
+      "rotation": [-10, 0, -16],
+      "fill": { "type": "gradient", "colors": ["y", "o", "r", "d"], "direction": "vertical" }
+    },
+    {
+      "name": "feather_inner_tip_l",
+      "parent": "feather_inner_l",
+      "pivot": [0, 7, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [-10, 0, 8],
+      "fill": { "type": "gradient", "colors": ["w", "y"], "direction": "vertical" }
+    },
+    {
+      "name": "feather_inner_tip_r",
+      "parent": "feather_inner_r",
+      "pivot": [0, 7, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [-10, 0, -8],
+      "fill": { "type": "gradient", "colors": ["w", "y"], "direction": "vertical" }
+    },
+    {
+      "name": "feather_mid_l",
+      "pivot": [-3.5, 2.5, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 6, 2],
+      "rotation": [-14, 0, 30],
+      "fill": { "type": "gradient", "colors": ["y", "o", "r"], "direction": "vertical" }
+    },
+    {
+      "name": "feather_mid_r",
+      "pivot": [3.5, 2.5, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 6, 2],
+      "rotation": [-14, 0, -30],
+      "fill": { "type": "gradient", "colors": ["y", "o", "r"], "direction": "vertical" }
+    },
+    {
+      "name": "feather_outer_l",
+      "pivot": [-4.5, 1.5, -0.5],
+      "from": [-0.5, 0, -1],
+      "size": [1, 5, 2],
+      "rotation": [-16, 0, 44],
+      "fill": { "type": "gradient", "colors": ["y", "o", "d"], "direction": "vertical" }
+    },
+    {
+      "name": "feather_outer_r",
+      "pivot": [4.5, 1.5, -0.5],
+      "from": [-0.5, 0, -1],
+      "size": [1, 5, 2],
+      "rotation": [-16, 0, -44],
+      "fill": { "type": "gradient", "colors": ["y", "o", "d"], "direction": "vertical" }
+    },
+    {
+      "name": "front_flare_l",
+      "pivot": [-1.8, 2.5, 2.5],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 4, 1],
+      "rotation": [12, 0, 14],
+      "fill": { "type": "gradient", "colors": ["y", "o", "r"], "direction": "vertical" }
+    },
+    {
+      "name": "front_flare_r",
+      "pivot": [1.8, 2.5, 2.5],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 4, 1],
+      "rotation": [12, 0, -14],
+      "fill": { "type": "gradient", "colors": ["y", "o", "r"], "direction": "vertical" }
+    },
+    {
+      "name": "rear_plume_base",
+      "pivot": [0, 2.5, -2.5],
+      "from": [-1.5, 0, -1],
+      "size": [3, 5, 2],
+      "rotation": [-28, 0, 0],
+      "fill": { "type": "gradient", "colors": ["o", "r", "d"], "direction": "vertical" }
+    },
+    {
+      "name": "rear_plume_tip",
+      "parent": "rear_plume_base",
+      "pivot": [0, 5, 0],
+      "from": [-1, 0, -0.5],
+      "size": [2, 4, 1],
+      "rotation": [-18, 0, 0],
+      "fill": { "type": "gradient", "colors": ["w", "y", "o"], "direction": "vertical" }
+    },
+    {
+      "name": "temple_wing_crest",
+      "from": [-1, 2, 3],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "ember_plumes",
+      "nameKey": "hats_port.hat.ember_plumes",
+      "cubes": [
+        {
+          "name": "ember_1",
+          "from": [-5.5, 11.5, -1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "ember_2",
+          "from": [4.5, 12, -1],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        },
+        {
+          "name": "ember_3",
+          "from": [-0.5, 18.5, -2.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        }
+      ]
+    },
+    {
+      "id": "gold_cheek_guards",
+      "nameKey": "hats_port.hat.gold_cheek_guards",
+      "cubes": [
+        {
+          "name": "cheek_guard_l",
+          "pivot": [-4.5, 0.5, 1.5],
+          "from": [-0.5, -3, -1],
+          "size": [1, 3, 2],
+          "rotation": [12, 0, -8],
+          "fill": { "type": "solid", "colors": ["g"], "outline": "b" }
+        },
+        {
+          "name": "cheek_guard_r",
+          "pivot": [4.5, 0.5, 1.5],
+          "from": [-0.5, -3, -1],
+          "size": [1, 3, 2],
+          "rotation": [12, 0, 8],
+          "fill": { "type": "solid", "colors": ["g"], "outline": "b" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "id": "autumn_oak",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.autumn_oak",
+  "descriptionKey": "hats_port.hat.autumn_oak.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "d": "#4A2E1B",
+      "b": "#70492D",
+      "g": "#587833",
+      "o": "#E0681F",
+      "r": "#B8361E",
+      "y": "#F2AC29",
+      "t": "#9C6E3B"
+    }
+  },
+  "cubes": [
+    {
+      "name": "turf_disc",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "up": { "type": "noise", "colors": ["g", "g", "o", "r"], "seed": 911 }
+      }
+    },
+    {
+      "name": "root_fl",
+      "pivot": [-1.5, 1, 1.5],
+      "from": [-1, -1, 0],
+      "size": [2, 2, 3],
+      "rotation": [18, -35, 0],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "root_fr",
+      "pivot": [1.5, 1, 1.5],
+      "from": [-1, -1, 0],
+      "size": [2, 2, 3],
+      "rotation": [18, 35, 0],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "root_bl",
+      "pivot": [-1.5, 1, -1.5],
+      "from": [-1, -1, -3],
+      "size": [2, 2, 3],
+      "rotation": [-18, 35, 0],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "root_br",
+      "pivot": [1.5, 1, -1.5],
+      "from": [-1, -1, -3],
+      "size": [2, 2, 3],
+      "rotation": [-18, -35, 0],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "trunk_low",
+      "from": [-1.5, 1, -1.5],
+      "size": [3, 4, 3],
+      "fill": { "type": "stripes", "colors": ["b", "d"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "trunk_mid",
+      "from": [-1, 5, -1],
+      "size": [2, 4, 2],
+      "fill": { "type": "stripes", "colors": ["b", "d"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "limb_l",
+      "pivot": [-1, 6.5, 0],
+      "from": [-3, -0.5, -0.5],
+      "size": [3, 1, 1],
+      "rotation": [0, 0, -28],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "limb_r",
+      "pivot": [1, 6.8, 0],
+      "from": [0, -0.5, -0.5],
+      "size": [3, 1, 1],
+      "rotation": [0, 0, 26],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "canopy_core",
+      "from": [-4.5, 8, -4.5],
+      "size": [9, 4, 9],
+      "fill": { "type": "noise", "colors": ["o", "r", "y"], "seed": 912 }
+    },
+    {
+      "name": "canopy_mid",
+      "from": [-3.5, 12, -3.5],
+      "size": [7, 2, 7],
+      "fill": { "type": "noise", "colors": ["o", "y", "r"], "seed": 913 }
+    },
+    {
+      "name": "canopy_top",
+      "from": [-2.5, 14, -2.5],
+      "size": [5, 1, 5],
+      "fill": { "type": "noise", "colors": ["y", "o"], "seed": 914 }
+    },
+    {
+      "name": "lobe_f",
+      "from": [-3, 8.5, 4.2],
+      "size": [6, 3, 2],
+      "fill": { "type": "noise", "colors": ["o", "y", "r"], "seed": 915 }
+    },
+    {
+      "name": "lobe_b",
+      "from": [-3, 8.5, -6.2],
+      "size": [6, 3, 2],
+      "fill": { "type": "noise", "colors": ["r", "o"], "seed": 916 }
+    },
+    {
+      "name": "lobe_l",
+      "from": [-6.2, 8.5, -3],
+      "size": [2, 3, 6],
+      "fill": { "type": "noise", "colors": ["y", "o", "r"], "seed": 917 }
+    },
+    {
+      "name": "lobe_r",
+      "from": [4.2, 8.5, -3],
+      "size": [2, 3, 6],
+      "fill": { "type": "noise", "colors": ["o", "r", "y"], "seed": 918 }
+    },
+    {
+      "name": "bough_low_l",
+      "from": [-5.5, 7, -1],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "bough_low_r",
+      "from": [2.5, 7, -1.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["o"] }
+    },
+    {
+      "name": "bough_low_f",
+      "from": [-1.5, 7, 2.5],
+      "size": [3, 2, 2],
+      "fill": { "type": "solid", "colors": ["y"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "falling_leaves",
+      "nameKey": "hats_port.hat.falling_leaves",
+      "cubes": [
+        {
+          "name": "leaf_1",
+          "pivot": [-6.2, 6, 2.5],
+          "from": [-1, -0.5, -0.5],
+          "size": [2, 1, 1],
+          "rotation": [12, 15, -24],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "leaf_2",
+          "pivot": [6.0, 5.2, 2.2],
+          "from": [-1, -0.5, -0.5],
+          "size": [2, 1, 1],
+          "rotation": [-14, -20, 22],
+          "fill": { "type": "solid", "colors": ["o"] }
+        },
+        {
+          "name": "leaf_3",
+          "pivot": [-5.2, 3.2, -1.5],
+          "from": [-0.5, -0.5, -0.5],
+          "size": [1, 1, 1],
+          "rotation": [15, 0, 18],
+          "fill": { "type": "solid", "colors": ["r"] }
+        },
+        {
+          "name": "leaf_4",
+          "pivot": [5.2, 2.5, 3.2],
+          "from": [-0.5, -0.5, -0.5],
+          "size": [1, 1, 1],
+          "rotation": [-18, 0, -25],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "leaf_5",
+          "from": [-2.5, 4.8, 4.8],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["o"] }
+        }
+      ]
+    },
+    {
+      "id": "oak_acorns",
+      "nameKey": "hats_port.hat.oak_acorns",
+      "cubes": [
+        {
+          "name": "acorn_1",
+          "from": [-4.2, 6, 0.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["t"] },
+          "faces": {
+            "front": { "type": "pixels", "pixels": ["d", "t"] }
+          }
+        },
+        {
+          "name": "acorn_2",
+          "from": [3.5, 6, -0.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["t"] },
+          "faces": {
+            "front": { "type": "pixels", "pixels": ["d", "t"] }
+          }
+        },
+        {
+          "name": "acorn_3",
+          "from": [0.5, 6, 3.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["t"] },
+          "faces": {
+            "front": { "type": "pixels", "pixels": ["d", "t"] }
+          }
+        }
+      ]
+    }
+  ]
+}

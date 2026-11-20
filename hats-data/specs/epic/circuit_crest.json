@@ -1,0 +1,361 @@
+{
+  "id": "circuit_crest",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.circuit_crest",
+  "descriptionKey": "hats_port.hat.circuit_crest.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "w": "#E6EDF5",
+      "s": "#5B6E85",
+      "d": "#1D2636",
+      "k": "#0F141E",
+      "c": "#2EE6FF",
+      "t": "#159BB8",
+      "g": "#A6B8CC"
+    }
+  },
+  "cubes": [
+    {
+      "name": "helm_top_plate",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "gssgggssg",
+            "swwwwwwws",
+            "swtwwwtws",
+            "swtwcwtws",
+            "swwcccwws",
+            "swtwcwtws",
+            "swtwwwtws",
+            "swwwwwwws",
+            "gssgggssg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "helm_crown_ridge",
+      "from": [-1.5, 2, -4.5],
+      "size": [3, 2, 9],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "scs",
+            "scs",
+            "sts",
+            "scs",
+            "scs",
+            "sts",
+            "scs",
+            "scs",
+            "scs"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "scs",
+            "wcw"
+          ]
+        }
+      }
+    },
+    {
+      "name": "helm_brow_bevel",
+      "from": [-4.5, 0, 4.5],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "gwwwwwwwg",
+            "sswwcwwss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "helm_back_plate",
+      "from": [-4.5, -5.5, -5.5],
+      "size": [9, 6, 1],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "sssssssss",
+            "sdwcccwds",
+            "sdwtctwds",
+            "sddwwwdds",
+            "skkkkkkks",
+            "sssssssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "helm_side_l",
+      "from": [-5, -5, -4.5],
+      "size": [1, 5, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwwww",
+            "wtccwtccw",
+            "wtwwwwctw",
+            "ssdwwwdss",
+            "sssssssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "helm_side_r",
+      "from": [4, -5, -4.5],
+      "size": [1, 5, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwwww",
+            "wcctwcctw",
+            "wtcwwwwtw",
+            "ssdwwwdss",
+            "sssssssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ear_pod_l",
+      "from": [-6, -4, -1.5],
+      "size": [1, 3, 3],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "sss",
+            "dcs",
+            "sss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ear_pod_r",
+      "from": [5, -4, -1.5],
+      "size": [1, 3, 3],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "sss",
+            "scd",
+            "sss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "fin_ant_l",
+      "pivot": [-5.5, -1, -0.5],
+      "from": [-0.5, 0, -1],
+      "size": [1, 7, 2],
+      "rotation": [-22, 0, 10],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "c",
+            "c",
+            "t",
+            "w",
+            "w",
+            "s",
+            "s"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "cs",
+            "cs",
+            "ts",
+            "ws",
+            "ws",
+            "sd",
+            "sd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "fin_ant_r",
+      "pivot": [5.5, -1, -0.5],
+      "from": [-0.5, 0, -1],
+      "size": [1, 7, 2],
+      "rotation": [-22, 0, -10],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "c",
+            "c",
+            "t",
+            "w",
+            "w",
+            "s",
+            "s"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "sc",
+            "sc",
+            "st",
+            "sw",
+            "sw",
+            "ds",
+            "ds"
+          ]
+        }
+      }
+    },
+    {
+      "name": "visor_frame",
+      "from": [-4.5, -4.5, 4.3],
+      "size": [9, 4, 1],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "skkkkkkks",
+            "kccccccck",
+            "ktttttttk",
+            "ddsssssdd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "visor_eye_slit",
+      "from": [-3.5, -3, 5.1],
+      "size": [7, 1, 1],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ccctccc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "visor_cheek_l",
+      "from": [-4.5, -5.5, 4.3],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "visor_cheek_r",
+      "from": [2.5, -5.5, 4.3],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "jaw_guard_l",
+      "from": [-5, -6.5, 1],
+      "size": [1, 2, 4],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "jaw_guard_r",
+      "from": [4, -6.5, 1],
+      "size": [1, 2, 4],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "crest_blade_f",
+      "pivot": [0, 3.5, 3],
+      "from": [-0.5, 0, -1],
+      "size": [1, 3, 2],
+      "rotation": [24, 0, 0],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "c",
+            "c",
+            "w"
+          ]
+        }
+      }
+    },
+    {
+      "name": "crest_blade_b",
+      "pivot": [0, 3.5, -3],
+      "from": [-0.5, 0, -1],
+      "size": [1, 3, 2],
+      "rotation": [-24, 0, 0],
+      "fill": { "type": "solid", "colors": ["s"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "holo_antennae",
+      "nameKey": "hats_port.hat.holo_antennae",
+      "cubes": [
+        {
+          "name": "holo_tip_l",
+          "from": [-7.5, 6.5, -4],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "holo_tip_r",
+          "from": [6.5, 6.5, -4],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        }
+      ]
+    },
+    {
+      "id": "jaw_vents",
+      "nameKey": "hats_port.hat.jaw_vents",
+      "cubes": [
+        {
+          "name": "vent_l",
+          "from": [-5.5, -6, 2],
+          "size": [1, 1, 2],
+          "fill": { "type": "solid", "colors": ["t"] }
+        },
+        {
+          "name": "vent_r",
+          "from": [4.5, -6, 2],
+          "size": [1, 1, 2],
+          "fill": { "type": "solid", "colors": ["t"] }
+        }
+      ]
+    }
+  ]
+}

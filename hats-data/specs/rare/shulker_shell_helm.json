@@ -1,0 +1,241 @@
+{
+  "id": "shulker_shell_helm",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.shulker_shell_helm",
+  "descriptionKey": "hats_port.hat.shulker_shell_helm.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "p": "#7D4B8C",
+      "d": "#4D2B59",
+      "l": "#A876BA",
+      "c": "#F2E4C8",
+      "y": "#F5C76B",
+      "m": "#C982B8"
+    }
+  },
+  "cubes": [
+    {
+      "name": "lower_shell_base",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["p"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "dmmmmmmmd",
+            "dppplpppd"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "dpppppppd",
+            "ddddldddd"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "dppmlpppd",
+            "ddddppddd"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "dppplmppd",
+            "ddddppddd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower_ridge_l",
+      "from": [-5, 0.5, -2.5],
+      "size": [1, 1, 5],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "lower_ridge_r",
+      "from": [4, 0.5, -2.5],
+      "size": [1, 1, 5],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "inner_core",
+      "from": [-3, 1.5, -3],
+      "size": [6, 3, 6],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "cccccc",
+            "cyccyc",
+            "cmccmc"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "cccccc",
+            "ccmmcc",
+            "cccccc"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "cccccc",
+            "ccmmcc",
+            "cccccc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "inner_cap",
+      "from": [-2, 4.5, -2],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "shell_lid_base",
+      "pivot": [0, 3, -4.5],
+      "from": [-4.5, 0, 0],
+      "size": [9, 3, 9],
+      "rotation": [-22, 0, 0],
+      "fill": { "type": "solid", "colors": ["p"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "llpppppll",
+            "pddpppddp",
+            "dmmmmmmdm"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "dpppppppd",
+            "dplllplpd",
+            "ddddddddd"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "dpplllppd",
+            "ppdddddpp",
+            "dpppppppd"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "dpplllppd",
+            "ppdddddpp",
+            "dpppppppd"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["m"], "outline": "d" }
+      }
+    },
+    {
+      "name": "lid_tier_mid",
+      "parent": "shell_lid_base",
+      "pivot": [0, 3, 4.5],
+      "from": [-3.5, 0, -3.5],
+      "size": [7, 2, 7],
+      "fill": { "type": "solid", "colors": ["p"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "dplllpd",
+            "ppdddpp"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["l"], "outline": "d" }
+      }
+    },
+    {
+      "name": "lid_crown",
+      "parent": "lid_tier_mid",
+      "pivot": [0, 2, 0],
+      "from": [-2, 0, -2],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["l"], "outline": "d" }
+    },
+    {
+      "name": "lid_rib_front",
+      "parent": "shell_lid_base",
+      "pivot": [0, 1.5, 9],
+      "from": [-3, -0.5, 0],
+      "size": [6, 1, 1],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "lid_rib_left",
+      "parent": "shell_lid_base",
+      "pivot": [-4.5, 1.5, 4.5],
+      "from": [-1, -0.5, -2.5],
+      "size": [1, 1, 5],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "lid_rib_right",
+      "parent": "shell_lid_base",
+      "pivot": [4.5, 1.5, 4.5],
+      "from": [0, -0.5, -2.5],
+      "size": [1, 1, 5],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "lid_spiral_crest_l",
+      "parent": "lid_tier_mid",
+      "pivot": [-3.5, 1, 0],
+      "from": [-1, -0.5, -2],
+      "size": [1, 1, 4],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "lid_spiral_crest_r",
+      "parent": "lid_tier_mid",
+      "pivot": [3.5, 1, 0],
+      "from": [0, -0.5, -2],
+      "size": [1, 1, 4],
+      "fill": { "type": "solid", "colors": ["d"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "shell_sparkles",
+      "nameKey": "hats_port.hat.shell_sparkles",
+      "cubes": [
+        {
+          "name": "sparkle_1",
+          "from": [-6.5, 7, 2],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "sparkle_2",
+          "from": [5.5, 8, 1],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "sparkle_3",
+          "from": [0, 11.5, 2.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        }
+      ]
+    }
+  ]
+}

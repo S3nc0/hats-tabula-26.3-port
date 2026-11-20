@@ -1,0 +1,137 @@
+{
+  "id": "pearl_circlet",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.pearl_circlet",
+  "descriptionKey": "hats_port.hat.pearl_circlet.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "d": "#2B2242",
+      "s": "#64538F",
+      "t": "#1FA89C",
+      "l": "#8DF8E8"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band_front",
+      "from": [-4.5, -2, 3.6],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ddsssssdd",
+            "sdsssssds"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_back",
+      "from": [-4.5, -2, -4.6],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "band_left",
+      "from": [-4.6, -2, -4.5],
+      "size": [1, 2, 9],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "dddsssddd",
+            "sssssssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_right",
+      "from": [3.6, -2, -4.5],
+      "size": [1, 2, 9],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "dddsssddd",
+            "sssssssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "brow_arch",
+      "from": [-3, -0.5, 3.7],
+      "size": [6, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "cradle_l",
+      "pivot": [-2.6, 0.2, 3.6],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 4, 1],
+      "rotation": [-10, 0, -8],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "cradle_r",
+      "pivot": [2.6, 0.2, 3.6],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 4, 1],
+      "rotation": [-10, 0, 8],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "energy_stalk",
+      "from": [-0.5, 1.2, 3.2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "pearl_core",
+      "from": [-1.5, 3.6, 2],
+      "size": [3, 3, 3],
+      "fill": { "type": "gradient", "colors": ["l", "t"], "direction": "vertical" },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "llt",
+            "ltt",
+            "ttt"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "tll",
+            "ttt",
+            "ttt"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "llt",
+            "ttt",
+            "ttt"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ttt",
+            "tlt",
+            "ttt"
+          ]
+        }
+      }
+    }
+  ]
+}
