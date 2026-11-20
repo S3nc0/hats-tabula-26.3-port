@@ -1,0 +1,670 @@
+/*
+ * Part of the unofficial 26.3 Fabric port of Tabula (LGPL-3.0).
+ * Client gametest for the redesigned Cobble M3 TabulaEditorScreen:
+ * title screen entry, File -> New Hat..., outliner selection/inline rename/drag-to-reparent,
+ * inspector ScrubLabel/NumberField SDL3 textInputEnabled + math ("2*8"), shortcut isolation,
+ * Tab traversal, gizmo/view/? shortcuts, Save As / Open / Export to Hats roundtrip, unsaved ConfirmDialog,
+ * overlap & offscreen checks, and screenshots in both Classic and Dark themes across GUI scales 2/4 and 854x480.
+ */
+package ichunport.tabula.gametest;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.TextInputManager;
+import ichunport.ichunutil.client.gui.ui.UiTheme;
+import ichunport.ichunutil.client.gui.ui.widget.ConfirmDialog;
+import ichunport.ichunutil.client.gui.ui.widget.Tabs;
+import ichunport.ichunutil.client.gui.ui.widget.TextField;
+import ichunport.tabula.client.TabulaClient;
+import ichunport.tabula.client.editor.EditorSession;
+import ichunport.tabula.client.editor.TabulaPaths;
+import ichunport.tabula.client.ui.EditorViewport;
+import ichunport.tabula.client.ui.MenuPopup;
+import ichunport.tabula.client.ui.OutlinerList;
+import ichunport.tabula.client.ui.OutlinerNode;
+import ichunport.tabula.client.ui.TabulaEditorScreen;
+import ichunport.tabula.client.ui.TabulaFileBrowserScreen;
+import ichunport.tabula.client.ui.TabulaNamePromptScreen;
+import ichunport.tabula.client.ui.TabulaProjectPropsScreen;
+import ichunport.tabula.client.ui.TabulaShortcutsScreen;
+import ichunport.tabula.format.TblPart;
+import ichunport.tabula.format.TblProject;
+import ichunport.tabula.format.TblReadResult;
+import ichunport.tabula.format.TblReader;
+import ichunport.tabula.format.edit.ProjectEdits;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.TestInput;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.network.chat.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
+{
+    private static final Logger LOGGER = LoggerFactory.getLogger("tabula_port_gametest");
+
+    @Override
+    public void runTest(ClientGameTestContext context)
+    {
+        boolean prevLegacy = TabulaClient.configClient != null && TabulaClient.configClient.legacyEditor;
+        if(TabulaClient.configClient != null)
+        {
+            TabulaClient.configClient.legacyEditor = false;
+        }
+        int originalScale = context.computeOnClient(mc -> mc.options.guiScale().get());
+        TestInput input = context.getInput();
+
+        Path savedProjectFile = TabulaPaths.projectsDir().resolve("gametest_m3_save.tbl");
+        Path exportedHatFile = TabulaPaths.hatsDir().resolve("gametest_m3_hat.tbl");
+
+        try
+        {
+            context.runOnClient(mc -> UiTheme.select(UiTheme.DEFAULT));
+            input.resizeWindow(1920, 1080);
+            setScale(context, 2);
+
+            // 1. Open TabulaEditorScreen from TitleScreen "T" button.
+            context.waitForScreen(TitleScreen.class);
+            clickButtonByText(context, "T");
+            context.waitForScreen(TabulaEditorScreen.class);
+            context.waitTicks(2);
+            checkLayout(context, "initial_classic_scale2");
+
+            // 2. File -> New Hat... loads HatTemplate + enables hat reference.
+            clickMenuAction(context, "File", Component.translatable("tabula.editor.menu.newHat").getString());
+            context.waitTicks(2);
+            check(context.computeOnClient(mc -> {
+                TabulaEditorScreen s = editor(mc);
+                return !s.session().project().parts().isEmpty()
+                        && s.session().project().texture() != null
+                        && s.session().file() == null
+                        && s.viewport().showHatReference();
+            }), "File -> New Hat... loaded HatTemplate and enabled hat reference");
+
+            // 3. Select first box in outliner; verify SDL3 textInputEnabled, "2*8" -> 16, shortcut isolation, blur, undo.
+            String firstBoxId = context.computeOnClient(mc -> editor(mc).outliner().items().stream()
+                    .filter(n -> !n.isPart())
+                    .map(OutlinerNode::id)
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError("no box in HatTemplate outliner")));
+            clickOutlinerNode(context, firstBoxId);
+            check(context.computeOnClient(mc -> firstBoxId.equals(editor(mc).session().selected())),
+                    "outliner click selected box " + firstBoxId);
+            check(context.computeOnClient(mc -> editor(mc).inspectorField("box.posX") != null),
+                    "selecting box populated Box inspector");
+
+            float origPosX = context.computeOnClient(mc -> ProjectEdits.findBox(editor(mc).session().project(), firstBoxId).orElseThrow().posX());
+            clickInspectorField(context, "box.posX");
+            check(context.computeOnClient(TabulaEditorScreenClientGameTest::isTextInputEnabled),
+                    "clicking box.posX enables SDL3 text input");
+
+            // While EditBox is focused, R/G/S must NOT switch gizmo mode.
+            input.pressKey(InputConstants.KEY_R);
+            context.waitTick();
+            check(context.computeOnClient(mc -> editor(mc).viewport().gizmoMode() == EditorViewport.GizmoMode.MOVE),
+                    "shortcut R is ignored while EditBox has focus");
+
+            clearFocusedField(context);
+            input.typeChars("2*8");
+            input.pressKey(InputConstants.KEY_RETURN);
+            context.waitTick();
+            float afterMathX = context.computeOnClient(mc -> ProjectEdits.findBox(editor(mc).session().project(), firstBoxId).orElseThrow().posX());
+            check(Math.abs(afterMathX - 16F) < 0.001F, "typing '2*8' + Enter set box.posX to 16 (got " + afterMathX + ")");
+
+            // Click empty background (outside widgets, e.g. bottom of texture canvas) to blur.
+            clickEmptyArea(context);
+            check(!context.computeOnClient(TabulaEditorScreenClientGameTest::isTextInputEnabled),
+                    "clicking empty space disables SDL3 text input");
+
+            undo(context);
+            float undonePosX = context.computeOnClient(mc -> ProjectEdits.findBox(editor(mc).session().project(), firstBoxId).orElseThrow().posX());
+            check(Math.abs(undonePosX - origPosX) < 0.001F, "Ctrl/Cmd+Z restored box.posX (" + undonePosX + ")");
+
+            // 4. Tab moves focus into box.posY (NumberField), enables textInput, accepts "2*8", blur + Ctrl/Cmd+Z undoes.
+            float origPosY = context.computeOnClient(mc -> ProjectEdits.findBox(editor(mc).session().project(), firstBoxId).orElseThrow().posY());
+            clickInspectorField(context, "box.posX");
+            boolean reachedPosY = false;
+            for(int i = 0; i < 4; i++)
+            {
+                input.pressKey(InputConstants.KEY_TAB);
+                context.waitTick();
+                if(context.computeOnClient(mc -> {
+                    TextField py = editor(mc).inspectorField("box.posY");
+                    return py != null && py.isFocused();
+                }))
+                {
+                    reachedPosY = true;
+                    break;
+                }
+            }
+            check(reachedPosY, "Tab reached box.posY from box.posX");
+            check(context.computeOnClient(TabulaEditorScreenClientGameTest::isTextInputEnabled),
+                    "Tabbing onto box.posY enabled SDL3 text input");
+            clearFocusedField(context);
+            input.typeChars("2*8");
+            input.pressKey(InputConstants.KEY_RETURN);
+            context.waitTick();
+            float afterMathY = context.computeOnClient(mc -> ProjectEdits.findBox(editor(mc).session().project(), firstBoxId).orElseThrow().posY());
+            check(Math.abs(afterMathY - 16F) < 0.001F, "Tab + '2*8' + Enter set box.posY to 16");
+            clickEmptyArea(context);
+            undo(context);
+            float undonePosY = context.computeOnClient(mc -> ProjectEdits.findBox(editor(mc).session().project(), firstBoxId).orElseThrow().posY());
+            check(Math.abs(undonePosY - origPosY) < 0.001F, "Ctrl/Cmd+Z restored box.posY");
+
+            // 5. Capture screenshots of populated HatTemplate in Classic & Dark across scale 2, scale 4, and 854x480!
+            captureThemeMatrix(context, firstBoxId);
+            input.resizeWindow(1920, 1080);
+            setScale(context, 2);
+            context.runOnClient(mc -> UiTheme.select("classic"));
+            context.waitTicks(2);
+
+            // 6. Double-click inline rename in outliner: Esc cancels, Enter commits, Ctrl+Z/Y undo/redo.
+            String firstPartId = context.computeOnClient(mc -> editor(mc).session().project().parts().getFirst().identifier());
+            String origPartName = context.computeOnClient(mc -> ProjectEdits.findPart(editor(mc).session().project(), firstPartId).orElseThrow().name());
+            doubleClickOutlinerNode(context, firstPartId);
+            check(context.computeOnClient(mc -> editor(mc).getFocused() instanceof TextField && isTextInputEnabled(mc)),
+                    "double-clicking outliner part opens inline rename TextField with SDL text input");
+            input.pressKey(InputConstants.KEY_ESCAPE);
+            context.waitTick();
+            check(context.computeOnClient(mc -> mc.gui.screen() instanceof TabulaEditorScreen
+                            && ProjectEdits.findPart(editor(mc).session().project(), firstPartId).orElseThrow().name().equals(origPartName)),
+                    "Esc cancels inline rename without closing editor or changing part name");
+
+            doubleClickOutlinerNode(context, firstPartId);
+            clearFocusedField(context);
+            input.typeChars("CrownBase");
+            input.pressKey(InputConstants.KEY_RETURN);
+            context.waitTick();
+            check(context.computeOnClient(mc -> ProjectEdits.findPart(editor(mc).session().project(), firstPartId).orElseThrow().name().equals("CrownBase")),
+                    "Enter commits inline rename to CrownBase");
+            undo(context);
+            check(context.computeOnClient(mc -> ProjectEdits.findPart(editor(mc).session().project(), firstPartId).orElseThrow().name().equals(origPartName)),
+                    "Ctrl/Cmd+Z restores original part name");
+
+            // 7. Drag-to-reparent in outliner + undo.
+            context.runOnClient(mc -> editor(mc).session().select(null));
+            clickButtonByText(context, Component.translatable("tabula.gui.tree.addPart").getString());
+            context.waitTick();
+            String addedPartId = context.computeOnClient(mc -> editor(mc).session().selected());
+            check(addedPartId != null && !addedPartId.equals(firstPartId), "+P with no selection added root part " + addedPartId);
+            int rootCountBeforeDrag = context.computeOnClient(mc -> editor(mc).session().project().parts().size());
+            dragOutlinerNode(context, addedPartId, firstPartId);
+            check(context.computeOnClient(mc -> editor(mc).session().project().parts().size() == rootCountBeforeDrag - 1
+                            && ProjectEdits.parentOf(editor(mc).session().project(), addedPartId)
+                                    .map(TblPart::identifier).orElse("").equals(firstPartId)),
+                    "dragging part onto another part reparents it under target");
+            undo(context);
+            check(context.computeOnClient(mc -> editor(mc).session().project().parts().size() == rootCountBeforeDrag
+                            && ProjectEdits.parentOf(editor(mc).session().project(), addedPartId).isEmpty()),
+                    "Ctrl/Cmd+Z restores dragged part to root");
+
+            // 8. Gizmo & view shortcuts + Help (?) modal.
+            clickEmptyArea(context);
+            input.pressKey(InputConstants.KEY_R);
+            context.waitTick();
+            check(context.computeOnClient(mc -> editor(mc).viewport().gizmoMode() == EditorViewport.GizmoMode.ROTATE), "R selects ROTATE gizmo");
+            input.pressKey(InputConstants.KEY_S);
+            context.waitTick();
+            check(context.computeOnClient(mc -> editor(mc).viewport().gizmoMode() == EditorViewport.GizmoMode.SCALE), "S selects SCALE gizmo");
+            input.pressKey(InputConstants.KEY_G);
+            context.waitTick();
+            check(context.computeOnClient(mc -> editor(mc).viewport().gizmoMode() == EditorViewport.GizmoMode.MOVE), "G selects MOVE gizmo");
+            input.pressKey(InputConstants.KEY_F);
+            context.waitTick();
+
+            input.holdShift();
+            input.pressKey(InputConstants.KEY_SLASH);
+            input.releaseShift();
+            context.waitForScreen(TabulaShortcutsScreen.class);
+            context.waitTicks(2);
+            checkLayout(context, "shortcuts_classic");
+            context.takeScreenshot("tabula_editor_shortcuts_classic");
+            input.pressKey(InputConstants.KEY_ESCAPE);
+            context.waitForScreen(TabulaEditorScreen.class);
+
+            // 9. Project Properties modal: inspect both tabs & layout.
+            clickMenuAction(context, "Tools", Component.translatable("tabula.editor.menu.projectProps").getString());
+            context.waitForScreen(TabulaProjectPropsScreen.class);
+            context.waitTicks(2);
+            checkLayout(context, "project_props_project_tab");
+            context.takeScreenshot("tabula_editor_props_classic");
+            // Switch to Hat Metadata tab and verify layout too.
+            context.runOnClient(mc -> {
+                if(mc.gui.screen() instanceof TabulaProjectPropsScreen props)
+                {
+                    for(GuiEventListener child : props.children())
+                    {
+                        if(child instanceof Tabs tabs)
+                        {
+                            tabs.select(1);
+                            break;
+                        }
+                    }
+                }
+            });
+            context.waitTicks(2);
+            checkLayout(context, "project_props_hat_tab");
+            input.pressKey(InputConstants.KEY_ESCAPE);
+            context.waitForScreen(TabulaEditorScreen.class);
+
+            // 10. Save As + Export to Hats + New + Open roundtrip.
+            clickMenuAction(context, "File", Component.translatable("tabula.editor.menu.saveAs").getString());
+            context.waitForScreen(TabulaNamePromptScreen.class);
+            checkLayout(context, "save_as_prompt");
+            context.runOnClient(mc -> ((TabulaNamePromptScreen)mc.gui.screen()).nameField().setValue(""));
+            input.typeChars("gametest_m3_save");
+            context.waitTick();
+            clickButtonByText(context, Component.translatable("tabula.gui.button.save").getString());
+            context.waitForScreen(TabulaEditorScreen.class);
+            context.waitTicks(2);
+            check(Files.isRegularFile(savedProjectFile) && context.computeOnClient(mc -> !editor(mc).session().isDirty()),
+                    "Save As wrote gametest_m3_save.tbl and cleared dirty flag");
+            TblProject expectedProject = context.computeOnClient(mc -> editor(mc).session().project());
+
+            clickMenuAction(context, "File", Component.translatable("tabula.editor.menu.exportHats").getString());
+            context.waitForScreen(TabulaNamePromptScreen.class);
+            context.runOnClient(mc -> ((TabulaNamePromptScreen)mc.gui.screen()).nameField().setValue(""));
+            input.typeChars("gametest_m3_hat");
+            context.waitTick();
+            clickButtonByText(context, Component.translatable("tabula.gui.button.export").getString());
+            context.waitForScreen(TabulaEditorScreen.class);
+            context.waitTicks(2);
+            TblReadResult hatRead = TblReader.read(exportedHatFile);
+            check(Files.isRegularFile(exportedHatFile) && hatRead instanceof TblReadResult.Ok,
+                    "Export to Hats wrote valid config/hats/gametest_m3_hat.tbl");
+
+            clickMenuAction(context, "File", Component.translatable("tabula.gui.button.new").getString());
+            context.waitForScreen(TabulaProjectPropsScreen.class);
+            clickButtonByText(context, Component.translatable("tabula.editor.props.create").getString());
+            context.waitForScreen(TabulaEditorScreen.class);
+            check(context.computeOnClient(mc -> editor(mc).session().project().parts().isEmpty()),
+                    "New Project created blank project");
+
+            clickMenuAction(context, "File", Component.translatable("tabula.editor.menu.open").getString());
+            context.waitForScreen(TabulaFileBrowserScreen.class);
+            checkLayout(context, "file_browser_open");
+            context.runOnClient(mc -> {
+                TabulaFileBrowserScreen browser = (TabulaFileBrowserScreen)mc.gui.screen();
+                List<Path> items = browser.fileList().items();
+                for(int i = 0; i < items.size(); i++)
+                {
+                    if(items.get(i).getFileName().toString().equals("gametest_m3_save.tbl"))
+                    {
+                        browser.fileList().select(i);
+                        break;
+                    }
+                }
+            });
+            context.waitTick();
+            clickButtonByText(context, Component.translatable("tabula.gui.button.open").getString());
+            context.waitForScreen(TabulaEditorScreen.class);
+            context.waitTicks(2);
+            check(context.computeOnClient(mc -> editor(mc).session().project().equals(expectedProject)),
+                    "File -> Open... loaded project identical to Save As");
+
+            // 11. Dirty close opens ConfirmDialog; Esc cancels back to editor; Discard returns to TitleScreen.
+            clickButtonByText(context, Component.translatable("tabula.gui.tree.addPart").getString());
+            context.waitTick();
+            input.pressKey(InputConstants.KEY_ESCAPE);
+            context.waitForScreen(ConfirmDialog.class);
+            checkLayout(context, "unsaved_confirm_dialog");
+            input.pressKey(InputConstants.KEY_ESCAPE);
+            context.waitForScreen(TabulaEditorScreen.class);
+
+            input.pressKey(InputConstants.KEY_ESCAPE);
+            context.waitForScreen(ConfirmDialog.class);
+            clickButtonByText(context, Component.translatable("tabula.editor.dialog.discardConfirm").getString());
+            context.waitForScreen(TitleScreen.class);
+            LOGGER.info("TabulaEditorScreen client gametest passed");
+        }
+        finally
+        {
+            deleteQuietly(savedProjectFile);
+            deleteQuietly(exportedHatFile);
+            context.runOnClient(mc -> UiTheme.select(UiTheme.DEFAULT));
+            input.resizeWindow(1920, 1080);
+            setScale(context, originalScale);
+            if(TabulaClient.configClient != null)
+            {
+                TabulaClient.configClient.legacyEditor = prevLegacy;
+            }
+        }
+    }
+
+    private static void captureThemeMatrix(ClientGameTestContext context, String boxId)
+    {
+        TestInput input = context.getInput();
+        // Ensure box is selected & viewport renders cleanly.
+        context.runOnClient(mc -> editor(mc).session().select(boxId));
+
+        for(String theme : new String[] { "classic", "dark" })
+        {
+            context.runOnClient(mc -> UiTheme.select(theme));
+            input.resizeWindow(1920, 1080);
+            for(int scale : new int[] { 2, 4 })
+            {
+                setScale(context, scale);
+                checkLayout(context, theme + "_scale" + scale);
+                context.takeScreenshot("tabula_editor_" + theme + "_scale" + scale);
+            }
+
+            input.resizeWindow(854, 480);
+            setScale(context, 2);
+            checkLayout(context, theme + "_854x480");
+            context.takeScreenshot("tabula_editor_" + theme + "_854x480");
+        }
+
+        // Narrow breakpoint (< 420) check: 800x480 at GUI scale 2 (width = 400 < 420).
+        context.runOnClient(mc -> UiTheme.select("classic"));
+        input.resizeWindow(800, 480);
+        setScale(context, 2);
+        check(context.computeOnClient(mc -> mc.gui.screen().width < 420), "window entered narrow mode (< 420)");
+        String[] narrowNames = { "Viewport", "Outliner", "Inspector", "Texture" };
+        for(int i = 0; i < narrowNames.length; i++)
+        {
+            String tabName = narrowNames[i];
+            if(i > 0)
+            {
+                context.runOnClient(mc -> {
+                    for(GuiEventListener l : mc.gui.screen().children())
+                    {
+                        if(l instanceof Tabs tabs)
+                        {
+                            tabs.select(java.util.Arrays.asList(narrowNames).indexOf(tabName));
+                            break;
+                        }
+                    }
+                });
+                context.waitTick();
+            }
+            checkLayout(context, "classic_narrow_400x240_" + tabName);
+            if("Inspector".equals(tabName))
+            {
+                context.takeScreenshot("tabula_editor_narrow_classic");
+            }
+        }
+
+        // Menu popup open screenshot at 1920x1080 scale 2 Classic.
+        input.resizeWindow(1920, 1080);
+        setScale(context, 2);
+        clickButtonByText(context, Component.translatable("tabula.editor.menu.file").getString());
+        context.waitForScreen(MenuPopup.class);
+        context.waitTicks(2);
+        context.takeScreenshot("tabula_editor_menu_classic");
+        input.pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(TabulaEditorScreen.class);
+    }
+
+    private static void checkLayout(ClientGameTestContext context, String label)
+    {
+        String issues = context.computeOnClient(mc -> {
+            Screen screen = mc.gui.screen();
+            if(screen == null)
+            {
+                return "no active screen";
+            }
+            StringBuilder sb = new StringBuilder();
+            int sw = screen.width;
+            int sh = screen.height;
+            List<AbstractWidget> visible = new ArrayList<>();
+            for(GuiEventListener l : screen.children())
+            {
+                if(l instanceof AbstractWidget w && w.visible)
+                {
+                    visible.add(w);
+                    if(w.getX() < 0 || w.getY() < 0 || w.getRight() > sw || w.getBottom() > sh
+                            || w.getWidth() <= 0 || w.getHeight() <= 0)
+                    {
+                        sb.append("OFFSCREEN(").append(describe(w)).append(" in ").append(sw).append("x").append(sh).append(") ");
+                    }
+                }
+            }
+            for(int i = 0; i < visible.size(); i++)
+            {
+                AbstractWidget a = visible.get(i);
+                for(int j = i + 1; j < visible.size(); j++)
+                {
+                    AbstractWidget b = visible.get(j);
+                    boolean overlapX = a.getX() < b.getRight() && b.getX() < a.getRight();
+                    boolean overlapY = a.getY() < b.getBottom() && b.getY() < a.getBottom();
+                    if(overlapX && overlapY)
+                    {
+                        sb.append("OVERLAP(").append(describe(a)).append(" vs ").append(describe(b)).append(") ");
+                    }
+                }
+            }
+            return sb.toString();
+        });
+        check(issues.isEmpty(), "layout clean for [" + label + "]: " + issues);
+    }
+
+    private static String describe(AbstractWidget w)
+    {
+        return w.getClass().getSimpleName() + ":" + w.getMessage().getString()
+                + "[" + w.getX() + "," + w.getY() + " " + w.getWidth() + "x" + w.getHeight() + "]";
+    }
+
+    private static void clickMenuAction(ClientGameTestContext context, String menuLabel, String itemLabel)
+    {
+        clickButtonByText(context, menuLabel);
+        context.waitForScreen(MenuPopup.class);
+        double[] pos = context.computeOnClient(mc -> {
+            MenuPopup popup = (MenuPopup)mc.gui.screen();
+            int[] bounds = popup.rowBounds(itemLabel);
+            if(bounds == null)
+            {
+                throw new AssertionError("missing MenuPopup item: " + itemLabel);
+            }
+            return toWindow(mc, bounds[0] + bounds[2] / 2D, bounds[1] + bounds[3] / 2D);
+        });
+        context.getInput().setCursorPos(pos[0], pos[1]);
+        context.waitTick();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+    }
+
+    private static void clickButtonByText(ClientGameTestContext context, String text)
+    {
+        double[] pos = context.computeOnClient(mc -> {
+            Screen screen = mc.gui.screen();
+            for(AbstractWidget w : Screens.getWidgets(screen))
+            {
+                if(w.visible && w.getMessage().getString().equals(text))
+                {
+                    return toWindow(mc, w.getX() + w.getWidth() / 2D, w.getY() + w.getHeight() / 2D);
+                }
+            }
+            throw new AssertionError("no widget with text '" + text + "' on " + screen);
+        });
+        context.getInput().setCursorPos(pos[0], pos[1]);
+        context.waitTick();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+    }
+
+    private static void clickOutlinerNode(ClientGameTestContext context, String id)
+    {
+        double[] pos = context.computeOnClient(mc -> {
+            OutlinerList list = editor(mc).outliner();
+            int[] bounds = list.rowBounds(id);
+            if(bounds == null)
+            {
+                throw new AssertionError("outliner row missing for " + id);
+            }
+            return toWindow(mc, bounds[0] + bounds[2] * 0.45D, bounds[1] + bounds[3] / 2D);
+        });
+        context.getInput().setCursorPos(pos[0], pos[1]);
+        context.waitTick();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+    }
+
+    private static void doubleClickOutlinerNode(ClientGameTestContext context, String id)
+    {
+        double[] pos = context.computeOnClient(mc -> {
+            OutlinerList list = editor(mc).outliner();
+            int[] bounds = list.rowBounds(id);
+            if(bounds == null)
+            {
+                throw new AssertionError("outliner row missing for " + id);
+            }
+            return toWindow(mc, bounds[0] + bounds[2] * 0.45D, bounds[1] + bounds[3] / 2D);
+        });
+        context.getInput().setCursorPos(pos[0], pos[1]);
+        context.waitTick();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+    }
+
+    private static void dragOutlinerNode(ClientGameTestContext context, String draggedId, String targetId)
+    {
+        double[][] pts = context.computeOnClient(mc -> {
+            OutlinerList list = editor(mc).outliner();
+            int[] from = list.rowBounds(draggedId);
+            int[] to = list.rowBounds(targetId);
+            if(from == null || to == null)
+            {
+                throw new AssertionError("missing outliner drag rows: " + draggedId + " -> " + targetId);
+            }
+            return new double[][] {
+                    toWindow(mc, from[0] + from[2] * 0.45D, from[1] + from[3] / 2D),
+                    toWindow(mc, to[0] + to[2] * 0.45D, to[1] + to[3] / 2D)
+            };
+        });
+        TestInput input = context.getInput();
+        input.setCursorPos(pts[0][0], pts[0][1]);
+        context.waitTick();
+        input.holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+        int steps = 6;
+        for(int i = 1; i <= steps; i++)
+        {
+            double x = pts[0][0] + (pts[1][0] - pts[0][0]) * (i / (double)steps);
+            double y = pts[0][1] + (pts[1][1] - pts[0][1]) * (i / (double)steps);
+            input.setCursorPos(x, y);
+            context.waitTick();
+        }
+        input.releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+    }
+
+    private static void clickInspectorField(ClientGameTestContext context, String key)
+    {
+        double[] pos = context.computeOnClient(mc -> {
+            TextField f = editor(mc).inspectorField(key);
+            if(f == null)
+            {
+                throw new AssertionError("missing inspector field " + key);
+            }
+            return toWindow(mc, f.getX() + 6D, f.getY() + f.getHeight() / 2D);
+        });
+        context.getInput().setCursorPos(pos[0], pos[1]);
+        context.waitTick();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+    }
+
+    private static void clickEmptyArea(ClientGameTestContext context)
+    {
+        // Top-right corner of the toolbar background (outside any button) or panel chrome triggers UiScreen setFocused(null).
+        double[] pos = context.computeOnClient(mc -> toWindow(mc, mc.gui.screen().width / 2D, mc.gui.screen().height - 3D));
+        context.getInput().setCursorPos(pos[0], pos[1]);
+        context.waitTick();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+    }
+
+    private static void clearFocusedField(ClientGameTestContext context)
+    {
+        TestInput input = context.getInput();
+        input.pressKey(InputConstants.KEY_END);
+        for(int i = 0; i < 32; i++)
+        {
+            input.pressKey(InputConstants.KEY_BACKSPACE);
+        }
+        context.waitTick();
+    }
+
+    private static void undo(ClientGameTestContext context)
+    {
+        TestInput input = context.getInput();
+        input.holdControl();
+        input.pressKey(InputConstants.KEY_Z);
+        input.releaseControl();
+        context.waitTick();
+    }
+
+    private static void setScale(ClientGameTestContext context, int scale)
+    {
+        context.runOnClient(mc -> {
+            mc.options.guiScale().set(scale);
+            mc.resizeGui();
+        });
+        context.waitTicks(2);
+    }
+
+    private static TabulaEditorScreen editor(Minecraft mc)
+    {
+        if(mc.gui.screen() instanceof TabulaEditorScreen s)
+        {
+            return s;
+        }
+        throw new AssertionError("expected TabulaEditorScreen, got " + mc.gui.screen());
+    }
+
+    private static boolean isTextInputEnabled(Minecraft mc)
+    {
+        try
+        {
+            Field field = TextInputManager.class.getDeclaredField("textInputEnabled");
+            field.setAccessible(true);
+            return field.getBoolean(mc.textInputManager());
+        }
+        catch(ReflectiveOperationException e)
+        {
+            throw new AssertionError("cannot read TextInputManager.textInputEnabled", e);
+        }
+    }
+
+    private static double[] toWindow(Minecraft mc, double guiX, double guiY)
+    {
+        double scaleX = mc.getWindow().getScreenWidth() / (double)mc.getWindow().getGuiScaledWidth();
+        double scaleY = mc.getWindow().getScreenHeight() / (double)mc.getWindow().getGuiScaledHeight();
+        return new double[] { guiX * scaleX, guiY * scaleY };
+    }
+
+    private static void deleteQuietly(Path path)
+    {
+        try
+        {
+            Files.deleteIfExists(path);
+        }
+        catch(IOException e)
+        {
+            LOGGER.warn("cannot delete {}", path, e);
+        }
+    }
+
+    private static void check(boolean condition, String what)
+    {
+        if(!condition)
+        {
+            throw new AssertionError("TabulaEditorScreen check failed: " + what);
+        }
+        LOGGER.info("ok: {}", what);
+    }
+}
