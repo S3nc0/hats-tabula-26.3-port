@@ -3,8 +3,8 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
-import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -13,7 +13,6 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import org.jetbrains.annotations.Nullable;
-
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -35,29 +34,35 @@ public class ConfirmDialog extends OverlayScreen
 
     public ConfirmDialog(@Nullable Screen parent, Component title, Component message, Component confirmLabel, boolean danger, Consumer<Boolean> result)
     {
-        super(parent, title, true);
+        super(parent, title, false, false);
         this.message = message;
         this.confirmLabel = confirmLabel;
         this.danger = danger;
         this.result = result;
     }
 
+    /**
+     * Cobble M3 Dialog, the way vanilla asks: a full screen over the dimmed background with a white title, gray
+     * message lines and two half-width buttons, the confirming one on the left and Cancel on the right.
+     */
     @Override
     protected void init()
     {
         boxW = Math.min(MAX_W, width - 2 * UiTokens.SM);
-        lines = font.split(message, boxW - 2 * UiTokens.LG);
+        lines = font.split(message, boxW);
         int textH = lines.size() * (UiTokens.LINE_HEIGHT + UiTokens.LINE_GAP);
-        boxH = Math.min(height - 2 * UiTokens.SM, UiTokens.LG + 12 + UiTokens.SM + textH + UiTokens.LG + UiTokens.CONTROL_HEIGHT + UiTokens.LG);
+        int buttonW = Math.min(150, (boxW - UiTokens.SM) / 2);
+        boxH = Math.min(height - 2 * UiTokens.SM, UiTokens.LINE_HEIGHT + UiTokens.XL + textH + UiTokens.XL + UiTokens.CONTROL_HEIGHT);
         boxX = (width - boxW) / 2;
         boxY = (height - boxH) / 2;
-        int by = boxY + boxH - UiTokens.LG - UiTokens.CONTROL_HEIGHT;
-        TextButton confirm = new TextButton(confirmLabel, danger ? TextButton.Variant.DANGER : TextButton.Variant.PRIMARY, b -> finish(true));
-        TextButton cancel = new TextButton(CommonComponents.GUI_CANCEL, TextButton.Variant.SECONDARY, b -> finish(false));
-        confirm.setPosition(boxX + boxW - UiTokens.LG - confirm.getWidth(), by);
-        cancel.setPosition(confirm.getX() - UiTokens.SM - cancel.getWidth(), by);
-        addRenderableWidget(cancel);
+        int by = boxY + boxH - UiTokens.CONTROL_HEIGHT;
+        int bx = (width - 2 * buttonW - UiTokens.SM) / 2;
+        TextButton confirm = new TextButton(bx, by, buttonW, UiTokens.CONTROL_HEIGHT, confirmLabel,
+                danger ? TextButton.Variant.DANGER : TextButton.Variant.SECONDARY, b -> finish(true));
+        TextButton cancel = new TextButton(bx + buttonW + UiTokens.SM, by, buttonW, UiTokens.CONTROL_HEIGHT, CommonComponents.GUI_CANCEL,
+                TextButton.Variant.SECONDARY, b -> finish(false));
         addRenderableWidget(confirm);
+        addRenderableWidget(cancel);
     }
 
     private void finish(boolean ok)
@@ -86,22 +91,20 @@ public class ConfirmDialog extends OverlayScreen
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
     {
-        UiTokens t = UiTheme.tokens();
-        UiDraw.box(g, boxX, boxY, boxW, boxH, UiTokens.RADIUS_PANEL, t.surfaceRaised(), t.border());
-        UiDraw.label(g, getTitle().copy().withStyle(s -> s.withBold(true)), boxX + UiTokens.LG, boxY + UiTokens.LG,
-                boxW - 2 * UiTokens.LG, danger ? t.danger() : t.textPrimary(), mouseX, mouseY);
-        int y = boxY + UiTokens.LG + 12 + UiTokens.SM;
-        int maxY = boxY + boxH - UiTokens.LG - UiTokens.CONTROL_HEIGHT - UiTokens.SM;
+        super.extractRenderState(g, mouseX, mouseY, a);
+        String title = UiDraw.truncate(font, getTitle().getString(), boxW);
+        g.centeredText(font, title, width / 2, boxY, Cobble.FMT_WHITE);
+        int y = boxY + UiTokens.LINE_HEIGHT + UiTokens.XL;
+        int maxY = boxY + boxH - UiTokens.CONTROL_HEIGHT - UiTokens.SM;
         for(FormattedCharSequence line : lines)
         {
             if(y + UiTokens.LINE_HEIGHT > maxY)
             {
                 break;
             }
-            g.text(font, line, boxX + UiTokens.LG, y, t.textSecondary(), false);
+            g.centeredText(font, line, width / 2, y, Cobble.FMT_GRAY);
             y += UiTokens.LINE_HEIGHT + UiTokens.LINE_GAP;
         }
-        super.extractRenderState(g, mouseX, mouseY, a);
     }
 
     @Override
