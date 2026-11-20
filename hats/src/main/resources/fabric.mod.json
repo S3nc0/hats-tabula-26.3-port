@@ -24,5 +24,11 @@
     "java": ">=25",
     "fabric-api": "*",
     "ichunutil_port": "*"
-  }
+  },
+  "mixins": [
+    {
+      "config": "hats_port.client.mixins.json",
+      "environment": "client"
+    }
+  ]
 }

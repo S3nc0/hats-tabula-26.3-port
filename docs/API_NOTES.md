@@ -123,3 +123,57 @@ This document records build system mechanics and verified 26.3 / Fabric API symb
 | `CommandSourceStack` | `public class CommandSourceStack implements SharedSuggestionProvider, ExecutionCommandSource<CommandSourceStack>` | `minecraft-common-...-sources.jar!net/minecraft/commands/CommandSourceStack.java` | 2026-11-20 |
 | `Minecraft.execute` (`BlockableEventLoop.execute`) | `public void execute(final Runnable command)` (inherited by `public class Minecraft extends ReentrantBlockableEventLoop<Runnable>`) | `minecraft-common-...-sources.jar!net/minecraft/util/thread/BlockableEventLoop.java` & `minecraft-clientOnly-...-sources.jar!net/minecraft/client/Minecraft.java` | 2026-11-20 |
 
+
+## Phase 4: Hats core (verified by Opus, 2026-11-20)
+All signatures were read in the decompiled 26.3 / Fabric API 0.166.2 sources (`minecraft-common`/`minecraft-clientOnly` sources jars and the `fabric-*-sources.jar` files).
+
+| Symbol | Exact signature | Verified in | Date |
+|---|---|---|---|
+| `AttachmentRegistry.create` | `public static <A> AttachmentType<A> create(Identifier id, Consumer<Builder<A>> consumer)` | `fabric-data-attachment-api-v1!AttachmentRegistry.java` | 2026-11-20 |
+| `AttachmentRegistry.Builder` | `persistent(Codec<A>)`, `copyOnDeath()`, `syncWith(StreamCodec<? super RegistryFriendlyByteBuf, A>, AttachmentSyncPredicate)` | same file | 2026-11-20 |
+| `AttachmentSyncPredicate` | `static all()`, `static targetOnly()` | `fabric-data-attachment-api-v1!AttachmentSyncPredicate.java` | 2026-11-20 |
+| `AttachmentTarget` | `getAttached(AttachmentType<A>)`, `getAttachedOrElse(AttachmentType<A>, A)`, `setAttached(AttachmentType<A>, A)` | `fabric-data-attachment-api-v1!AttachmentTarget.java` | 2026-11-20 |
+| `ServerEntityEvents.ENTITY_LOAD` | `Event<Load>` (`void onLoad(Entity entity, ServerLevel level)`) | `fabric-lifecycle-events-v1!ServerEntityEvents.java` | 2026-11-20 |
+| `ServerLivingEntityEvents.AFTER_DEATH` | `Event<AfterDeath>` (`void afterDeath(LivingEntity entity, DamageSource damageSource)`) | `fabric-entity-events-v1!ServerLivingEntityEvents.java` | 2026-11-20 |
+| `ServerLifecycleEvents.SERVER_STARTING` | `Event<ServerStarting>` (`void onServerStarting(MinecraftServer server)`) | `fabric-lifecycle-events-v1!ServerLifecycleEvents.java` | 2026-11-20 |
+| `RenderStateDataKey.create` | `public static <T> RenderStateDataKey<T> create(Supplier<String> debugName)` | `fabric-rendering-v1!RenderStateDataKey.java` | 2026-11-20 |
+| `FabricRenderState` | `getData(RenderStateDataKey<T>)`, `setData(RenderStateDataKey<T>, @Nullable T)`; injected into `EntityRenderState` | `fabric-rendering-v1!FabricRenderState.java` | 2026-11-20 |
+| `LivingEntityRenderLayerRegistrationCallback.RegistrationHelper.register` | `<T extends EntityRenderState> void register(RenderLayer<T, ? extends EntityModel<T>> renderLayer)` | `fabric-rendering-v1!LivingEntityRenderLayerRegistrationCallback.java` | 2026-11-20 |
+| `LevelExtractionEvents.END_EXTRACTION` | `Event<EndExtraction>` (`void endExtraction(LevelExtractionContext context)`) | `fabric-rendering-v1!level/LevelExtractionEvents.java` | 2026-11-20 |
+| `EntityRenderer.createRenderState` | `public final S createRenderState(final T entity, final float partialTicks)` (mixin target, RETURN) | `minecraft-clientOnly!net/minecraft/client/renderer/entity/EntityRenderer.java` | 2026-11-20 |
+| `LivingEntityRenderer.submit` | calls `this.model.setupAnim(state)` before `layer.submit(...)`, so layers see the posed model | `minecraft-clientOnly!.../entity/LivingEntityRenderer.java` | 2026-11-20 |
+| `LivingEntityRenderer.getOverlayCoords` | `public static int getOverlayCoords(final LivingEntityRenderState state, final float whiteOverlayProgress)` | same file | 2026-11-20 |
+| `RenderLayer` | `public RenderLayer(final RenderLayerParent<S, M> renderer)`, `public M getParentModel()`, `public abstract void submit(PoseStack, SubmitNodeCollector, int lightCoords, S state, float yRot, float xRot)` | `minecraft-clientOnly!.../entity/layers/RenderLayer.java` | 2026-11-20 |
+| `CustomHeadLayer.submit` | pattern copied: `parentModel.root().translateAndRotate(poseStack)` then head transform | `minecraft-clientOnly!.../entity/layers/CustomHeadLayer.java` | 2026-11-20 |
+| `OrderedSubmitNodeCollector.submitModelPart` | `default void submitModelPart(ModelPart, PoseStack, RenderType, int lightCoords, int overlayCoords, @Nullable UvMapping, int tintedColor, int outlineColor)` | `minecraft-clientOnly!.../renderer/OrderedSubmitNodeCollector.java` | 2026-11-20 |
+| `ModelPart` | `public ModelPart(List<Cube>, Map<String, ModelPart>)`, `setPos(float,float,float)`, `setRotation(float,float,float)`, `public boolean visible`, `hasChild(String)`, `getChild(String)`, `translateAndRotate(PoseStack)` (rotation order Z, Y, X) | `minecraft-clientOnly!net/minecraft/client/model/geom/ModelPart.java` | 2026-11-20 |
+| `ModelPart.Cube` | `public Cube(int xTexOffs, int yTexOffs, float minX, float minY, float minZ, float width, float height, float depth, float growX, float growY, float growZ, boolean mirror, float xTexSize, float yTexSize, Set<Direction> visibleFaces)` | same file | 2026-11-20 |
+| `Model.root` | `public final ModelPart root()` | `minecraft-clientOnly!net/minecraft/client/model/Model.java` | 2026-11-20 |
+| `RenderTypes.entityTranslucentCull` | `public static RenderType entityTranslucentCull(final Identifier texture)` | `minecraft-clientOnly!.../rendertype/RenderTypes.java` | 2026-11-20 |
+| `RenderTypes.trimmedArmorGlint` | `public static RenderType trimmedArmorGlint()` (the glint-only pass vanilla submits over armor models) | same file; used by `EquipmentLayerRenderer` | 2026-11-20 |
+| `PoseStack.rotateDegrees` | `public void rotateDegrees(final Axis axis, final float angle)` | `minecraft-clientOnly!com/mojang/blaze3d/vertex/PoseStack.java` | 2026-11-20 |
+| `NativeImage` | `static read(byte[])`, `NativeImage(int,int,boolean)`, `getPixel(int,int)` / `setPixel(int,int,int)` (ARGB), `copyFrom(NativeImage)`, `close()` | `minecraft-clientOnly!com/mojang/blaze3d/platform/NativeImage.java` | 2026-11-20 |
+| `DynamicTexture` | `public DynamicTexture(final Supplier<String> label, final NativeImage image)` (uploads in the constructor) | `minecraft-clientOnly!.../texture/DynamicTexture.java` | 2026-11-20 |
+| `TextureManager` | `register(Identifier, AbstractTexture)`, `release(Identifier)` (removes and closes) | `minecraft-clientOnly!.../texture/TextureManager.java` | 2026-11-20 |
+| `Identifier` | `fromNamespaceAndPath`, `tryParse(String)`, `tryBuild(String, String)`, `isValidNamespace(String)` | `minecraft-common!net/minecraft/resources/Identifier.java` | 2026-11-20 |
+| `EntityType.getKey` | `public static Identifier getKey(final EntityType<?> type)` (entity types live in `EntityTypes`, ids in `EntityTypeIds`) | `minecraft-common!net/minecraft/world/entity/EntityType.java` | 2026-11-20 |
+| `ArmorStand.isBaby` | returns `isSmall()`, so small armor stands use a head info's "baby" override | `minecraft-common!.../decoration/ArmorStand.java:458` | 2026-11-20 |
+| `ServerPlayer.sendSystemMessage` | `public void sendSystemMessage(final Component message, final boolean overlay)` | `minecraft-common!net/minecraft/server/level/ServerPlayer.java` | 2026-11-20 |
+| `DamageSource.getEntity` | `public @Nullable Entity getEntity()` (the "true source" of 1.16) | `minecraft-common!.../damagesource/DamageSource.java` | 2026-11-20 |
+| `StreamCodec` | `composite(...)`, `map(Function, Function)`, `apply(CodecOperation)`, `cast()`; `ByteBufCodecs.list(int)`, `stringUtf8(int)`, `VAR_INT`, `BOOL` | `minecraft-common!net/minecraft/network/codec/{StreamCodec,ByteBufCodecs}.java` | 2026-11-20 |
+| `Codec.recursive` / `listOf(int,int)` | DFU 10.0.21 `public static <A> Codec<A> recursive(String, Function<Codec<A>, Codec<A>>)`; `listOf(int, int)` | `javap` on `datafixerupper-10.0.21.jar` | 2026-11-20 |
+
+## Phase 4: /hats commands & Suggestions (verified 2026-11-20 against decompiled 26.3 + Fabric sources)
+
+| Symbol | Exact Signature | Source File Verified In | Date |
+|---|---|---|---|
+| `Commands.LEVEL_GAMEMASTERS` | `public static final PermissionCheck LEVEL_GAMEMASTERS = new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)` (`PermissionLevel.GAMEMASTERS` id = 2) | `net/minecraft/commands/Commands.java:167`, `Permissions.java`, `PermissionLevel.java` | 2026-11-20 |
+| `Commands.hasPermission` | `public static <T extends PermissionSetSupplier> PermissionProviderCheck<T> hasPermission(final PermissionCheck permission)` | `net/minecraft/commands/Commands.java:543` | 2026-11-20 |
+| `Commands.literal` / `argument` / `getDispatcher` | `static LiteralArgumentBuilder<CommandSourceStack> literal(String)`, `static <T> RequiredArgumentBuilder<CommandSourceStack, T> argument(String, ArgumentType<T>)`, `CommandDispatcher<CommandSourceStack> getDispatcher()` | `net/minecraft/commands/Commands.java:443,447,462` | 2026-11-20 |
+| `CommandSourceStack.sendSuccess` / `sendFailure` / `getServer` | `void sendSuccess(Supplier<Component>, boolean)`, `void sendFailure(Component)`, `MinecraftServer getServer()` | `net/minecraft/commands/CommandSourceStack.java:431,474,505` | 2026-11-20 |
+| `EntityArgument` | `static EntityArgument entity()`, `static Entity getEntity(CommandContext<CommandSourceStack>, String)`, `static EntityArgument entities()`, `static Collection<? extends Entity> getEntities(...)`, `static EntityArgument player()`, `static ServerPlayer getPlayer(...)` | `net/minecraft/commands/arguments/EntityArgument.java:46-80` | 2026-11-20 |
+| `SharedSuggestionProvider.suggest` | `static CompletableFuture<Suggestions> suggest(Iterable<String> values, SuggestionsBuilder builder)` | `net/minecraft/commands/SharedSuggestionProvider.java:240` | 2026-11-20 |
+| `Component.literal` / `translatable` / `translatableEscape` | `static MutableComponent literal(String)`, `static MutableComponent translatable(String, Object...)`, `static MutableComponent translatableEscape(String, Object...)` | `net/minecraft/network/chat/Component.java:135-147` | 2026-11-20 |
+| `MinecraftServer.getCommands` | `public Commands getCommands()` (`MinecraftServer` inherits `BlockableEventLoop.execute(Runnable)`) | `net/minecraft/server/MinecraftServer.java:1665` | 2026-11-20 |
+| `TestServerContext.runCommand` | `void runCommand(String command)` | `fabric-client-gametest-api-v1/.../TestServerContext.java` | 2026-11-20 |
+

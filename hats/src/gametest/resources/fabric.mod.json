@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "hats_port_gametest",
+  "version": "1.0.0",
+  "name": "Hats (26.3 Port) client gametests",
+  "license": "LGPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "ichunport.hats.gametest.HatsClientGameTest",
+      "ichunport.hats.gametest.CommandsClientGameTest",
+      "ichunport.hats.gametest.HeadInfoClientGameTest"
+    ]
+  },
+  "depends": {
+    "hats_port": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}
