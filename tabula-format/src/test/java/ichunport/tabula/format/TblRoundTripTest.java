@@ -187,4 +187,30 @@ class TblRoundTripTest {
         }
         return names;
     }
+
+    /** The same project always gives the same .tbl bytes: entries carry {@link TblWriter#FIXED_TIME}, not the clock. */
+    @Test
+    void writingIsDeterministic() throws IOException, URISyntaxException, InterruptedException {
+        List<Path> fixtures = fixturePaths().toList();
+        List<byte[]> first = new ArrayList<>();
+        for (Path fixture : fixtures) {
+            first.add(write(((TblReadResult.Ok) TblReader.read(fixture)).project()));
+        }
+        Thread.sleep(2100); // zip times have 2 s resolution; a clock-based timestamp would differ now
+        for (int i = 0; i < fixtures.size(); i++) {
+            byte[] again = write(((TblReadResult.Ok) TblReader.read(fixtures.get(i))).project());
+            assertArrayEquals(first.get(i), again, "Two writes differ for " + fixtures.get(i));
+            try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(again))) {
+                for (ZipEntry e = zip.getNextEntry(); e != null; e = zip.getNextEntry()) {
+                    assertEquals(TblWriter.FIXED_TIME, e.getTimeLocal(), e.getName() + " timestamp in " + fixtures.get(i));
+                }
+            }
+        }
+    }
+
+    private static byte[] write(TblProject project) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        TblWriter.write(project, out);
+        return out.toByteArray();
+    }
 }

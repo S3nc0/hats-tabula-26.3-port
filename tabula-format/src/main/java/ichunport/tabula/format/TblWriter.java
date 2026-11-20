@@ -13,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.Objects;
+import java.time.LocalDateTime;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -21,6 +22,9 @@ import java.util.zip.ZipOutputStream;
  * Produces archives compatible with the original 1.16 Tabula/iChunUtil reader.
  */
 public final class TblWriter {
+
+    /** The timestamp written on every entry (see {@link #entry}). */
+    public static final LocalDateTime FIXED_TIME = LocalDateTime.of(2000, 1, 1, 0, 0);
 
     private static final Gson SIMPLE_GSON = new GsonBuilder().disableHtmlEscaping().create();
 
@@ -53,7 +57,7 @@ public final class TblWriter {
         ZipOutputStream zos = new ZipOutputStream(out, StandardCharsets.UTF_8);
         zos.setLevel(9);
 
-        ZipEntry modelEntry = new ZipEntry("model.json");
+        ZipEntry modelEntry = entry("model.json");
         zos.putNextEntry(modelEntry);
         byte[] jsonBytes = toJsonString(project).getBytes(StandardCharsets.UTF_8);
         zos.write(jsonBytes);
@@ -62,7 +66,7 @@ public final class TblWriter {
         TblTexture texture = project.texture();
         if (texture != null) {
             byte[] texBytes = texture.bytes();
-            ZipEntry textureEntry = new ZipEntry("texture.png");
+            ZipEntry textureEntry = entry("texture.png");
             zos.putNextEntry(textureEntry);
             zos.write(texBytes);
             zos.closeEntry();
@@ -70,6 +74,16 @@ public final class TblWriter {
 
         zos.finish();
         zos.flush();
+    }
+
+    /**
+     * Zip entries carry a fixed local timestamp so the same project always gives the same bytes (no wall-clock time,
+     * no time zone).
+     */
+    private static ZipEntry entry(String name) {
+        ZipEntry entry = new ZipEntry(name);
+        entry.setTimeLocal(FIXED_TIME);
+        return entry;
     }
 
     /**
