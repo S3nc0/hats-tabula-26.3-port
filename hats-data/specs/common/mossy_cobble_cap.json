@@ -1,0 +1,122 @@
+{
+  "id": "mossy_cobble_cap",
+  "tier": "common",
+  "nameKey": "hats_port.hat.mossy_cobble_cap",
+  "descriptionKey": "hats_port.hat.mossy_cobble_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "c": "#8B8F94",
+      "s": "#595D63",
+      "m": "#58943A"
+    }
+  },
+  "cubes": [
+    {
+      "name": "rim",
+      "from": [-4.5, -1, -4.5],
+      "size": [9, 2, 9],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "ccscmsccs",
+          "scccsccsc"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["c"] },
+        "down": { "type": "solid", "colors": ["s"] },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ccscmsccs",
+            "sccmsccsc"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "msccsccsc",
+            "csccscmsc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "dome",
+      "from": [-4, 1, -4],
+      "size": [8, 3, 8],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "ccsccmsc",
+          "csccsccs",
+          "ccmsccsc"
+        ]
+      },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ccscmscc",
+            "csccmmcs",
+            "sccssccc",
+            "cmsccscs",
+            "mmscscsc",
+            "ccsccscc",
+            "scmsccsc",
+            "cccsccms"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "moss_blanket",
+      "from": [-3, 4, -3],
+      "size": [6, 1, 5],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "mmmmmm",
+            "mmmcmm",
+            "mmmmmm",
+            "cmmmmm",
+            "mmmmmm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "moss_tuft_front",
+      "from": [0.5, 0, 4],
+      "size": [3, 2, 1],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "moss_tuft_side",
+      "from": [-5, 0, -1.5],
+      "size": [1, 3, 3],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "mmm",
+            "mcm",
+            "mmm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "moss_tuft_top",
+      "from": [1, 4, -2],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["m"] }
+    }
+  ]
+}
