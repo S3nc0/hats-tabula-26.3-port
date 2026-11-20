@@ -38,5 +38,5 @@ public final class HatLimits
     public static final List<int[]> TEXTURE_SIZES = List.of(
             new int[] { 32, 32 }, new int[] { 64, 32 }, new int[] { 64, 64 }, new int[] { 128, 64 }, new int[] { 128, 128 });
 
-    public static final String FILL_TYPES = "solid gradient stripes checker noise pixels";
+    public static final List<String> FILL_TYPES = List.of("solid", "gradient", "stripes", "checker", "noise", "pixels");
 }

@@ -284,7 +284,7 @@ public final class HatValidator
             }
             if(rule.type() == null || !HatLimits.FILL_TYPES.contains(rule.type()))
             {
-                problems.add(fat + ": unknown fill type '" + rule.type() + "' (" + HatLimits.FILL_TYPES + ")");
+                problems.add(fat + ": unknown fill type '" + rule.type() + "' (" + String.join(", ", HatLimits.FILL_TYPES) + ")");
                 continue;
             }
             int need = switch(rule.type())

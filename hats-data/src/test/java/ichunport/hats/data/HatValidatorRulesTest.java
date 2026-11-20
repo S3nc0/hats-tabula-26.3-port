@@ -487,7 +487,6 @@ class HatValidatorRulesTest
     }
 
     @Test
-    @Disabled("bug: HatValidator uses String.contains on FILL_TYPES so substrings like 'sol' bypass checkFaces")
     void substringFillTypeMustFailCheckFaces()
     {
         HatSpec g = goodCommonSpec();
