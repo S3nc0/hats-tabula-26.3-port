@@ -63,6 +63,7 @@
   "ichunutil_port.ui.color.square.value": "%s: saturation %s%%, brightness %s%%",
   "ichunutil_port.ui.color.strip.value": "%s: %s",
   "ichunutil_port.ui.preview.usage": "Drag or use the arrow keys to rotate, scroll to zoom, R to reset.",
+  "ichunutil_port.ui.preview.none": "Join a world to see the preview",
   "ichunutil_port.ui.demo.title": "UI Kit",
   "ichunutil_port.ui.demo.tabs": "Sections",
   "ichunutil_port.ui.demo.tab.controls": "Controls",

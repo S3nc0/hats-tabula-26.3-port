@@ -154,6 +154,9 @@ public class ModelPreview extends AbstractWidget
             LivingEntity e = entity.get();
             if(e == null)
             {
+                Component none = Component.translatable("ichunutil_port.ui.preview.none");
+                String text = UiDraw.truncate(UiDraw.font(), none.getString(), x1 - x0 - 2 * UiTokens.XS);
+                g.centeredText(UiDraw.font(), text, (x0 + x1) / 2, (y0 + y1 - 8) / 2, UiTheme.tokens().textMuted());
                 return;
             }
             EntityRenderer<? super LivingEntity, ?> r = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e);
