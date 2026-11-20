@@ -147,7 +147,7 @@ public class TabulaEditorClientGameTest implements FabricClientGameTest
         // 6. Right drag orbits, the wheel zooms.
         float yawBefore = context.computeOnClient(mc -> workspace(mc).viewport().camera.yaw);
         float zoomBefore = context.computeOnClient(mc -> workspace(mc).viewport().camera.zoom);
-        double[] empty = context.computeOnClient(mc -> toWindow(mc, mc.getWindow().getGuiScaledWidth() * 0.15D, mc.getWindow().getGuiScaledHeight() * 0.8D));
+        double[] empty = context.computeOnClient(mc -> toWindow(mc, mc.getWindow().getGuiScaledWidth() * 0.35D, mc.getWindow().getGuiScaledHeight() * 0.8D));
         input.setCursorPos(empty[0], empty[1]);
         context.waitTick();
         input.holdMouse(InputConstants.MOUSE_BUTTON_RIGHT);

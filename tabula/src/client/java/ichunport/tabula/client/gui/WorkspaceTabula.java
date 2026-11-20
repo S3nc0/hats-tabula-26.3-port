@@ -11,6 +11,7 @@ package ichunport.tabula.client.gui;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import ichunport.tabula.client.editor.EditorSession;
+import ichunport.tabula.client.gui.window.WindowModelTree;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
@@ -40,6 +41,7 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
     private final List<Consumer<EditorSession>> sessionListeners = new ArrayList<>();
     private final WindowGeneric<WorkspaceTabula, ViewViewport> viewportWindow;
     private final WindowGeneric<WorkspaceTabula, ViewToolbar> toolbarWindow;
+    private final WindowModelTree modelTreeWindow;
     /** The viewport while a mouse button that was pressed on it is held. */
     @Nullable
     private ElementViewport<?> captured;
@@ -55,6 +57,8 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
         //behind the windows), drawn in extractBackground and given mouse input only where no window is.
         toolbarWindow = WindowGeneric.create(this, ViewToolbar::new);
         addToDock(toolbarWindow, Constraint.Property.Type.TOP);
+        modelTreeWindow = new WindowModelTree(this);
+        addToDock(modelTreeWindow, Constraint.Property.Type.LEFT);
     }
 
     public EditorSession session()

@@ -8,5 +8,14 @@
   "tabula.gui.button.delete": "Delete",
   "tabula.gui.button.undo": "Undo",
   "tabula.gui.button.redo": "Redo",
-  "tabula.gui.button.ghost": "Ghost"
+  "tabula.gui.button.ghost": "Ghost",
+  "tabula.gui.window.modelTree": "Model Tree",
+  "tabula.gui.tree.addPart": "+P",
+  "tabula.gui.tree.addBox": "+B",
+  "tabula.gui.tree.delete": "Del",
+  "tabula.gui.tree.root": "Root",
+  "tabula.gui.tree.root.tooltip": "Move selected part to root",
+  "tabula.gui.tree.shown": "V",
+  "tabula.gui.tree.hidden": "-",
+  "tabula.gui.tree.visibility.tooltip": "Toggle part visibility"
 }
