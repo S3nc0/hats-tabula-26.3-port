@@ -51,5 +51,12 @@
   "commands.hats_port.reextract.success": "Successfully reextracted and reloaded %s files.",
   "commands.hats_port.reextract.failed": "Failed to reextract and reload all files. Check server console for more information.",
   "commands.hats_port.hat.unknown": "Unknown hat: %s",
-  "commands.hats_port.accessory.unknown": "Unknown accessory '%1$s' for hat '%2$s'"
+  "commands.hats_port.accessory.unknown": "Unknown accessory '%1$s' for hat '%2$s'",
+  "hats.key.hatsMenu": "Hats Menu",
+  "hats.gui.title": "Hats",
+  "hats.gui.window.hats": "Hats",
+  "hats.gui.window.preview": "Preview",
+  "hats.gui.button.wear": "Wear",
+  "hats.gui.button.takeOff": "Take off",
+  "hats.gui.button.options": "Options"
 }
