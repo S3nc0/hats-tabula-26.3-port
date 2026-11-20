@@ -1,0 +1,108 @@
+{
+  "id": "sweatband",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.sweatband",
+  "descriptionKey": "hats_port.hat.sweatband.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "w": "#EDEAE2",
+      "t": "#CFCAC0",
+      "r": "#D9483B",
+      "b": "#2F66B5"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band_front",
+      "from": [-4.5, -2.5, 3.6],
+      "size": [9, 4, 1],
+      "fill": { "type": "checker", "colors": ["w", "t"], "period": 1 },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wtwtwtwtw",
+            "rrrrrrrrr",
+            "twtwtwtwt",
+            "bbbbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_back",
+      "from": [-4.5, -2.5, -4.6],
+      "size": [9, 4, 1],
+      "fill": { "type": "checker", "colors": ["w", "t"], "period": 1 },
+      "faces": {
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "wtwtwtwtw",
+            "rrrrrrrrr",
+            "twtwtwtwt",
+            "bbbbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_left",
+      "from": [-4.6, -2.5, -4.5],
+      "size": [1, 4, 9],
+      "fill": { "type": "checker", "colors": ["w", "t"], "period": 1 },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "wtwtwtwtw",
+            "rrrrrrrrr",
+            "twtwtwtwt",
+            "bbbbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_right",
+      "from": [3.6, -2.5, -4.5],
+      "size": [1, 4, 9],
+      "fill": { "type": "checker", "colors": ["w", "t"], "period": 1 },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "wtwtwtwtw",
+            "rrrrrrrrr",
+            "twtwtwtwt",
+            "bbbbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "knot_center",
+      "from": [-1, -1.8, -5.5],
+      "size": [2, 2, 1],
+      "fill": { "type": "checker", "colors": ["w", "t"], "period": 1 }
+    },
+    {
+      "name": "tail_l",
+      "pivot": [-1, -1.0, -5.2],
+      "from": [-1, -5, -0.5],
+      "size": [2, 5, 1],
+      "rotation": [12, -26, -54],
+      "fill": { "type": "stripes", "colors": ["w", "r", "w", "b"], "direction": "vertical", "period": 1 }
+    },
+    {
+      "name": "tail_r",
+      "pivot": [1, -1.0, -5.2],
+      "from": [-1, -5, -0.5],
+      "size": [2, 5, 1],
+      "rotation": [12, 26, 54],
+      "fill": { "type": "stripes", "colors": ["w", "r", "w", "b"], "direction": "vertical", "period": 1 }
+    }
+  ]
+}
