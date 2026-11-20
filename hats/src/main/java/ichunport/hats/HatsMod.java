@@ -7,6 +7,10 @@
 package ichunport.hats;
 
 import ichunport.hats.common.config.ConfigServer;
+import ichunport.hats.common.core.EventHandlerServer;
+import ichunport.hats.common.data.HatAttachments;
+import ichunport.hats.common.hats.HatResourceHandler;
+import ichunport.hats.common.head.HeadHandler;
 import ichunport.ichunutil.common.config.ConfigHandler;
 import net.fabricmc.api.ModInitializer;
 
@@ -20,5 +24,9 @@ public class HatsMod implements ModInitializer
     public void onInitialize()
     {
         configServer = ConfigHandler.registerConfig(new ConfigServer());
+        HatAttachments.init();
+        HeadHandler.load();
+        HatResourceHandler.reload();
+        EventHandlerServer.init();
     }
 }
