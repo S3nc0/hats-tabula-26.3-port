@@ -160,7 +160,7 @@ public final class HatBuilder
                 if(x + net[0] > texW)
                 {
                     x = 0;
-                    y += rowH;
+                    y += Math.max(rowH, 1); // nothing placed on this row yet (explicit UVs block it): try the next pixel row
                     rowH = 0;
                 }
                 if(y + net[1] > texH)

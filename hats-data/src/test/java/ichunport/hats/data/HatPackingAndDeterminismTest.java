@@ -5,7 +5,6 @@ package ichunport.hats.data;
 
 import ichunport.hats.data.HatSpec.CubeSpec;
 import ichunport.hats.data.HatSpec.FaceSpec;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
@@ -81,7 +80,6 @@ class HatPackingAndDeterminismTest
     }
 
     @Test
-    @Disabled("bug: packUvs infinite-loops when rowH == 0 and explicit UVs block row y")
     @Timeout(value = 1, unit = TimeUnit.SECONDS, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void packUvsDoesNotHangWhenExplicitUvBlocksRowWithZeroRowH()
     {
