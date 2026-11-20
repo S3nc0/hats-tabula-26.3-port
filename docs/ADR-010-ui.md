@@ -1,5 +1,8 @@
 # ADR-010: Modern UI for Hats and Tabula
 
+> **Look superseded by [ADR-011](ADR-011-cobble-m3.md) (Cobble M3).** Structure, components, accessibility and
+> tests below still apply; colours, shapes and widget drawing follow ADR-011.
+
 Status: **Accepted** (2026-11-21). Supersedes ADR-002 for every *new* screen. BNS stays for the iChunUtil config editor and
 until each old screen is replaced.
 
