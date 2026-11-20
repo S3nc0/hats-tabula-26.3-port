@@ -54,6 +54,9 @@ public class ConfigServer extends ConfigBase
 
     public boolean mobHatTakeover = true;
 
+    /** HAT_PLAN.md: load the 100 extra bundled hats from config/hats/extra. Off = only the original set. */
+    public boolean bundledExtraHats = true;
+
     public ConfigServer()
     {
         super("hats_port-server.toml");
