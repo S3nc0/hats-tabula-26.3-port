@@ -83,11 +83,7 @@ public abstract class View<P extends Window<?,?>> extends Fragment<P>
     @Override
     public ComponentPath nextFocusPath(FocusNavigationEvent event)
     {
-        if(parent.getFocused() == this)
-        {
-            return super.nextFocusPath(event);
-        }
-        return null; //we're not focused anyway, so, nah
+        return super.nextFocusPath(event);
     }
 
     @Override

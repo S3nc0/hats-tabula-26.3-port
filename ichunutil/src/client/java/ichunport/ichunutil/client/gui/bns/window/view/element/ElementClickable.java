@@ -7,7 +7,9 @@ import net.minecraft.client.input.MouseButtonEvent;
 
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
 import org.apache.commons.lang3.function.TriConsumer;
@@ -120,6 +122,33 @@ public abstract class ElementClickable<T extends ElementClickable<T>> extends El
             return true;
         }
         return false;
+    }
+
+    @Override
+    public boolean isFocused()
+    {
+        return parent.getFocused() == this;
+    }
+
+    @Override
+    public void setFocused(boolean focused)
+    {
+        if(!focused && parent.getFocused() == this)
+        {
+            parent.setFocused(null);
+        }
+    }
+
+    @Override
+    public @Nullable ComponentPath getCurrentFocusPath()
+    {
+        return isFocused() ? ComponentPath.leaf(this) : null;
+    }
+
+    @Override
+    public @Nullable ComponentPath nextFocusPath(FocusNavigationEvent event)
+    {
+        return !disabled && !isFocused() ? ComponentPath.leaf(this) : null;
     }
 
     @Override
