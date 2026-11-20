@@ -1,0 +1,76 @@
+{
+  "id": "melon_helmet",
+  "tier": "common",
+  "nameKey": "hats_port.hat.melon_helmet",
+  "descriptionKey": "hats_port.hat.melon_helmet.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "g": "#52A33E",
+      "d": "#1E4D1F",
+      "r": "#E34A59"
+    }
+  },
+  "cubes": [
+    {
+      "name": "flesh_rim",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rdrdrrdrr"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "rrdrrdrdr"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "drdrrdrdr"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "rrdrdrrdr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "rind_body",
+      "from": [-4.5, 0.5, -4.5],
+      "size": [9, 3, 9],
+      "fill": { "type": "stripes", "colors": ["g", "g", "d"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "up": { "type": "solid", "colors": ["g"], "outline": "d" }
+      }
+    },
+    {
+      "name": "rind_upper",
+      "from": [-3.5, 3.5, -3.5],
+      "size": [7, 1, 7],
+      "fill": { "type": "stripes", "colors": ["g", "g", "d"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "rind_crown",
+      "from": [-2, 4.5, -2],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["g"], "outline": "d" }
+    },
+    {
+      "name": "melon_stem",
+      "from": [-0.5, 5.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    }
+  ]
+}

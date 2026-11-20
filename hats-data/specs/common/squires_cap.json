@@ -1,0 +1,136 @@
+{
+  "id": "squires_cap",
+  "tier": "common",
+  "nameKey": "hats_port.hat.squires_cap",
+  "descriptionKey": "hats_port.hat.squires_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "b": "#4E627A",
+      "d": "#334152",
+      "t": "#C9A45C"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cap_dome",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 3, 9],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bdbdbdbdb",
+            "bbtbbbtbb",
+            "ddddddddd"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "bdbdbdbdb",
+            "bbdbbbdbb",
+            "ddddddddd"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "bdbdbdbdb",
+            "bbdbbbdbb",
+            "ddddddddd"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "bdbdbdbdb",
+            "bbdbbbdbb",
+            "ddddddddd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cap_crown",
+      "from": [-3.5, 3, -3.5],
+      "size": [7, 1, 7],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "checker",
+          "colors": ["b", "d"],
+          "period": 1
+        }
+      }
+    },
+    {
+      "name": "brow_trim",
+      "from": [-4.5, 0, 4],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "tttdtdttt"
+          ]
+        }
+      }
+    },
+    {
+      "name": "flap_left",
+      "pivot": [-4.5, 0, 0],
+      "from": [-0.8, -3, -2],
+      "size": [1, 3, 4],
+      "rotation": [0, 0, -10],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "b",
+            "b",
+            "t"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "bdbd",
+            "bbbb",
+            "tttt"
+          ]
+        }
+      }
+    },
+    {
+      "name": "flap_right",
+      "pivot": [4.5, 0, 0],
+      "from": [-0.2, -3, -2],
+      "size": [1, 3, 4],
+      "rotation": [0, 0, 10],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "b",
+            "b",
+            "t"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "bdbd",
+            "bbbb",
+            "tttt"
+          ]
+        }
+      }
+    }
+  ]
+}

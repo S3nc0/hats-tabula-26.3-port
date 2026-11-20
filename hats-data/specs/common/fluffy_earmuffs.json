@@ -1,0 +1,96 @@
+{
+  "id": "fluffy_earmuffs",
+  "tier": "common",
+  "nameKey": "hats_port.hat.fluffy_earmuffs",
+  "descriptionKey": "hats_port.hat.fluffy_earmuffs.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "c": "#F5EDE6",
+      "s": "#D4C0B2",
+      "b": "#6C4E63"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band_top",
+      "from": [-4.5, 0, -1],
+      "size": [9, 1, 2],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "bbbbbbbbb",
+            "bsbsbsbsb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_side_l",
+      "from": [-5.5, -3, -1],
+      "size": [1, 4, 2],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "band_side_r",
+      "from": [4.5, -3, -1],
+      "size": [1, 4, 2],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "puff_left",
+      "from": [-7, -5.5, -2],
+      "size": [3, 4, 4],
+      "fill": { "type": "solid", "colors": ["c"], "outline": "s" },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "sccs",
+            "cccc",
+            "cccc",
+            "sccs"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "scc",
+            "ccc",
+            "ccc",
+            "sss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "puff_right",
+      "from": [4, -5.5, -2],
+      "size": [3, 4, 4],
+      "fill": { "type": "solid", "colors": ["c"], "outline": "s" },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "sccs",
+            "cccc",
+            "cccc",
+            "sccs"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ccs",
+            "ccc",
+            "ccc",
+            "sss"
+          ]
+        }
+      }
+    }
+  ]
+}
