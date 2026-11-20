@@ -157,3 +157,31 @@ The UI never changes inventories locally. Every action sends the existing valida
 - `UiKitClientGameTest` (iChunUtil gametest): a demo screen with every component; keyboard walk, text input after click
   and after Tab, scales 1–4, 854×480, dark and light screenshots into `docs/screenshots/ui-kit/`.
 - Every 26.3 symbol the kit uses goes into `docs/API_NOTES.md` with its source line.
+
+## As built (Opus, 2026-11-21)
+The kit is in `ichunutil/src/client/java/ichunport/ichunutil/client/gui/ui/`. Differences from the plan above, and why:
+
+- **Corners are stepped with `fill`, not nine-slice sprites.** `UiDraw.rect/border/box` step the corners pixel by pixel
+  (radius 2 or 3). Same pixel-art result, no textures, and any token colour works with no tinting.
+- **Icons are `UiIcon` 8×8 bitmaps drawn with `fill`**, so they follow the theme colours.
+- **`Panel` is a `Renderable` (decoration), not a container.** Its controls stay ordinary screen children, so focus
+  and Tab order are pure vanilla. `Panel.content()` gives the padded rectangle for layout.
+- **`Grid` and `ScrollList` are one class, `VirtualGrid<T>`** (`grid(...)` / `list(...)`). Items are data drawn by a
+  `CellRenderer`, not widgets, so only the visible rows cost anything. `Card` is that renderer's look
+  (`Card.draw`); the grid owns selection, Enter/Space and narration.
+- **`Modal` is `OverlayScreen`** (the vanilla `FriendsOverlayScreen` pattern). `ConfirmDialog` and the `Dropdown`
+  popup extend it.
+- **`UiScreen`** is the base for kit screens. It draws the `background` token and clears focus on a click on empty
+  space; vanilla keeps the text field focused, which would leave SDL3 text input on and block shortcuts.
+- **Light theme rarity colours** are darker shades (see the colour table): the shared set failed 3:1 on light surfaces.
+- **`NumberField` scrubbing** is on a separate `ScrubLabel`, which is not a Tab stop. Keyboard users press Up/Down in
+  the field (Shift: ×10).
+
+Gate (`UiKitClientGameTest`, passed 2026-11-21):
+- Tab reaches all 17 controls on the Controls page in reading order.
+- SDL3 text input starts after a click and after Tab, and ends on an empty click.
+- `2*8` commits 16.
+- End on the 500-item grid draws one screenful.
+- Esc closes the dialog.
+- No widget leaves the screen at GUI scale 1–4 (1920×1080) or at 854×480, in dark and light.
+- Screenshots: `docs/screenshots/ui-kit/`.
