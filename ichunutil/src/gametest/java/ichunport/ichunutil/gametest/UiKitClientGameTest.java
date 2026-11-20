@@ -115,8 +115,8 @@ public class UiKitClientGameTest implements FabricClientGameTest
         input.pressKey(InputConstants.KEY_HOME);
         context.waitTicks(10);
 
-        // 6. Screenshots: every page, dark and light, scales 1-4 at 1920x1080, then 854x480; nothing off screen.
-        for(String theme : new String[] { "dark", "light" })
+        // 6. Screenshots: every page, Classic and Dark (Cobble M3), scales 1-4 at 1920x1080, then 854x480; nothing off screen.
+        for(String theme : new String[] { "classic", "dark" })
         {
             context.runOnClient(mc -> UiTheme.select(theme));
             for(int scale = 1; scale <= 4; scale++)
@@ -129,11 +129,11 @@ public class UiKitClientGameTest implements FabricClientGameTest
         setScale(context, 2);
         context.runOnClient(mc -> UiTheme.select("dark"));
         shootPages(context, "dark_854x480");
-        context.runOnClient(mc -> UiTheme.select("light"));
-        shootPages(context, "light_854x480");
+        context.runOnClient(mc -> UiTheme.select("classic"));
+        shootPages(context, "classic_854x480");
 
         // Restore.
-        context.runOnClient(mc -> UiTheme.select("dark"));
+        context.runOnClient(mc -> UiTheme.select(UiTheme.DEFAULT));
         input.resizeWindow(1920, 1080);
         setScale(context, originalScale);
         context.setScreen(TitleScreen::new);
