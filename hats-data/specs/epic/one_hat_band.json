@@ -1,0 +1,232 @@
+{
+  "id": "one_hat_band",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.one_hat_band",
+  "descriptionKey": "hats_port.hat.one_hat_band.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "n": "#283655",
+      "r": "#D13838",
+      "w": "#F5EFE0",
+      "g": "#EAB338",
+      "b": "#A8741E",
+      "k": "#22252A",
+      "s": "#CFD8E3"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cap_band",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["n"] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": ["ggggggggg", "nnnnnnnnn"] },
+        "back": { "type": "pixels", "pixels": ["ggggggggg", "nnnnnnnnn"] },
+        "left": { "type": "pixels", "pixels": ["ggggggggg", "nnnnnnnnn"] },
+        "right": { "type": "pixels", "pixels": ["ggggggggg", "nnnnnnnnn"] }
+      }
+    },
+    {
+      "name": "cap_crown",
+      "from": [-4, 1.5, -4],
+      "size": [8, 2, 8],
+      "fill": { "type": "solid", "colors": ["n"] }
+    },
+    {
+      "name": "drum_mount",
+      "from": [-2.5, 3.5, -1.5],
+      "size": [5, 1, 3],
+      "fill": { "type": "solid", "colors": ["k"] }
+    },
+    {
+      "name": "drum_shell",
+      "from": [-3, 4.5, -2.5],
+      "size": [6, 6, 4],
+      "fill": { "type": "stripes", "colors": ["r", "w", "r"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rwwwwr",
+            "wwwwww",
+            "wwwwww",
+            "wwwwww",
+            "wwwwww",
+            "rwwwwr"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "rwwwwr",
+            "wwwwww",
+            "wwwwww",
+            "wwwwww",
+            "wwwwww",
+            "rwwwwr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "drum_rim_f",
+      "from": [-2.5, 5, 1.5],
+      "size": [5, 5, 1],
+      "fill": { "type": "solid", "colors": ["w"], "outline": "g" }
+    },
+    {
+      "name": "drum_mallet_l",
+      "pivot": [-1.5, 5, 2.8],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 5, 1],
+      "rotation": [0, 0, -35],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "drum_mallet_r",
+      "pivot": [1.5, 5, 2.8],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 5, 1],
+      "rotation": [0, 0, 35],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "mallet_head_l",
+      "parent": "drum_mallet_l",
+      "from": [-0.5, 4.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "mallet_head_r",
+      "parent": "drum_mallet_r",
+      "from": [-0.5, 4.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "cymbal_post",
+      "from": [-5.2, 1.5, -0.5],
+      "size": [1, 7, 1],
+      "fill": { "type": "solid", "colors": ["k"] }
+    },
+    {
+      "name": "cymbal_arm",
+      "from": [-5.2, 2, -0.5],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["k"] }
+    },
+    {
+      "name": "cymbal_low",
+      "pivot": [-4.7, 7.5, 0],
+      "from": [-2, -0.5, -2],
+      "size": [4, 1, 4],
+      "rotation": [0, 0, 12],
+      "fill": { "type": "solid", "colors": ["g"], "outline": "b" }
+    },
+    {
+      "name": "cymbal_high",
+      "pivot": [-4.7, 9, 0],
+      "from": [-2, -0.5, -2],
+      "size": [4, 1, 4],
+      "rotation": [12, 0, -10],
+      "fill": { "type": "solid", "colors": ["g"], "outline": "b" }
+    },
+    {
+      "name": "horn_post",
+      "from": [3.5, 2, -0.5],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["k"] }
+    },
+    {
+      "name": "horn_coil",
+      "from": [4.5, 3, -1],
+      "size": [2, 4, 2],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": ["gg", "gb", "gb", "gg"] },
+        "right": { "type": "pixels", "pixels": ["gg", "bg", "bg", "gg"] }
+      }
+    },
+    {
+      "name": "horn_neck",
+      "pivot": [5.5, 7, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 2],
+      "rotation": [28, 0, -15],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "horn_bell",
+      "parent": "horn_neck",
+      "from": [-1.5, 2.5, -0.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["b"], "outline": "g" }
+      }
+    },
+    {
+      "name": "snare_back",
+      "from": [-2.5, 2.5, -4.5],
+      "size": [5, 3, 2],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"], "outline": "s" }
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "music_notes",
+      "nameKey": "hats_port.hat.music_notes",
+      "cubes": [
+        {
+          "name": "note_1_head",
+          "from": [5.5, 11.5, 1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        },
+        {
+          "name": "note_1_stem",
+          "from": [6.2, 12, 1.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["g"] }
+        },
+        {
+          "name": "note_2",
+          "from": [-5.5, 11.2, 0.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["g"] }
+        }
+      ]
+    },
+    {
+      "id": "band_plume",
+      "nameKey": "hats_port.hat.band_plume",
+      "cubes": [
+        {
+          "name": "plume_base",
+          "from": [-1, 10.5, -1],
+          "size": [2, 2, 2],
+          "fill": { "type": "solid", "colors": ["r"] }
+        },
+        {
+          "name": "plume_mid",
+          "from": [-1, 12.5, -1.5],
+          "size": [2, 2, 2],
+          "fill": { "type": "solid", "colors": ["w"] }
+        },
+        {
+          "name": "plume_tip",
+          "from": [-0.5, 14.5, -2],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["r"] }
+        }
+      ]
+    }
+  ]
+}
