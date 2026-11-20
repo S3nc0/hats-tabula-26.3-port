@@ -1,0 +1,7 @@
+{
+  "hats_port.hat.sample_bucket": "Sample Bucket",
+  "hats_port.hat.sample_bucket.desc": "A test hat for the pipeline.",
+  "hats_port.hat.sample_tower": "Sample Tower",
+  "hats_port.hat.sample_tower.desc": "A test hat with parents, rotation and an accessory.",
+  "hats_port.hat.sample_tower_bird": "Sample Tower Bird"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sample_tower",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.sample_tower",
+  "descriptionKey": "hats_port.hat.sample_tower.desc",
+  "texture": { "width": 64, "height": 64, "palette": { "s": "#9A9A9A", "d": "#6E6E6E", "r": "#B33A3A", "y": "#E8C547", "k": "#222222" } },
+  "cubes": [
+    { "name": "base", "from": [-4, 0, -4], "size": [8, 2, 8], "fill": { "type": "checker", "colors": ["s", "d"], "period": 1 } },
+    { "name": "wall", "parent": "base", "pivot": [0, 2, 0], "from": [-3, 0, -3], "size": [6, 5, 6], "fill": { "type": "noise", "colors": ["s", "s", "d"] } },
+    { "name": "door", "parent": "wall", "from": [-1, 0, 3], "size": [2, 3, 1], "fill": { "type": "solid", "colors": ["k"] } },
+    { "name": "roof", "parent": "wall", "pivot": [0, 5, 0], "from": [-4, 0, -4], "size": [8, 2, 8], "fill": { "type": "gradient", "colors": ["r", "k"] } },
+    { "name": "spire", "parent": "roof", "pivot": [0, 2, 0], "from": [-1, 0, -1], "size": [2, 4, 2], "rotation": [0, 45, 0], "fill": { "type": "solid", "colors": ["r"] } },
+    { "name": "flag", "parent": "spire", "pivot": [0, 4, 0], "from": [0, 0, 0], "size": [3, 2, 1], "fill": { "type": "solid", "colors": ["y"] } },
+    { "name": "win_l", "parent": "wall", "from": [-3.5, 2, 0], "size": [1, 1, 1], "fill": { "type": "solid", "colors": ["y"] } },
+    { "name": "win_r", "parent": "wall", "from": [2.5, 2, 0], "size": [1, 1, 1], "fill": { "type": "solid", "colors": ["y"] },
+      "faces": { "right": { "type": "pixels", "pixels": ["k"] } } }
+  ],
+  "accessories": [
+    { "id": "sample_tower_bird", "nameKey": "hats_port.hat.sample_tower_bird",
+      "cubes": [ { "name": "bird", "from": [3, 7, 0], "size": [2, 2, 3], "fill": { "type": "solid", "colors": ["k"] } } ] }
+  ]
+}
