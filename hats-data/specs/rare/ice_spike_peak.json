@@ -1,0 +1,174 @@
+{
+  "id": "ice_spike_peak",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.ice_spike_peak",
+  "descriptionKey": "hats_port.hat.ice_spike_peak.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "r": "#4B5868",
+      "s": "#F4FAFF",
+      "h": "#C7DDF0",
+      "b": "#3C82BD",
+      "i": "#78C3EB",
+      "g": "#D4F3FF"
+    }
+  },
+  "cubes": [
+    {
+      "name": "rock_collar",
+      "from": [-5, 0, -5],
+      "size": [10, 2, 10],
+      "fill": { "type": "noise", "colors": ["r", "r", "h"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["s"], "outline": "h" }
+      }
+    },
+    {
+      "name": "peak_lower",
+      "from": [-4, 2, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "gradient", "colors": ["s", "r"], "direction": "vertical" }
+    },
+    {
+      "name": "peak_mid",
+      "from": [-3, 5, -3],
+      "size": [6, 3, 6],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": { "type": "gradient", "colors": ["s", "h"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "peak_top",
+      "from": [-2, 8, -2],
+      "size": [4, 2, 4],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "snow_drift_l",
+      "from": [-5.5, 0.5, 0],
+      "size": [2, 2, 4],
+      "fill": { "type": "solid", "colors": ["s"], "outline": "h" }
+    },
+    {
+      "name": "snow_drift_r",
+      "from": [3.5, 0.5, -2.5],
+      "size": [2, 2, 4],
+      "fill": { "type": "solid", "colors": ["s"], "outline": "h" }
+    },
+    {
+      "name": "spike_main",
+      "pivot": [-0.5, 9, 0],
+      "from": [-1.5, 0, -1.5],
+      "size": [3, 6, 3],
+      "rotation": [-10, 15, 8],
+      "fill": { "type": "gradient", "colors": ["g", "i"], "direction": "vertical" },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ggi",
+            "igi",
+            "iib",
+            "iib",
+            "ibb",
+            "bbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "spike_main_tip",
+      "parent": "spike_main",
+      "pivot": [0, 6, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 3, 2],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "spike_fl",
+      "pivot": [-3.5, 3, 3],
+      "from": [-1, 0, -1],
+      "size": [2, 5, 2],
+      "rotation": [24, 0, 26],
+      "fill": { "type": "gradient", "colors": ["g", "b"], "direction": "vertical" }
+    },
+    {
+      "name": "spike_fl_tip",
+      "parent": "spike_fl",
+      "pivot": [0, 5, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "spike_fr",
+      "pivot": [3.5, 3.5, 2.5],
+      "from": [-1, 0, -1],
+      "size": [2, 6, 2],
+      "rotation": [20, 0, -24],
+      "fill": { "type": "gradient", "colors": ["i", "b"], "direction": "vertical" }
+    },
+    {
+      "name": "spike_fr_tip",
+      "parent": "spike_fr",
+      "pivot": [0, 6, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "spike_bl",
+      "pivot": [-3, 4.5, -3],
+      "from": [-1, 0, -1],
+      "size": [2, 5, 2],
+      "rotation": [-24, 0, 20],
+      "fill": { "type": "gradient", "colors": ["g", "i"], "direction": "vertical" }
+    },
+    {
+      "name": "spike_br",
+      "pivot": [3, 4.5, -2.5],
+      "from": [-1, 0, -1],
+      "size": [2, 5, 2],
+      "rotation": [-22, 0, -22],
+      "fill": { "type": "gradient", "colors": ["i", "b"], "direction": "vertical" }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "frost_shards",
+      "nameKey": "hats_port.hat.frost_shards",
+      "cubes": [
+        {
+          "name": "shard_1",
+          "pivot": [-5, 11, 2],
+          "from": [-0.5, -1, -0.5],
+          "size": [1, 2, 1],
+          "rotation": [20, 25, 30],
+          "fill": { "type": "solid", "colors": ["g"] }
+        },
+        {
+          "name": "shard_2",
+          "pivot": [4.5, 12.5, -1],
+          "from": [-0.5, -1, -0.5],
+          "size": [1, 2, 1],
+          "rotation": [-18, -20, -25],
+          "fill": { "type": "solid", "colors": ["i"] }
+        },
+        {
+          "name": "shard_3",
+          "pivot": [2, 15.5, 3],
+          "from": [-0.5, -0.5, -0.5],
+          "size": [1, 1, 1],
+          "rotation": [30, 15, 45],
+          "fill": { "type": "solid", "colors": ["g"] }
+        }
+      ]
+    }
+  ]
+}
