@@ -1,16 +1,30 @@
 # HAT_PLAN: 100 new hats
 
-Status: **Draft** (2026-11-21). Size limits and texture sizes marked *(audit)* are filled in from `docs/HAT_AUDIT.md`
-at the Step 0 review.
+Status: **Accepted** (2026-11-21). Numbers come from `docs/HAT_AUDIT.md` (Step 0, reviewed by Opus).
 
 ## Tiers and split
 `EnumRarity` has **5 tiers**: Common, Uncommon, Rare, Epic, Legendary (`hats/.../EnumRarity.java`). The split is the
 default from the brief, **30 / 25 / 20 / 15 / 10 = 100**.
 
 Every new hat forces its tier with a `hats-rarity:` note and gets its own `hats-pool:` (one hat per pool, so no new hat
-changes another hat's tier). Mobs pick a tier first and then a pool inside it (`HatPools`), so adding hats to a tier
-doesn't change how often each tier drops. The tier chances (`rarityMeasure`) stay as they are. Expected collection times
-per tier are added from the audit numbers.
+changes another hat's tier). Mobs pick a tier first and then a pool inside it (`HatPools`, HAT_AUDIT 1.3), so adding hats
+to a tier doesn't change how often each tier drops: **the tier weights stay 21/13/8/5/3** and tier rarity is exactly what
+it was. What changes is how long a full tier takes to collect, because each tier holds more hats.
+
+Expected kills of hat-wearing mobs (10 % of eligible mobs, 20 % for bosses) to collect every hat of a tier (coupon
+collector, N·H(N)/share). "Before" counts the 145 seeded hats split by the weights plus the 68 Legendary contributor hats;
+seeded tiers differ per world, so these are averages.
+
+| Tier | Chance per hatted mob | Hats before | Hats after | Kills for the whole tier, before | after | Kills for one specific new hat |
+|---|---|---|---|---|---|---|
+| Common | 42 % | 61 | 91 | 682 | 1,104 | 217 |
+| Uncommon | 26 % | 38 | 63 | 618 | 1,146 | 242 |
+| Rare | 16 % | 23 | 43 | 537 | 1,169 | 269 |
+| Epic | 10 % | 14 | 29 | 455 | 1,149 | 290 |
+| Legendary | 6 % | 77 | 87 | 6,324 | 7,321 | 1,450 |
+
+Decision: keep the weights. Full-tier collection takes about 1.6–2.5× longer below Legendary, which suits a set that has
+grown by 100 hats; servers that want the old pace turn `bundledExtraHats` off.
 
 ## Detail by tier
 | Tier | Cubes | Palette colours | Texture rules | Accessories |
@@ -21,7 +35,14 @@ per tier are added from the audit numbers.
 | Epic | 14–30 | 5–7 | layered patterns, highlights | 1–2 |
 | Legendary | 20–48 | 6–8 | most detailed, gradients + pixel art | 1–3 |
 
-Hard limits for every hat (the validator enforces them): ≤ 48 cubes; bounding box *(audit)*; texture size *(audit)*.
+Hard limits for every hat (the validator enforces them, `HatLimits`):
+- ≤ 48 cubes per model, and the tier ranges above for the hat itself.
+- Every cube corner inside **x −12..12, y −8..24, z −12..12** (spec space: y up from the head top, head = x −4..4,
+  y −8..0, z −4..4). The bundled hats' median footprint is x ±4.5, 7 px tall; their p95 is x ±9 and 19 px tall
+  (HAT_AUDIT 2.4), so this leaves room for big Legendary hats without hats that float off the head.
+- No cube hidden completely inside the head, no zero-size cube (no flat planes).
+- Texture 32×32, 64×32, 64×64, 128×64 or 128×128 (91 % of bundled hats use 64×32; the renderer maps UVs by the
+  project's texture size, HAT_AUDIT 2.2).
 
 ## Themes
 Ten themes, ten hats each, and every theme appears in all five tiers: everyday, fantasy, nature, food, jobs, seasonal,
@@ -37,8 +58,9 @@ ushanka, straw hat, hard hat, miner hat, bowler, mob masks, and the rest of `doc
 ## Pipeline
 New Gradle module **`:hats-data`** (pure Java, depends on `:tabula-format`; no Minecraft).
 
-- **Specs:** `hats-data/specs/<tier>/<id>.json`, one per hat. Fields: `id`, `name` (English, also the file name), `tier`,
-  `pools`, `worth`, `nameKey` and `descriptionKey` (lang keys, `hats_port.hat.<id>` / `.desc`), `texture`
+- **Specs:** `hats-data/specs/<tier>/<id>.json`, one per hat (format in `HatSpec.java`). Fields: `id`, `tier`, `pools`,
+  `worth` (optional; unset = the tier's default worth), `nameKey` and `descriptionKey` (lang keys `hats_port.hat.<id>` /
+  `.desc` in `hats/.../lang/en_us.json`; the English name is also the hat's file name), `texture`
   `{ width, height, palette: {char: "#RRGGBB"}, faces: [...] }`, `cubes` (name, parent, origin, size, rotation, texture
   offset, `faces` fill rules: `solid`, `gradient`, `stripes`, `checker`, `noise` (seeded), `outline`, or `pixels` (rows
   of palette characters)), and an optional `accessories` list (each a nested cube list with its own name).
