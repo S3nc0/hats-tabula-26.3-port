@@ -7,7 +7,6 @@ import ichunport.hats.data.HatSpec.AccessorySpec;
 import ichunport.hats.data.HatSpec.CubeSpec;
 import ichunport.hats.data.HatSpec.FaceSpec;
 import ichunport.hats.data.HatSpec.TextureSpec;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -498,7 +497,6 @@ class HatValidatorRulesTest
     }
 
     @Test
-    @Disabled("bug: HatValidator uses default-locale toLowerCase(), missing collisions like 'Inhaler' under tr-TR")
     void bundledNameCollisionUnderTurkishLocale()
     {
         Map<String, String> lang = goodLang();

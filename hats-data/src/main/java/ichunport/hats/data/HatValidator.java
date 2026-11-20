@@ -19,6 +19,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -58,12 +59,12 @@ public final class HatValidator
                 {
                     continue;
                 }
-                String prev = names.put(name.toLowerCase(), where);
+                String prev = names.put(name.toLowerCase(Locale.ROOT), where);
                 if(prev != null)
                 {
                     problems.add("name '" + name + "' is also used by " + prev);
                 }
-                if(bundledNames.contains(name.toLowerCase()))
+                if(bundledNames.contains(name.toLowerCase(Locale.ROOT)))
                 {
                     problems.add("name '" + name + "' is already a bundled hat");
                 }
