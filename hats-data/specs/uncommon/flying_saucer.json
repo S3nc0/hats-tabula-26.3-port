@@ -1,0 +1,141 @@
+{
+  "id": "flying_saucer",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.flying_saucer",
+  "descriptionKey": "hats_port.hat.flying_saucer.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "m": "#7D8C9C",
+      "l": "#C8D6E5",
+      "c": "#4DF2D4",
+      "g": "#BFEAF5"
+    }
+  },
+  "cubes": [
+    {
+      "name": "beam_pad",
+      "from": [-2, 0, -2],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["c"] }
+    },
+    {
+      "name": "beam_shaft",
+      "from": [-1.5, 1, -1.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": [".c.", "c.c"] },
+        "back": { "type": "pixels", "pixels": [".c.", "c.c"] },
+        "left": { "type": "pixels", "pixels": [".c.", "c.c"] },
+        "right": { "type": "pixels", "pixels": [".c.", "c.c"] }
+      }
+    },
+    {
+      "name": "saucer_under",
+      "from": [-4, 3, -4],
+      "size": [8, 1, 8],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["c"], "outline": "m" }
+      }
+    },
+    {
+      "name": "saucer_disc",
+      "from": [-6, 4, -6],
+      "size": [12, 1, 12],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": ["mcmmcmmcmmcm"] },
+        "back": { "type": "pixels", "pixels": ["mcmmcmmcmmcm"] },
+        "left": { "type": "pixels", "pixels": ["mcmmcmmcmmcm"] },
+        "right": { "type": "pixels", "pixels": ["mcmmcmmcmmcm"] },
+        "up": { "type": "solid", "colors": ["l"], "outline": "m" }
+      }
+    },
+    {
+      "name": "saucer_deck",
+      "from": [-4.5, 5, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["l"], "outline": "m" }
+    },
+    {
+      "name": "pilot_console",
+      "from": [-1, 6, -1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "front": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "glass_dome",
+      "from": [-3, 6, -3],
+      "size": [6, 3, 6],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "gggggg",
+            "g....g",
+            "g.l..g",
+            "g....g",
+            "g....g",
+            "gggggg"
+          ]
+        },
+        "down": {
+          "type": "pixels",
+          "pixels": [
+            "gggggg",
+            "g....g",
+            "g....g",
+            "g....g",
+            "g....g",
+            "gggggg"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "gggggg",
+            "gl...g",
+            "gggggg"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "gggggg",
+            "g....g",
+            "gggggg"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "gggggg",
+            "g...lg",
+            "gggggg"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "gggggg",
+            "gl...g",
+            "gggggg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "dome_antenna",
+      "from": [-0.5, 9, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["c"] }
+    }
+  ]
+}
