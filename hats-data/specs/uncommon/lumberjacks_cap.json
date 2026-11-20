@@ -1,0 +1,119 @@
+{
+  "id": "lumberjacks_cap",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.lumberjacks_cap",
+  "descriptionKey": "hats_port.hat.lumberjacks_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "r": "#C42B2B",
+      "k": "#1E1E24",
+      "f": "#E8DEC8",
+      "s": "#7A5338"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cap_body",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 3, 9],
+      "fill": { "type": "checker", "colors": ["r", "k"], "period": 1 }
+    },
+    {
+      "name": "cap_crown",
+      "from": [-3.5, 3, -3.5],
+      "size": [7, 2, 7],
+      "fill": { "type": "checker", "colors": ["r", "k"], "period": 1 }
+    },
+    {
+      "name": "front_fleece_cuff",
+      "from": [-4.5, 0.5, 4],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["f"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "fffffffff",
+            "fsfffffsf"
+          ]
+        }
+      }
+    },
+    {
+      "name": "front_bill",
+      "pivot": [0, 0, 4.5],
+      "from": [-4, 0, 0],
+      "size": [8, 1, 2],
+      "rotation": [8, 0, 0],
+      "fill": { "type": "checker", "colors": ["r", "k"], "period": 1 },
+      "faces": {
+        "down": { "type": "solid", "colors": ["k"] }
+      }
+    },
+    {
+      "name": "flap_up_l",
+      "pivot": [-4.5, 2.5, 0],
+      "from": [-1, 0, -2],
+      "size": [1, 3, 4],
+      "rotation": [0, 0, -14],
+      "fill": { "type": "checker", "colors": ["r", "k"], "period": 1 },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "rffk",
+            "ffff",
+            "krfk"
+          ]
+        }
+      }
+    },
+    {
+      "name": "flap_up_r",
+      "pivot": [4.5, 2.5, 0],
+      "from": [0, 0, -2],
+      "size": [1, 3, 4],
+      "rotation": [0, 0, 14],
+      "fill": { "type": "checker", "colors": ["r", "k"], "period": 1 },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "kffr",
+            "ffff",
+            "kfrk"
+          ]
+        }
+      }
+    },
+    {
+      "name": "flap_tie_l",
+      "from": [-3.5, 5, -0.5],
+      "size": [3, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "flap_tie_r",
+      "from": [0.5, 5, -0.5],
+      "size": [3, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "tie_knot",
+      "from": [-1, 5, -1],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "sr",
+            "rs"
+          ]
+        }
+      }
+    }
+  ]
+}
