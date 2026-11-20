@@ -7,6 +7,7 @@
  */
 package ichunport.hats.common.core;
 
+import ichunport.hats.common.command.CommandHats;
 import ichunport.hats.common.data.EntityHat;
 import ichunport.hats.common.data.HatAttachments;
 import ichunport.hats.common.hats.HatHandler;
@@ -15,6 +16,7 @@ import ichunport.hats.common.hats.HatResourceHandler;
 import ichunport.hats.common.packet.CustomiseHatPayload;
 import ichunport.hats.common.packet.WearHatPayload;
 import ichunport.ichunutil.common.network.Networking;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -40,6 +42,8 @@ public final class EventHandlerServer
     {
         //The hats must be known before the first mob loads, or every mob would roll against an empty set.
         ServerLifecycleEvents.SERVER_STARTING.register(server -> HatResourceHandler.awaitLoaded());
+
+        CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> CommandHats.register(dispatcher));
 
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if(entity instanceof LivingEntity living && !(entity instanceof Player)) //don't allocate player hats.
