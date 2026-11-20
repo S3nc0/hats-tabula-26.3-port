@@ -1,5 +1,58 @@
 {
+  "allay": {
+    "headTopCenter": [
+      0.0,
+      0.3125,
+      0.0
+    ],
+    "headScale": 0.625
+  },
+  "armadillo": {
+    "modelPath": [
+      "body",
+      "head",
+      "head_cube"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.0625,
+      0.0
+    ],
+    "headScale": 0.375,
+    "baby": {
+      "headTopCenter": [
+        0.0,
+        0.125,
+        0.125
+      ],
+      "headScale": 0.5
+    }
+  },
   "armor_stand": {},
+  "axolotl": {
+    "modelPath": [
+      "body",
+      "head"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.1875,
+      0.15625
+    ],
+    "baby": {
+      "modelPath": [
+        "root",
+        "body",
+        "head"
+      ],
+      "headTopCenter": [
+        0.0,
+        0.125,
+        0.125
+      ],
+      "headScale": 0.75
+    }
+  },
   "bat": {
     "headTopCenter": [
       0.0,
@@ -34,6 +87,45 @@
       0.25,
       0.0
     ]
+  },
+  "bogged": {},
+  "breeze": {
+    "modelPath": [
+      "body",
+      "head"
+    ]
+  },
+  "camel": {
+    "modelPath": [
+      "body",
+      "head"
+    ],
+    "headTopCenter": [
+      0.0,
+      1.3125,
+      0.71875
+    ],
+    "headScale": 0.875,
+    "baby": {
+      "headTopCenter": [
+        0.0,
+        0.75,
+        0.3125
+      ],
+      "headScale": 0.625
+    }
+  },
+  "camel_husk": {
+    "modelPath": [
+      "body",
+      "head"
+    ],
+    "headTopCenter": [
+      0.0,
+      1.3125,
+      0.71875
+    ],
+    "headScale": 0.875
   },
   "cat": {
     "headTopCenter": [
@@ -86,6 +178,18 @@
     ],
     "headScale": 0.375
   },
+  "copper_golem": {
+    "modelPath": [
+      "body",
+      "head"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.3125,
+      0.0
+    ],
+    "headScale": 1.25
+  },
   "cow": {
     "headTopCenter": [
       0.0,
@@ -100,6 +204,19 @@
       ],
       "headScale": 0.75
     }
+  },
+  "creaking": {
+    "modelPath": [
+      "root",
+      "upper_body",
+      "head"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.8125,
+      0.0
+    ],
+    "headScale": 0.75
   },
   "creeper": {},
   "dolphin": {
@@ -223,6 +340,18 @@
       "headScale": 0.75
     }
   },
+  "frog": {
+    "modelPath": [
+      "body",
+      "head"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.125,
+      0.15625
+    ],
+    "headScale": 1.125
+  },
   "ghast": {
     "modelPath": [
       "body"
@@ -230,11 +359,47 @@
     "headScale": 2.0
   },
   "giant": {},
+  "glow_squid": {
+    "modelPath": [
+      "body"
+    ],
+    "headScale": 1.5,
+    "baby": {
+      "headTopCenter": [
+        0.0,
+        0.3125,
+        0.0
+      ],
+      "headScale": 1.0
+    }
+  },
+  "goat": {
+    "headTopCenter": [
+      0.03125,
+      0.6875,
+      0.625
+    ],
+    "headScale": 0.625,
+    "baby": {
+      "headTopCenter": [
+        0.0,
+        0.2382875,
+        0.134675
+      ],
+      "headScale": 0.75
+    }
+  },
   "guardian": {
     "headTopCenter": [
       0.0,
       -0.5,
       0.0
+    ],
+    "headScale": 2.0
+  },
+  "happy_ghast": {
+    "modelPath": [
+      "body"
     ],
     "headScale": 2.0
   },
@@ -325,6 +490,7 @@
       0.0
     ]
   },
+  "mannequin": {},
   "mooshroom": {
     "headTopCenter": [
       0.0,
@@ -372,6 +538,26 @@
       "headScale": 1.125
     }
   },
+  "nautilus": {
+    "modelPath": [
+      "root",
+      "shell"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.625,
+      -0.0625
+    ],
+    "headScale": 2.0,
+    "baby": {
+      "headTopCenter": [
+        0.15625,
+        0.25,
+        -0.15625
+      ],
+      "headScale": 0.875
+    }
+  },
   "ocelot": {
     "headTopCenter": [
       0.0,
@@ -404,6 +590,7 @@
       "headScale": 0.875
     }
   },
+  "parched": {},
   "parrot": {
     "headTopCenter": [
       0.0,
@@ -593,6 +780,27 @@
       0.0
     ]
   },
+  "sniffer": {
+    "modelPath": [
+      "bone",
+      "body",
+      "head"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.46875,
+      0.375
+    ],
+    "headScale": 1.625,
+    "baby": {
+      "headTopCenter": [
+        0.0,
+        0.265625,
+        0.1875
+      ],
+      "headScale": 1.25
+    }
+  },
   "snow_golem": {
     "headTopCenter": [
       0.0,
@@ -642,6 +850,36 @@
       ],
       "headScale": 1.0
     }
+  },
+  "sulfur_cube": {
+    "modelPath": [
+      "cube"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.5625,
+      0.0
+    ],
+    "headScale": 2.25,
+    "baby": {
+      "headTopCenter": [
+        0.0,
+        0.3125,
+        0.0
+      ],
+      "headScale": 1.25
+    }
+  },
+  "tadpole": {
+    "modelPath": [
+      "body"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.0625,
+      -0.09375
+    ],
+    "headScale": 0.375
   },
   "trader_llama": {
     "headTopCenter": [
@@ -720,6 +958,20 @@
       0.625,
       0.0
     ]
+  },
+  "warden": {
+    "modelPath": [
+      "bone",
+      "body",
+      "head"
+    ],
+    "isBoss": true,
+    "headTopCenter": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "headScale": 2.0
   },
   "witch": {
     "headTopCenter": [
@@ -833,6 +1085,18 @@
       ],
       "headScale": 1.125
     }
+  },
+  "zombie_nautilus": {
+    "modelPath": [
+      "root",
+      "shell"
+    ],
+    "headTopCenter": [
+      0.0,
+      0.625,
+      -0.0625
+    ],
+    "headScale": 2.0
   },
   "zombie_villager": {
     "headTopCenter": [
