@@ -200,9 +200,13 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         {
             items.forEach(item -> item.extractRenderState(graphics, mouseX, mouseY, partialTick));
 
-            if(getFocused() instanceof Item)
+            // The original drew the focused item a second time so a dragged item sits on top. In 26.3, text is drawn
+            // after all shapes of a stratum, so draw it again only while dragging, in a new stratum (otherwise sibling
+            // text shows through it, and a non-dragged item's text is drawn twice).
+            if(isDragging() && pos != null && getFocused() instanceof Item<?> focusedItem)
             {
-                ((Item<I>)getFocused()).extractRenderState(graphics, mouseX, mouseY, partialTick);
+                graphics.nextStratum();
+                focusedItem.extractRenderState(graphics, mouseX, mouseY, partialTick);
             }
         }
         finally
