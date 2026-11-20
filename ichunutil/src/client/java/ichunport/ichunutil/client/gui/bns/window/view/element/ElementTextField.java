@@ -312,15 +312,43 @@ public class ElementTextField extends Element<Fragment<?>>
     }
 
     @Override
-    public ComponentPath nextFocusPath(FocusNavigationEvent event)
+    public boolean isFocused()
     {
-        if(parent.getFocused() != this)
+        return widget != null ? widget.isFocused() : parent.getFocused() == this;
+    }
+
+    @Override
+    public void setFocused(boolean focused)
+    {
+        if(widget != null)
         {
-            setFocused(widget);
-            widget.setFocused(true);
-            return super.nextFocusPath(event);
+            if(focused)
+            {
+                focus();
+            }
+            else
+            {
+                unfocus(null);
+            }
         }
-        return null;
+    }
+
+    @Override
+    public boolean capturesInput()
+    {
+        return widget != null && widget.capturesInput();
+    }
+
+    @Override
+    public @Nullable ComponentPath getCurrentFocusPath()
+    {
+        return isFocused() ? ComponentPath.leaf(this) : null;
+    }
+
+    @Override
+    public @Nullable ComponentPath nextFocusPath(FocusNavigationEvent event)
+    {
+        return !isFocused() ? ComponentPath.leaf(this) : null;
     }
 
     public void setText(@NotNull String s) //ONLY do AFTER init

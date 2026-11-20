@@ -11,6 +11,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -395,6 +396,12 @@ public abstract class Fragment<P extends Rectangle>
     public int getHeight()
     {
         return height;
+    }
+
+    @Override
+    public ScreenRectangle getRectangle()
+    {
+        return new ScreenRectangle(getLeft(), getTop(), Math.max(0, width), Math.max(0, height));
     }
 
     @Override

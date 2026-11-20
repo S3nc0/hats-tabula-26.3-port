@@ -46,6 +46,12 @@ public class KeyListener
 
     public void tick(Minecraft mc)
     {
+        //A tap shorter than a tick is down and up again before we poll isDown(); vanilla still counts it as a click.
+        boolean clicked = false;
+        while(keyBinding.consumeClick())
+        {
+            clicked = true;
+        }
         if(pressed)
         {
             pressTime++;
@@ -81,7 +87,7 @@ public class KeyListener
         else
         {
             pressTime = 0;
-            if(keyBinding.isDown())
+            if(keyBinding.isDown() || clicked)
             {
                 pressed = true;
                 if(pressConsumer != null)
@@ -91,6 +97,15 @@ public class KeyListener
                 if(holdable)
                 {
                     holdTime = 20;
+                }
+                if(!keyBinding.isDown())
+                {
+                    //tap: already released, so finish the press now instead of waiting for a release we never see
+                    pressed = false;
+                    if(releaseConsumer != null)
+                    {
+                        releaseConsumer.accept(this);
+                    }
                 }
             }
         }

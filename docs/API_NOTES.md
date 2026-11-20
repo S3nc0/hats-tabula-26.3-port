@@ -177,3 +177,19 @@ All signatures were read in the decompiled 26.3 / Fabric API 0.166.2 sources (`m
 | `MinecraftServer.getCommands` | `public Commands getCommands()` (`MinecraftServer` inherits `BlockableEventLoop.execute(Runnable)`) | `net/minecraft/server/MinecraftServer.java:1665` | 2026-11-20 |
 | `TestServerContext.runCommand` | `void runCommand(String command)` | `fabric-client-gametest-api-v1/.../TestServerContext.java` | 2026-11-20 |
 
+## Phase 5: Hats Selection GUI & Focus Navigation (verified 2026-11-20 against decompiled 26.3 + Fabric sources)
+
+| Symbol | Exact Signature | Source File Verified In | Date |
+|---|---|---|---|
+| `GuiGraphicsExtractor.blit` (colored) | `public void blit(RenderPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight, int color)` | `net/minecraft/client/gui/GuiGraphicsExtractor.java:315` | 2026-11-20 |
+| `RenderPipelines.GUI_TEXTURED` | `public static final RenderPipeline GUI_TEXTURED` | `net/minecraft/client/renderer/RenderPipelines.java:1207` | 2026-11-20 |
+| `GuiGraphicsExtractor.enableScissor` / `disableScissor` | `public void enableScissor(int x0, int y0, int x1, int y1)`, `public void disableScissor()` | `net/minecraft/client/gui/GuiGraphicsExtractor.java:157,162` | 2026-11-20 |
+| `GuiGraphicsExtractor.pose` | `public Matrix3x2fStack pose()` | `net/minecraft/client/gui/GuiGraphicsExtractor.java:145` | 2026-11-20 |
+| `GuiEventListener` focus & bounds | `ComponentPath nextFocusPath(FocusNavigationEvent)`, `ComponentPath getCurrentFocusPath()`, `boolean capturesInput()`, `ScreenRectangle getRectangle()` | `net/minecraft/client/gui/components/events/GuiEventListener.java:50-76` | 2026-11-20 |
+| `ContainerEventHandler.nextFocusPath` | `default @Nullable ComponentPath nextFocusPath(FocusNavigationEvent navigationEvent)` (handles `TabNavigation` and `ArrowNavigation`) | `net/minecraft/client/gui/components/events/ContainerEventHandler.java:131-145` | 2026-11-20 |
+| `ComponentPath` | `static ComponentPath leaf(GuiEventListener)`, `static @Nullable ComponentPath path(ContainerEventHandler, @Nullable ComponentPath)` | `net/minecraft/client/gui/ComponentPath.java:8-15` | 2026-11-20 |
+| `ScreenRectangle` | `public record ScreenRectangle(ScreenPosition position, int width, int height)` + `ScreenRectangle(int x, int y, int width, int height)` | `net/minecraft/client/gui/navigation/ScreenRectangle.java:8-13` | 2026-11-20 |
+| `InputWithModifiers` (`KeyEvent`) | `boolean isEscape()`, `boolean isSelection()`, `boolean isConfirmation()`, `boolean isLeft()`, `boolean isRight()`, `boolean isUp()`, `boolean isDown()`, `boolean isCycleFocus()`, `boolean hasShiftDown()`, `boolean hasControlDown()` | `net/minecraft/client/input/InputWithModifiers.java:18-60`, `net/minecraft/client/input/KeyEvent.java:9` | 2026-11-20 |
+| `Minecraft.resizeGui` | `public void resizeGui()` (recomputes `window.calculateScale` and calls `gui.screen().resize(...)`) | `net/minecraft/client/Minecraft.java:1512` | 2026-11-20 |
+| `Window.getGuiScale` | `public int getGuiScale()` | `com/mojang/blaze3d/platform/Window.java:701` | 2026-11-20 |
+| `TestInput.resizeWindow` | `void resizeWindow(int width, int height)` | `net/fabricmc/fabric/api/client/gametest/v1/TestInput.java:407` | 2026-11-20 |
