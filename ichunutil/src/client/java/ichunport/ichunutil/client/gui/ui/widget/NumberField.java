@@ -3,15 +3,12 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
-import ichunport.ichunutil.client.gui.ui.UiDraw;
-import ichunport.ichunutil.client.gui.ui.UiTheme;
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
 import ichunport.ichunutil.common.util.MathExpression;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.OptionalDouble;
@@ -102,13 +99,10 @@ public final class NumberField extends TextField
         return super.keyPressed(event);
     }
 
+    /** A rejected expression shows its text in red for a moment (Cobble M3 errors don't recolour the border). */
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
+    protected int valueColor()
     {
-        super.extractWidgetRenderState(g, mouseX, mouseY, a);
-        if(System.currentTimeMillis() < errorUntil)
-        {
-            UiDraw.border(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL, UiTheme.tokens().danger());
-        }
+        return System.currentTimeMillis() < errorUntil ? Cobble.FMT_RED : super.valueColor();
     }
 }

@@ -3,17 +3,16 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
-import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import org.jetbrains.annotations.Nullable;
-
 import java.util.function.Consumer;
 
 /**
@@ -42,7 +41,7 @@ public class TextField extends EditBox
 
     public TextField hint(Component hint)
     {
-        setHint(hint.copy().withStyle(Style.EMPTY.withColor(UiTheme.tokens().textMuted())));
+        setHint(hint.copy().withStyle(Style.EMPTY.withColor(Cobble.FIELD_HINT)));
         return this;
     }
 
@@ -109,6 +108,16 @@ public class TextField extends EditBox
         }
     }
 
+    /** Text colour while the value is valid; subclasses turn it red to flag a bad value (Cobble M3: the border stays). */
+    protected int valueColor()
+    {
+        return Cobble.FIELD_TEXT;
+    }
+
+    /**
+     * Cobble M3 TextField: vanilla's own widget/text_field sprite (black fill, gray border, white when focused), typed
+     * text in field-text with the vanilla drop shadow, the hint in field-hint.
+     */
     @Override
     public void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
     {
@@ -116,19 +125,12 @@ public class TextField extends EditBox
         {
             return;
         }
-        UiTokens t = UiTheme.tokens();
-        boolean on = isActive();
-        int border = !on ? t.disabledFill() : isFocused() ? t.accent() : isHovered() ? t.textMuted() : t.border();
-        UiDraw.box(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL, on ? t.surfaceRaised() : t.disabledFill(), border);
-        setTextColor(t.textPrimary());
-        setTextColorUneditable(t.disabledText());
-        setTextShadow(false); // ADR-010 typography: no shadow on body text (EditBox draws one by default)
+        UiDraw.stone(g, Cobble.TEXT_FIELD, getX(), getY(), getWidth(), getHeight(), isActive(), isFocused());
+        setTextColor(valueColor());
+        setTextColorUneditable(0xFF707070); // vanilla EditBox's uneditable colour
+        setTextShadow(true);
         g.enableScissor(getX() + 1, getY() + 1, getRight() - 1, getBottom() - 1);
         super.extractWidgetRenderState(g, mouseX, mouseY, a);
         g.disableScissor();
-        if(UiDraw.showFocus(isFocused()))
-        {
-            UiDraw.focusRing(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL);
-        }
     }
 }
