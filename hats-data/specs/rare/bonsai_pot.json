@@ -1,0 +1,139 @@
+{
+  "id": "bonsai_pot",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.bonsai_pot",
+  "descriptionKey": "hats_port.hat.bonsai_pot.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "p": "#354C5C",
+      "r": "#22313D",
+      "d": "#4E3524",
+      "b": "#755139",
+      "g": "#3F7D38",
+      "l": "#6BB34A"
+    }
+  },
+  "cubes": [
+    {
+      "name": "pot_base",
+      "from": [-5, 0, -4],
+      "size": [10, 1, 8],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "pot_rim",
+      "from": [-5.5, 1, -4.5],
+      "size": [11, 2, 9],
+      "fill": { "type": "solid", "colors": ["p"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["r"], "outline": "p" }
+      }
+    },
+    {
+      "name": "soil_moss",
+      "from": [-4, 2.5, -3],
+      "size": [8, 1, 6],
+      "fill": { "type": "noise", "colors": ["g", "r"], "seed": 901 }
+    },
+    {
+      "name": "trunk_root",
+      "pivot": [-1.5, 3, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 3, 2],
+      "rotation": [8, 0, -28],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "trunk_bend",
+      "pivot": [0.5, 5, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 3, 2],
+      "rotation": [-10, 0, 32],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "trunk_upper",
+      "pivot": [-0.5, 7.5, 0],
+      "from": [-1, 0, -1],
+      "size": [2, 3, 2],
+      "rotation": [6, 0, -18],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "branch_r",
+      "from": [1, 6, -0.5],
+      "size": [4, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "branch_l",
+      "from": [-4.5, 8.5, 0],
+      "size": [4, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "pad_low_r_base",
+      "from": [2, 6.5, -2],
+      "size": [5, 1, 4],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "pad_low_r_top",
+      "from": [2.5, 7.5, -1.5],
+      "size": [4, 1, 3],
+      "fill": { "type": "noise", "colors": ["g", "l"], "seed": 902 }
+    },
+    {
+      "name": "pad_mid_l_base",
+      "from": [-6, 9, -1.5],
+      "size": [5, 1, 4],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "pad_mid_l_top",
+      "from": [-5.5, 10, -1],
+      "size": [4, 1, 3],
+      "fill": { "type": "noise", "colors": ["g", "l"], "seed": 903 }
+    },
+    {
+      "name": "pad_crown_base",
+      "from": [-2.5, 10.5, -2],
+      "size": [6, 1, 4],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "pad_crown_top",
+      "from": [-2, 11.5, -1.5],
+      "size": [5, 1, 3],
+      "fill": { "type": "noise", "colors": ["l", "g"], "seed": 904 }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "zen_stones",
+      "nameKey": "hats_port.hat.zen_stones",
+      "cubes": [
+        {
+          "name": "stone_low",
+          "from": [2.5, 3, 1.2],
+          "size": [2, 1, 2],
+          "fill": { "type": "solid", "colors": ["p"] }
+        },
+        {
+          "name": "stone_mid",
+          "from": [2.8, 4, 1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["r"] }
+        },
+        {
+          "name": "stone_top",
+          "from": [3.0, 5, 1.6],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["p"] }
+        }
+      ]
+    }
+  ]
+}
