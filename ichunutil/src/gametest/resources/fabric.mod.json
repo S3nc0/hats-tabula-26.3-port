@@ -12,7 +12,8 @@
     "fabric-client-gametest": [
       "ichunport.ichunutil.gametest.BnsClientGameTest",
       "ichunport.ichunutil.gametest.ConfigEditorClientGameTest",
-      "ichunport.ichunutil.gametest.ConfigSyncClientGameTest"
+      "ichunport.ichunutil.gametest.ConfigSyncClientGameTest",
+      "ichunport.ichunutil.gametest.UiKitClientGameTest"
     ]
   },
   "depends": {

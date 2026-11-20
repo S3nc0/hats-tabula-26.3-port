@@ -58,9 +58,17 @@ pixel-art UI.
 | `disabledText` | `FF5A5F6B` | `FFA9AFBA` | disabled text |
 | `scrim` | `B0000000` | `80000000` | behind modals |
 
-Rarity colours, one per real tier in `EnumRarity` (same in both themes, picked to stay readable on both surfaces and close
-to the vanilla `ChatFormatting` colours the tiers already use):
-`rarityCommon FFC8CCD4` · `rarityUncommon FF55D16E` · `rarityRare FF4F8DFF` · `rarityEpic FFC86BFF` · `rarityLegendary FFFFB23F`.
+Rarity colours, one per real tier in `EnumRarity`, close to the vanilla `ChatFormatting` colours the tiers already use.
+They are per theme: the bright dark-theme set only reaches 1.5–3.0:1 on the light surfaces, so the light theme uses darker
+shades of the same hues (found by `UiTokensTest`, 2026-11-21):
+
+| Tier | Dark | Light |
+|---|---|---|
+| `rarityCommon` | `FFC8CCD4` | `FF5E6573` |
+| `rarityUncommon` | `FF55D16E` | `FF1F8A3B` |
+| `rarityRare` | `FF4F8DFF` | `FF2462D6` |
+| `rarityEpic` | `FFC86BFF` | `FF9A3FD1` |
+| `rarityLegendary` | `FFFFB23F` | `FFB06A00` |
 A tier chip is the rarity colour at 25 % alpha as fill, a 1px rarity-colour border and the tier name in the rarity colour.
 
 **States:** hover = `surfaceHover`; pressed = `surfacePressed`; disabled = `disabledFill` + `disabledText` and no hover;
@@ -149,3 +157,31 @@ The UI never changes inventories locally. Every action sends the existing valida
 - `UiKitClientGameTest` (iChunUtil gametest): a demo screen with every component; keyboard walk, text input after click
   and after Tab, scales 1–4, 854×480, dark and light screenshots into `docs/screenshots/ui-kit/`.
 - Every 26.3 symbol the kit uses goes into `docs/API_NOTES.md` with its source line.
+
+## As built (Opus, 2026-11-21)
+The kit is in `ichunutil/src/client/java/ichunport/ichunutil/client/gui/ui/`. Differences from the plan above, and why:
+
+- **Corners are stepped with `fill`, not nine-slice sprites.** `UiDraw.rect/border/box` step the corners pixel by pixel
+  (radius 2 or 3). Same pixel-art result, no textures, and any token colour works with no tinting.
+- **Icons are `UiIcon` 8×8 bitmaps drawn with `fill`**, so they follow the theme colours.
+- **`Panel` is a `Renderable` (decoration), not a container.** Its controls stay ordinary screen children, so focus
+  and Tab order are pure vanilla. `Panel.content()` gives the padded rectangle for layout.
+- **`Grid` and `ScrollList` are one class, `VirtualGrid<T>`** (`grid(...)` / `list(...)`). Items are data drawn by a
+  `CellRenderer`, not widgets, so only the visible rows cost anything. `Card` is that renderer's look
+  (`Card.draw`); the grid owns selection, Enter/Space and narration.
+- **`Modal` is `OverlayScreen`** (the vanilla `FriendsOverlayScreen` pattern). `ConfirmDialog` and the `Dropdown`
+  popup extend it.
+- **`UiScreen`** is the base for kit screens. It draws the `background` token and clears focus on a click on empty
+  space; vanilla keeps the text field focused, which would leave SDL3 text input on and block shortcuts.
+- **Light theme rarity colours** are darker shades (see the colour table): the shared set failed 3:1 on light surfaces.
+- **`NumberField` scrubbing** is on a separate `ScrubLabel`, which is not a Tab stop. Keyboard users press Up/Down in
+  the field (Shift: ×10).
+
+Gate (`UiKitClientGameTest`, passed 2026-11-21):
+- Tab reaches all 17 controls on the Controls page in reading order.
+- SDL3 text input starts after a click and after Tab, and ends on an empty click.
+- `2*8` commits 16.
+- End on the 500-item grid draws one screenful.
+- Esc closes the dialog.
+- No widget leaves the screen at GUI scale 1–4 (1920×1080) or at 854×480, in dark and light.
+- Screenshots: `docs/screenshots/ui-kit/`.

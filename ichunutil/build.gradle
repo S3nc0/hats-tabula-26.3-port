@@ -29,6 +29,12 @@ loom {
     }
 }
 
+// UiTokensTest checks the UI theme tokens, which live in the client source set (pure Java, no game classes needed).
+// After the loom block: splitEnvironmentSourceSets() creates the client source set.
+dependencies {
+    testImplementation sourceSets.client.output
+}
+
 // Client gametests (the in-game BNS check). Loom adds a `gametest` source set and the `runClientGameTest` task.
 // They need a display, so they are run by hand (scripts/client-gametest.sh), not by `check`/CI.
 fabricApi {
