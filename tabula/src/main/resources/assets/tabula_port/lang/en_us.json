@@ -58,5 +58,19 @@
   "tabula.gui.popup.openFailed": "Failed to Open Project",
   "tabula.gui.popup.saveFailed": "Failed to Save Project",
   "tabula.gui.popup.error": "Error",
-  "tabula.gui.error.invalidFilename": "Enter a valid filename without path separators."
+  "tabula.gui.error.invalidFilename": "Enter a valid filename without path separators.",
+  "tabula.gui.window.texture": "Texture",
+  "tabula.gui.window.loadTexture": "Load Texture",
+  "tabula.gui.texture.load": "Load",
+  "tabula.gui.texture.load.tooltip": "Load PNG texture from tabula/textures",
+  "tabula.gui.texture.reload": "Reload",
+  "tabula.gui.texture.reload.tooltip": "Reload texture from disk",
+  "tabula.gui.texture.clear": "Clear",
+  "tabula.gui.texture.clear.tooltip": "Clear project texture",
+  "tabula.gui.texture.updateDims": "Update tex dims?",
+  "tabula.gui.texture.embedded": "Embedded texture",
+  "tabula.gui.texture.none": "No texture",
+  "tabula.gui.texture.noReloadFile": "No texture file on disk to reload.",
+  "tabula.gui.error.invalidTexture": "Could not read PNG texture: %s",
+  "tabula.gui.error.textureTooLarge": "Texture size %dx%d exceeds %dx%d limit."
 }

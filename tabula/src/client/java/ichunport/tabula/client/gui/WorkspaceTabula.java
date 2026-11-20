@@ -30,6 +30,7 @@ import ichunport.tabula.client.gui.window.WindowModelTree;
 import ichunport.tabula.client.gui.window.WindowNamePrompt;
 import ichunport.tabula.client.gui.window.WindowPartInfo;
 import ichunport.tabula.client.gui.window.WindowProjectProps;
+import ichunport.tabula.client.gui.window.WindowTexture;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputQuirks;
@@ -57,6 +58,7 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
     private final WindowGeneric<WorkspaceTabula, ViewViewport> viewportWindow;
     private final WindowGeneric<WorkspaceTabula, ViewToolbar> toolbarWindow;
     private final WindowModelTree modelTreeWindow;
+    private final WindowTexture textureWindow;
     private final WindowPartInfo partInfoWindow;
     private final WindowBoxInfo boxInfoWindow;
     /** The viewport while a mouse button that was pressed on it is held. */
@@ -76,6 +78,8 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
         addToDock(toolbarWindow, Constraint.Property.Type.TOP);
         modelTreeWindow = new WindowModelTree(this);
         addToDock(modelTreeWindow, Constraint.Property.Type.LEFT);
+        textureWindow = new WindowTexture(this);
+        addToDocked(modelTreeWindow, textureWindow);
         partInfoWindow = new WindowPartInfo(this);
         addToDock(partInfoWindow, Constraint.Property.Type.RIGHT);
         boxInfoWindow = new WindowBoxInfo(this);
