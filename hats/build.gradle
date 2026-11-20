@@ -47,7 +47,19 @@ fabricApi {
     }
 }
 
+// HAT_PLAN.md: the extra bundled hats, generated from hats-data/specs by :hats-data:generateHats.
+configurations {
+    extraHats {
+        canBeConsumed = false
+        canBeResolved = true
+    }
+}
+dependencies {
+    extraHats project(path: ':hats-data', configuration: 'generatedHats')
+}
+
 processResources {
+    from(configurations.extraHats)
     // Capture at configuration time: reading Task.project during execution is deprecated (fails in Gradle 10).
     def modVersion = project.version.toString()
     inputs.property "version", modVersion
