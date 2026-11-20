@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "tabula_port_gametest",
+  "version": "1.0.0",
+  "name": "Tabula (26.3 Port) client gametests",
+  "license": "LGPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "ichunport.tabula.gametest.TabulaEditorClientGameTest"
+    ]
+  },
+  "depends": {
+    "tabula_port": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}

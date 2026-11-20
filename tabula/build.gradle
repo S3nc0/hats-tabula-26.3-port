@@ -2,6 +2,9 @@ plugins {
     id 'net.fabricmc.fabric-loom'
 }
 
+// The client source set uses iChunUtil's client classes (BNS GUI, key binds); they live in its separate client source set.
+evaluationDependsOn(':ichunutil')
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -26,6 +29,17 @@ loom {
     }
 }
 
+// Client gametests (in-game editor checks). They need a display, so they run by hand (scripts/client-gametest.sh tabula).
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "tabula_port_gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
 processResources {
     // Capture at configuration time: reading Task.project during execution is deprecated (fails in Gradle 10).
     def modVersion = project.version.toString()
@@ -34,4 +48,10 @@ processResources {
     filesMatching("fabric.mod.json") {
         expand "version": modVersion
     }
+}
+
+dependencies {
+    // Declared last: splitEnvironmentSourceSets() and fabricApi.configureTests create these configurations.
+    clientImplementation rootProject.project(':ichunutil').sourceSets.client.output
+    gametestImplementation rootProject.project(':ichunutil').sourceSets.client.output
 }
