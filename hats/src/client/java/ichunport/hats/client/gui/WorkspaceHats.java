@@ -14,6 +14,7 @@ import ichunport.hats.client.gui.element.ElementHatPreview;
 import ichunport.hats.client.gui.element.ElementHatRender;
 import ichunport.hats.client.gui.element.ElementHatsScrollView;
 import ichunport.hats.client.gui.sort.SortHandler;
+import ichunport.hats.client.gui.window.WindowHatSorter;
 import ichunport.hats.common.data.PlayerHats;
 import ichunport.hats.common.hats.HatInfo;
 import ichunport.hats.common.hats.HatPart;
@@ -22,7 +23,9 @@ import ichunport.hats.common.hats.HatResourceHandler;
 import ichunport.ichunutil.client.gui.bns.Theme;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
+import ichunport.ichunutil.client.gui.bns.window.Window;
 import ichunport.ichunutil.client.gui.bns.window.WindowGeneric;
+import ichunport.ichunutil.client.gui.bns.window.WindowGreyout;
 import ichunport.ichunutil.client.gui.bns.window.view.View;
 import ichunport.ichunutil.client.gui.bns.window.view.element.Element;
 import ichunport.ichunutil.client.gui.bns.window.view.element.ElementButton;
@@ -179,9 +182,38 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
         // Wired in WindowSetAccessory commit.
     }
 
+    public void openModalWindow(Window<WorkspaceHats, ?> window)
+    {
+        addGreyout(window);
+        addWindow(window);
+        if(minecraft != null && width > 0 && height > 0)
+        {
+            window.resize(minecraft, width, height);
+        }
+        window.init();
+        if(minecraft != null && width > 0 && height > 0)
+        {
+            window.resize(minecraft, width, height);
+        }
+        setFocused(window);
+    }
+
+    public void closeModalWindow(Window<WorkspaceHats, ?> window)
+    {
+        removeWindow(window);
+        for(int i = windows.size() - 1; i >= 0; i--)
+        {
+            Window<WorkspaceHats, ?> candidate = windows.get(i);
+            if(candidate instanceof WindowGreyout<?> greyout && greyout.attachedWindow == window)
+            {
+                removeWindow(candidate);
+            }
+        }
+    }
+
     public void openSorter()
     {
-        // Wired in WindowHatSorter commit.
+        openModalWindow(new WindowHatSorter(this));
     }
 
     /** Lays out both windows proportionally so every control remains on screen from GUI scale 1-4 and small windows. */
