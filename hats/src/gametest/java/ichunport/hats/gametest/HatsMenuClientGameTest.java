@@ -182,12 +182,31 @@ public class HatsMenuClientGameTest implements FabricClientGameTest
             clickWidget(context, mc -> screen(mc).searchBox());
             input.typeChars(searchTarget);
             context.waitTicks(4);
-            // Click first cell of filtered grid.
-            double[] firstCell = context.computeOnClient(mc -> {
+            // Click the cell of the filtered grid whose hat matches searchTarget.
+            double[] targetCell = context.computeOnClient(mc -> {
                 VirtualGrid<HatPart> g = screen(mc).hatGrid();
-                return toWindow(mc, g.getX() + 20, g.getY() + 20);
+                List<HatPart> items = g.items();
+                int idx = -1;
+                for(int i = 0; i < items.size(); i++)
+                {
+                    if(items.get(i).name().equals(searchTarget))
+                    {
+                        idx = i;
+                        break;
+                    }
+                }
+                if(idx < 0)
+                {
+                    throw new AssertionError(searchTarget + " not found in filtered grid: " + items);
+                }
+                int cols = g.columns();
+                int availW = g.getWidth() - VirtualGrid.SCROLLBAR_W - 2;
+                int cellW = Math.max(48, (availW - (cols - 1) * 4) / cols);
+                int col = idx % cols;
+                int row = idx / cols;
+                return toWindow(mc, g.getX() + col * (cellW + 4) + cellW / 2D, g.getY() + row * 78 + 20);
             });
-            input.setCursorPos(firstCell[0], firstCell[1]);
+            input.setCursorPos(targetCell[0], targetCell[1]);
             context.waitTick();
             input.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
             context.waitTicks(2);
@@ -266,12 +285,14 @@ public class HatsMenuClientGameTest implements FabricClientGameTest
             });
             context.waitTicks(3);
 
-            // 9. Bounds checks & Screenshots at GUI scale 2 & 4 (1920x1080) and 854x480, across Dark and Classic/Light themes.
-            String secondTheme = context.computeOnClient(mc -> UiTheme.load("classic") != null ? "classic" : "light");
-            for(String theme : new String[] { "dark", secondTheme })
+            // 9. Bounds checks & Screenshots at GUI scale 2 & 4 (1920x1080) and 854x480, across Classic and Dark themes.
+            check(context.computeOnClient(mc -> screen(mc).tierProgressBars().size() == EnumRarity.values().length),
+                    "footer displays per-tier Progress XP bars");
+            for(String theme : new String[] { "classic", "dark" })
             {
                 context.runOnClient(mc -> UiTheme.select(theme));
                 input.resizeWindow(1920, 1080);
+                input.setCursorPos(0, 0);
                 for(int scale : new int[] { 2, 4 })
                 {
                     setScale(context, scale);
@@ -280,6 +301,27 @@ public class HatsMenuClientGameTest implements FabricClientGameTest
                 }
                 input.resizeWindow(854, 480);
                 setScale(context, 2);
+                input.setCursorPos(0, 0);
+                // Check all 3 detail sub-tabs (Preview, Details, Style) fit cleanly at 854x480
+                for(int dt = 1; dt <= 2; dt++)
+                {
+                    final int tab = dt;
+                    context.runOnClient(mc -> {
+                        if(screen(mc).detailTabs() != null)
+                        {
+                            screen(mc).detailTabs().select(tab);
+                        }
+                    });
+                    context.waitTick();
+                    assertCleanLayout(context, theme + "_854x480_detailTab" + tab);
+                }
+                context.runOnClient(mc -> {
+                    if(screen(mc).detailTabs() != null)
+                    {
+                        screen(mc).detailTabs().select(0);
+                    }
+                });
+                context.waitTick();
                 assertCleanLayout(context, theme + "_854x480");
                 context.takeScreenshot("hats_menu_" + theme + "_854x480");
             }
