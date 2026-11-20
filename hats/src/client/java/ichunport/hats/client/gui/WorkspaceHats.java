@@ -308,6 +308,8 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
         private static final Identifier TEX_CATEGORIES = Identifier.fromNamespaceAndPath(HatsMod.MOD_ID, "textures/icon/categories.png");
 
         public final ElementHatsScrollView list;
+        private final ElementScrollBar sv;
+        private final ElementTexture searchIcon;
         public final ElementTextField searchField;
         public final ElementButtonTextured randomBtn;
         public final ElementButtonTextured sorterBtn;
@@ -319,7 +321,7 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
             WorkspaceHats workspace = parent.parent;
             int padding = 4;
 
-            ElementTexture searchIcon = new ElementTexture(this, TEX_SEARCH);
+            searchIcon = new ElementTexture(this, TEX_SEARCH);
             searchIcon.setSize(14, 14);
             searchIcon.setConstraint(new Constraint(searchIcon).left(this, Constraint.Property.Type.LEFT, padding).bottom(this, Constraint.Property.Type.BOTTOM, padding));
 
@@ -345,7 +347,7 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
                     .right(randomBtn, Constraint.Property.Type.LEFT, 2)
                     .bottom(this, Constraint.Property.Type.BOTTOM, padding));
 
-            ElementScrollBar sv = new ElementScrollBar(this, ElementScrollBar.Orientation.VERTICAL, 0.6F);
+            sv = new ElementScrollBar(this, ElementScrollBar.Orientation.VERTICAL, 0.6F);
             sv.setConstraint(new Constraint(sv).top(this, Constraint.Property.Type.TOP, padding).bottom(searchField, Constraint.Property.Type.TOP, padding).right(this, Constraint.Property.Type.RIGHT, padding));
 
             list = new ElementHatsScrollView(this).setScrollVertical(sv);
@@ -361,6 +363,31 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
             elements.add(sv);
 
             updateSearch("");
+        }
+
+        private void applyBottomDependencies()
+        {
+            searchIcon.constraint.apply();
+            sorterBtn.constraint.apply();
+            randomBtn.constraint.apply();
+            searchField.constraint.apply();
+            sv.constraint.apply();
+        }
+
+        @Override
+        public void init()
+        {
+            this.constraint.apply();
+            applyBottomDependencies();
+            super.init();
+        }
+
+        @Override
+        public void resize(Minecraft mc, int width, int height)
+        {
+            this.constraint.apply();
+            applyBottomDependencies();
+            super.resize(mc, width, height);
         }
 
         private void pickRandomHat(WorkspaceHats workspace)
@@ -554,10 +581,24 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
         }
 
         @Override
+        public void init()
+        {
+            this.constraint.apply();
+            layoutButtons();
+            options.constraint.apply();
+            wear.constraint.apply();
+            takeOff.constraint.apply();
+            super.init();
+        }
+
+        @Override
         public void resize(Minecraft mc, int width, int height)
         {
             this.constraint.apply();
             layoutButtons();
+            options.constraint.apply();
+            wear.constraint.apply();
+            takeOff.constraint.apply();
             super.resize(mc, width, height);
         }
 

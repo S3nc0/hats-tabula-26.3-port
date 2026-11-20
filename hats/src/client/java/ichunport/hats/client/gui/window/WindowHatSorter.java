@@ -44,8 +44,8 @@ public class WindowHatSorter extends Window<WorkspaceHats, WindowHatSorter.ViewH
     @Override
     public void resize(Minecraft mc, int parentW, int parentH)
     {
-        int targetW = Math.min(Math.max(120, parentW - 6), Math.max(240, (int)(parentW * 0.65F)));
-        int targetH = Math.min(Math.max(80, parentH - 6), Math.max(175, (int)(parentH * 0.72F)));
+        int targetW = Math.min(Math.max(120, parentW - 6), Math.max(344, (int)(parentW * 0.78F)));
+        int targetH = Math.min(Math.max(80, parentH - 6), Math.max(190, (int)(parentH * 0.78F)));
         setWidth(targetW);
         setHeight(targetH);
         setPos((parentW - targetW) / 2, (parentH - targetH) / 2);
@@ -113,6 +113,10 @@ public class WindowHatSorter extends Window<WorkspaceHats, WindowHatSorter.ViewH
             elements.add(svFilters);
 
             ElementScrollBar svSorters = new ElementScrollBar(this, ElementScrollBar.Orientation.VERTICAL, 0.6F);
+            svSorters.setConstraint(new Constraint(svSorters)
+                    .top(filters, Constraint.Property.Type.TOP, 0)
+                    .bottom(filters, Constraint.Property.Type.BOTTOM, 0)
+                    .right(this, Constraint.Property.Type.RIGHT, padding));
             sorters = new ElementList<ViewHatSorter, HatSorter>(this)
                     .setScrollVertical(svSorters)
                     .setDragHandler((i, j) -> {})
@@ -122,12 +126,8 @@ public class WindowHatSorter extends Window<WorkspaceHats, WindowHatSorter.ViewH
                     .top(filters, Constraint.Property.Type.TOP, 0)
                     .bottom(filters, Constraint.Property.Type.BOTTOM, 0)
                     .right(svSorters, Constraint.Property.Type.LEFT, 1));
-            svSorters.setConstraint(new Constraint(svSorters)
-                    .top(sorters, Constraint.Property.Type.TOP, 0)
-                    .bottom(sorters, Constraint.Property.Type.BOTTOM, 0)
-                    .right(this, Constraint.Property.Type.RIGHT, padding));
-            elements.add(sorters);
             elements.add(svSorters);
+            elements.add(sorters);
 
             ElementTextWrapper textSorters = new ElementTextWrapper(this);
             textSorters.setText(I18n.get("hats.gui.window.sorter.sorters"));

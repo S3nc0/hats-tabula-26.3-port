@@ -224,7 +224,7 @@ public class ElementHatRender extends ElementClickable<ElementHatRender>
                 graphics.enableScissor(left, top, right, bottom);
                 try
                 {
-                    float size = (height - 4) / Math.max(0.1F, livingEnt.getBbHeight() * 1.15F) * 0.92F;
+                    float size = (height - 4) / Math.max(0.1F, livingEnt.getBbHeight() * 1.38F);
                     HatPreview.extract(graphics, getLeft() + 1, getTop() + 2, getRight() - 1, getBottom() - 1,
                             size, livingEnt, partForRender, -20F, 10F, HatsClient.configClient.invisibleEntityInHatSelector);
                 }

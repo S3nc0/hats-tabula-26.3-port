@@ -336,7 +336,7 @@ public class WindowSetColouriser extends Window<WorkspaceHats, WindowSetColouris
             layoutElements();
             if(getWorkspace() != null && getWorkspace().getMinecraft() != null && width > 0 && height > 0)
             {
-                super.resize(getWorkspace().getMinecraft(), parent.width, parent.height);
+                resize(getWorkspace().getMinecraft(), parent.width, parent.height);
             }
         }
 
@@ -402,10 +402,28 @@ public class WindowSetColouriser extends Window<WorkspaceHats, WindowSetColouris
         }
 
         @Override
+        public void init()
+        {
+            this.constraint.apply();
+            layoutElements();
+            cancelBtn.constraint.apply();
+            saveBtn.constraint.apply();
+            toggleModeBtn.constraint.apply();
+            resetBtn.constraint.apply();
+            preview.constraint.apply();
+            super.init();
+        }
+
+        @Override
         public void resize(Minecraft mc, int width, int height)
         {
             this.constraint.apply();
             layoutElements();
+            cancelBtn.constraint.apply();
+            saveBtn.constraint.apply();
+            toggleModeBtn.constraint.apply();
+            resetBtn.constraint.apply();
+            preview.constraint.apply();
             super.resize(mc, width, height);
         }
     }

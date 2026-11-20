@@ -319,10 +319,26 @@ public class WindowSetAccessory extends Window<WorkspaceHats, WindowSetAccessory
         }
 
         @Override
+        public void init()
+        {
+            this.constraint.apply();
+            layoutElements();
+            doneBtn.constraint.apply();
+            wearBtn.constraint.apply();
+            preview.constraint.apply();
+            sv.constraint.apply();
+            super.init();
+        }
+
+        @Override
         public void resize(Minecraft mc, int width, int height)
         {
             this.constraint.apply();
             layoutElements();
+            doneBtn.constraint.apply();
+            wearBtn.constraint.apply();
+            preview.constraint.apply();
+            sv.constraint.apply();
             super.resize(mc, width, height);
         }
     }
