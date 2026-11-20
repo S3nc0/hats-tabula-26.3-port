@@ -1,0 +1,117 @@
+{
+  "id": "sun_visor",
+  "tier": "common",
+  "nameKey": "hats_port.hat.sun_visor",
+  "descriptionKey": "hats_port.hat.sun_visor.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "w": "#F4EFE4",
+      "c": "#2D7FA8",
+      "n": "#1D3557"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band_front",
+      "from": [-4.5, -2.5, 3.8],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ccccccccc",
+            "wwwwwwwww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_left",
+      "from": [-4.6, -2.5, -4.5],
+      "size": [1, 2, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "ccccccccc",
+            "wwwwwwwww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_right",
+      "from": [3.6, -2.5, -4.5],
+      "size": [1, 2, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "ccccccccc",
+            "wwwwwwwww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "band_back",
+      "from": [-4.5, -2.5, -4.6],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "cccnnnccc",
+            "wwwnnnwww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bill_main",
+      "pivot": [0, -2, 4.5],
+      "from": [-4.5, -0.5, 0],
+      "size": [9, 1, 4],
+      "rotation": [12, 0, 0],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwwwc",
+            "cwwwwwwwc",
+            "cwwwwwwwc",
+            "cwwwwwwwc"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["n"] }
+      }
+    },
+    {
+      "name": "bill_tip",
+      "parent": "bill_main",
+      "pivot": [0, 0, 4],
+      "from": [-3.5, -0.5, -0.3],
+      "size": [7, 1, 2],
+      "rotation": [14, 0, 0],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwc",
+            "ccccccc"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["n"] },
+        "front": { "type": "solid", "colors": ["c"] }
+      }
+    }
+  ]
+}

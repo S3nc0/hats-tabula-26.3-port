@@ -1,0 +1,78 @@
+{
+  "id": "lily_pad",
+  "tier": "common",
+  "nameKey": "hats_port.hat.lily_pad",
+  "descriptionKey": "hats_port.hat.lily_pad.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "g": "#3E8A33",
+      "l": "#6EC152",
+      "p": "#F6A5C7"
+    }
+  },
+  "cubes": [
+    {
+      "name": "pad_center",
+      "from": [-5, 0, -4],
+      "size": [10, 1, 8],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "gggggggggg",
+            "gllggggllg",
+            "ggglgglggg",
+            "gllggggllg",
+            "gggggggggg",
+            "gllggggllg",
+            "ggglgglggg",
+            "gggggggggg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "pad_back",
+      "from": [-4, 0, -5],
+      "size": [8, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "pad_front_l",
+      "from": [-4, 0, 4],
+      "size": [3, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "pad_front_r",
+      "from": [1, 0, 4],
+      "size": [3, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "flower_petals",
+      "from": [-2.5, 1, -2],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["p"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ppp",
+            "plp",
+            "ppp"
+          ]
+        }
+      }
+    },
+    {
+      "name": "flower_crown",
+      "from": [-2, 2, -1.5],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["p"] }
+    }
+  ]
+}
