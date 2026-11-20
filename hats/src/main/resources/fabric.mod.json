@@ -16,6 +16,9 @@
     ],
     "client": [
       "ichunport.hats.client.HatsClient"
+    ],
+    "tabula_port:hats_exported": [
+      "ichunport.hats.client.TabulaExportListener"
     ]
   },
   "depends": {
