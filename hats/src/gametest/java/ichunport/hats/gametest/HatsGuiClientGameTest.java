@@ -38,11 +38,7 @@ import net.minecraft.world.level.GameType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.IOException;
 import java.lang.reflect.Field;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 public class HatsGuiClientGameTest implements FabricClientGameTest
 {
@@ -62,26 +58,8 @@ public class HatsGuiClientGameTest implements FabricClientGameTest
         String ownedName = ownedHat.name();
         String unownedName = unownedHat.name();
 
-        Path testHeadInfo = ensureHeadInfo();
-        try
-        {
-            runGuiChecks(context, ownedHat, unownedName);
-        }
-        finally
-        {
-            if(testHeadInfo != null)
-            {
-                try
-                {
-                    Files.deleteIfExists(testHeadInfo);
-                }
-                catch(IOException e)
-                {
-                    LOGGER.warn("cannot delete {}", testHeadInfo, e);
-                }
-                HeadHandler.load();
-            }
-        }
+        check(HeadHandler.get(EntityTypes.PLAYER) != null, "player has bundled head info");
+        runGuiChecks(context, ownedHat, unownedName);
         LOGGER.info("Hats GUI client gametest passed");
     }
 
@@ -553,28 +531,6 @@ public class HatsGuiClientGameTest implements FabricClientGameTest
         {
             throw new AssertionError("cannot read TextInputManager.textInputEnabled", e);
         }
-    }
-
-    /** Until the vanilla head info table is merged (task P4-HEADINFO), give the player one from the config dir. */
-    private static Path ensureHeadInfo()
-    {
-        if(HeadHandler.get(EntityTypes.PLAYER) != null)
-        {
-            return null;
-        }
-        Path file = HeadHandler.getConfigDir().resolve("minecraft.json");
-        try
-        {
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, "{ \"zombie\": { \"modelPath\": [\"head\"] }, \"player\": { \"modelPath\": [\"head\"] } }", StandardCharsets.UTF_8);
-        }
-        catch(IOException e)
-        {
-            throw new AssertionError("cannot write test head info", e);
-        }
-        HeadHandler.load();
-        check(HeadHandler.get(EntityTypes.PLAYER) != null, "stand-in player head info loaded");
-        return file;
     }
 
     private static void check(boolean condition, String what)
