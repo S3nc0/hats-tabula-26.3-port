@@ -1,0 +1,93 @@
+{
+  "id": "bone_hairpins",
+  "tier": "common",
+  "nameKey": "hats_port.hat.bone_hairpins",
+  "descriptionKey": "hats_port.hat.bone_hairpins.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "i": "#F2ECE1",
+      "s": "#C9BEAB",
+      "c": "#3D3642"
+    }
+  },
+  "cubes": [
+    {
+      "name": "bone_a_shaft",
+      "pivot": [2.2, 1.5, 3.2],
+      "from": [-2.5, -0.5, -0.5],
+      "size": [5, 1, 1],
+      "rotation": [-18, -22, 42],
+      "fill": { "type": "solid", "colors": ["i"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "bone_a_knobs_l",
+      "parent": "bone_a_shaft",
+      "pivot": [-2.5, 0, 0],
+      "from": [-1, -1, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["i"] },
+      "faces": {
+        "left": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "bone_a_knobs_r",
+      "parent": "bone_a_shaft",
+      "pivot": [2.5, 0, 0],
+      "from": [0, -1, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["i"] },
+      "faces": {
+        "right": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "bone_b_shaft",
+      "pivot": [2.2, 1.5, 3.6],
+      "from": [-2.5, -0.5, -0.5],
+      "size": [5, 1, 1],
+      "rotation": [-18, -22, -42],
+      "fill": { "type": "solid", "colors": ["i"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "iicii"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "bone_b_knobs_l",
+      "parent": "bone_b_shaft",
+      "pivot": [-2.5, 0, 0],
+      "from": [-1, -1, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["i"] },
+      "faces": {
+        "left": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "bone_b_knobs_r",
+      "parent": "bone_b_shaft",
+      "pivot": [2.5, 0, 0],
+      "from": [0, -1, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["i"] },
+      "faces": {
+        "right": { "type": "solid", "colors": ["s"] }
+      }
+    }
+  ]
+}
