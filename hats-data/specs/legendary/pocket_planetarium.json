@@ -1,0 +1,469 @@
+{
+  "id": "pocket_planetarium",
+  "tier": "legendary",
+  "nameKey": "hats_port.hat.pocket_planetarium",
+  "descriptionKey": "hats_port.hat.pocket_planetarium.desc",
+  "texture": {
+    "width": 128,
+    "height": 128,
+    "palette": {
+      "b": "#D4A138",
+      "k": "#19223B",
+      "y": "#FFE259",
+      "o": "#F57B20",
+      "g": "#43D998",
+      "m": "#E8569C",
+      "c": "#4ABFF7",
+      "v": "#9D68F0"
+    }
+  },
+  "cubes": [
+    {
+      "name": "pedestal_rim",
+      "from": [-5, 0, -5],
+      "size": [10, 1, 10],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bbkbbkbbkb"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "bbkbbkbbkb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "star_dial",
+      "from": [-4, 1, -4],
+      "size": [8, 1, 8],
+      "fill": { "type": "solid", "colors": ["k"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "kykkkkck",
+            "kkkkkkkk",
+            "kkbkkbkk",
+            "kkkbckkk",
+            "kkkcbkkk",
+            "kkbkkbkk",
+            "kkkkkkkk",
+            "kmkkkkvk"
+          ]
+        }
+      }
+    },
+    {
+      "name": "central_spindle",
+      "from": [-0.5, 2, -0.5],
+      "size": [1, 16, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "gimbal_arm_bot",
+      "from": [-0.5, 1, -9],
+      "size": [1, 1, 5],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "gimbal_back_post",
+      "from": [-0.5, 1, -9.5],
+      "size": [1, 18, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "gimbal_arm_top",
+      "from": [-0.5, 18, -9],
+      "size": [1, 1, 9],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "gimbal_finial",
+      "from": [-1, 19, -1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["b"], "outline": "y" }
+    },
+    {
+      "name": "sun_core",
+      "from": [-2, 8.5, -2],
+      "size": [4, 4, 4],
+      "fill": { "type": "gradient", "colors": ["y", "o"], "direction": "vertical" }
+    },
+    {
+      "name": "sun_plate_x",
+      "from": [-2.5, 9, -1.5],
+      "size": [5, 3, 3],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "oyo",
+            "yoy",
+            "oyo"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "oyo",
+            "yoy",
+            "oyo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "sun_plate_z",
+      "from": [-1.5, 9, -2.5],
+      "size": [3, 3, 5],
+      "fill": { "type": "solid", "colors": ["o"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "yoy",
+            "oyo",
+            "yoy"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "yoy",
+            "oyo",
+            "yoy"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ring1_spoke",
+      "pivot": [0, 5.5, 0],
+      "from": [0, -0.5, -0.5],
+      "size": [5, 1, 1],
+      "rotation": [6, 18, -4],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring1_n",
+      "parent": "ring1_spoke",
+      "from": [-5, -0.5, -5],
+      "size": [10, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring1_s",
+      "parent": "ring1_spoke",
+      "from": [-5, -0.5, 4],
+      "size": [10, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring1_w",
+      "parent": "ring1_spoke",
+      "from": [-5, -0.5, -4],
+      "size": [1, 1, 8],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring1_e",
+      "parent": "ring1_spoke",
+      "from": [4, -0.5, -4],
+      "size": [1, 1, 8],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "planet_jade",
+      "parent": "ring1_spoke",
+      "from": [3.5, -1, 2.5],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "gc",
+            "cg"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cg",
+            "gc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ring2_spoke",
+      "pivot": [0, 8.5, 0],
+      "from": [-0.5, -0.5, 0],
+      "size": [1, 1, 6],
+      "rotation": [-7, -22, 5],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring2_n",
+      "parent": "ring2_spoke",
+      "from": [-6, -0.5, -6],
+      "size": [12, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring2_s",
+      "parent": "ring2_spoke",
+      "from": [-6, -0.5, 5],
+      "size": [12, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring2_w",
+      "parent": "ring2_spoke",
+      "from": [-6, -0.5, -5],
+      "size": [1, 1, 10],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring2_e",
+      "parent": "ring2_spoke",
+      "from": [5, -0.5, -5],
+      "size": [1, 1, 10],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "planet_magenta",
+      "parent": "ring2_spoke",
+      "from": [-6.5, -1, 3.5],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "mv",
+            "ym"
+          ]
+        }
+      }
+    },
+    {
+      "name": "planet_magenta_ring",
+      "parent": "ring2_spoke",
+      "from": [-7.5, -0.5, 2.5],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            ".yy.",
+            "y..y",
+            "y..y",
+            ".yy."
+          ]
+        },
+        "down": {
+          "type": "pixels",
+          "pixels": [
+            ".yy.",
+            "y..y",
+            "y..y",
+            ".yy."
+          ]
+        }
+      }
+    },
+    {
+      "name": "ring3_spoke",
+      "pivot": [0, 13, 0],
+      "from": [0, -0.5, -0.5],
+      "size": [7, 1, 1],
+      "rotation": [6, 15, 5],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring3_n",
+      "parent": "ring3_spoke",
+      "from": [-7, -0.5, -7],
+      "size": [14, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring3_s",
+      "parent": "ring3_spoke",
+      "from": [-7, -0.5, 6],
+      "size": [14, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring3_w",
+      "parent": "ring3_spoke",
+      "from": [-7, -0.5, -6],
+      "size": [1, 1, 12],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring3_e",
+      "parent": "ring3_spoke",
+      "from": [6, -0.5, -6],
+      "size": [1, 1, 12],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "planet_cerulean",
+      "parent": "ring3_spoke",
+      "from": [5, -1.5, -1.5],
+      "size": [3, 3, 3],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ycc",
+            "ccg",
+            "cgc"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "ycc",
+            "ccg",
+            "cyc"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ccc",
+            "cgc",
+            "ycc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ring4_spoke",
+      "pivot": [0, 16.5, 0],
+      "from": [-0.5, -0.5, -4],
+      "size": [1, 1, 4],
+      "rotation": [-9, 32, -5],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring4_n",
+      "parent": "ring4_spoke",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring4_s",
+      "parent": "ring4_spoke",
+      "from": [-4.5, -0.5, 3.5],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring4_w",
+      "parent": "ring4_spoke",
+      "from": [-4.5, -0.5, -3.5],
+      "size": [1, 1, 7],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ring4_e",
+      "parent": "ring4_spoke",
+      "from": [3.5, -0.5, -3.5],
+      "size": [1, 1, 7],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "planet_violet",
+      "parent": "ring4_spoke",
+      "from": [-4.5, -1, 1.5],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["v"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "vy",
+            "mv"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "vm",
+            "yv"
+          ]
+        }
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "tiny_moons",
+      "nameKey": "hats_port.hat.tiny_moons",
+      "cubes": [
+        {
+          "name": "moon_jade",
+          "from": [3.5, 7, 4.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "moon_cerulean",
+          "from": [7, 15.5, 2],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        },
+        {
+          "name": "moon_violet",
+          "from": [-4.5, 18.5, 1],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        }
+      ]
+    },
+    {
+      "id": "astrolabe_finials",
+      "nameKey": "hats_port.hat.astrolabe_finials",
+      "cubes": [
+        {
+          "name": "finial_fl",
+          "from": [-5.5, 1, 4.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        },
+        {
+          "name": "finial_fr",
+          "from": [4.5, 1, 4.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        },
+        {
+          "name": "finial_bl",
+          "from": [-5.5, 1, -5.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        },
+        {
+          "name": "finial_br",
+          "from": [4.5, 1, -5.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["b"] }
+        }
+      ]
+    }
+  ]
+}
