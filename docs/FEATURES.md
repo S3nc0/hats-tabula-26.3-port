@@ -16,16 +16,16 @@ This document specifies all user-visible features across the **Hats** and **Tabu
 | `HAT-03` | Hats | Mob Hat Spawning | **MVP** | Medium | Entity spawn hook, config chance/weights, mob pool filtering |
 | `HAT-04` | Hats | Mob Hat Drops & Unlocking | **MVP** | Medium | Mob kill detection, server inventory unlock, client toast |
 | `HAT-05` | Hats | Player Hat Inventory & Persistence | **MVP** | High | Fabric Data Attachment API, versioned codecs, relog persistence |
-| `HAT-06` | Hats | Hat Selection & Management GUI | **MVP** | High | BNS GUI workspace, 3D model preview, SDL3 focus, search/filter |
-| `HAT-07` | Hats | Hat Color & HSB Customization | **MVP** | High | Dynamic texture generation, GPU texture memory management |
-| `HAT-08` | Hats | Hat Accessories & Layering | **MVP** | Medium | Multi-level accessory hierarchy, part hiding (`hideParent`) |
+| `HAT-06` | Done (Gate 5) | `HatsGuiClientGameTest`: H opens the screen; hat grid, search (SDL3 text input), sorter/filters, preview, Wear/Take off; keyboard-only (Tab/arrows/Enter) and mouse-only; GUI scales 1-4 and 640x360 in bounds; screenshots `hats_gui_*`. Untested: Ctrl+Enter options shortcut, sorter drag-reorder, keyboard slider stepping |
+| `HAT-07` | Done (Gate 5) | Rendering (Gate 4); `WindowSetColouriser` RGBA/HSB sliders, glint, Save persists to the server (`HatsGuiClientGameTest`) |
+| `HAT-08` | Done (Gate 5) | Rendering and part hiding (Gate 4); `WindowSetAccessory` Wear shows the accessory on the server (`HatsGuiClientGameTest`) |
 | `HAT-09` | Hats | In-World Living Entity Hat Rendering | **MVP** | High | Decoupled 26.3 RenderState extraction, feature render layer |
 | `HAT-10` | Hats | Hat Launcher Item & Projectile | Later | Medium | 3D item renderer, custom projectile entity, impact equipping |
 | `HAT-11` | Hats | Server-Authoritative Network Sync | **MVP** | High | Custom payload networking, client-to-server validation |
 | `HAT-12` | Hats | Command Suite (`/hats`) | **MVP** | Medium | Brigadier commands for giving, unlocking, rehatifying |
 | `HAT-13` | Hats | Advancements & Unlock Toasts | Later | Low | Custom criteria triggers, GUI toast notifications |
 | `HAT-14` | Hats | HeadInfo Entity Anchoring System | **MVP** | High | Offsets/scales for diverse mob anatomy (quadrupeds, baby mobs) |
-| `HAT-15` | Hats | Hat Options & Keybindings | **MVP** | Low | Fabric KeyBindingHelper, client toggle settings |
+| `HAT-15` | Done (Gate 5) | H key ("Hats Menu", Inventory category), taps shorter than a tick count; client options in the iChunUtil config editor and `WindowHatOptions` |
 | `TAB-01` | Tabula | Model Editor Workspace & Viewport | **MVP** | High | 3D orbital camera, grid/axes rendering, windowing |
 | `TAB-02` | Tabula | Project File I/O (`.tbl` save/load) | **MVP** | Medium | File picker, pure-Java `tabula-format` integration |
 | `TAB-03` | Tabula | Model Hierarchy & Part Tree | **MVP** | Medium | Add/delete/duplicate, parent/child transforms, visibility toggle |
@@ -52,14 +52,14 @@ Evidence is a gametest name (`scripts/client-gametest.sh <module>`), a productio
 | `HAT-03` | Done (Gate 4) | `HeadInfoClientGameTest` + mob hat sync checks; config chance/weights in `hats_port-server.toml` |
 | `HAT-04` | Done (Gate 4) | `HatsClientGameTest`: kill unlocks hat and accessories. Unlock toast is HAT-13 (Later); an action-bar message is shown |
 | `HAT-05` | Done (Gate 4) | `HatsClientGameTest`: inventory, worn and mob hats persist across world reload; production server restart keeps a mob hat |
-| `HAT-06` | In progress (Phase 5) | Core screen: `HatsGuiClientGameTest` (H opens it, select, Wear, Take off, Options). Full 1.16 layout pending |
-| `HAT-07` | Partial | HSB/colour rendering done (Gate 4); colouriser GUI pending (Phase 5) |
-| `HAT-08` | Partial | Accessory rendering and part hiding done (Gate 4); accessory GUI pending (Phase 5) |
+| `HAT-06` | Done (Gate 5) | `HatsGuiClientGameTest`: H opens the screen; hat grid, search (SDL3 text input), sorter/filters, preview, Wear/Take off; keyboard-only (Tab/arrows/Enter) and mouse-only; GUI scales 1-4 and 640x360 in bounds; screenshots `hats_gui_*`. Untested: Ctrl+Enter options shortcut, sorter drag-reorder, keyboard slider stepping |
+| `HAT-07` | Done (Gate 5) | Rendering (Gate 4); `WindowSetColouriser` RGBA/HSB sliders, glint, Save persists to the server (`HatsGuiClientGameTest`) |
+| `HAT-08` | Done (Gate 5) | Rendering and part hiding (Gate 4); `WindowSetAccessory` Wear shows the accessory on the server (`HatsGuiClientGameTest`) |
 | `HAT-09` | Done (Gate 4) | Render layer on players and all 93 vanilla living entities; screenshots `hats_on_zombie`, `hats_on_player`, `head_info_group_1..5` |
 | `HAT-11` | Done (Gate 4) | Server-authoritative wear/customise packets (rate-limited); dedicated-server sync check in `HatsClientGameTest`. Literal two-client LAN test: UNVERIFIED |
 | `HAT-12` | Done (Gate 4) | `CommandsClientGameTest` (all subcommands); `setHat`/`getHat` on a production server |
 | `HAT-14` | Done (Gate 4) | `docs/HEAD_INFO_AUDIT.md` (93/93 paths checked against 26.3 models); `HeadInfoClientGameTest` screenshots of the flagged mobs |
-| `HAT-15` | Partial | H key binding (`HatsGuiClientGameTest`); client options in the iChunUtil config editor |
+| `HAT-15` | Done (Gate 5) | H key ("Hats Menu", Inventory category), taps shorter than a tick count; client options in the iChunUtil config editor and `WindowHatOptions` |
 | `TAB-01`..`TAB-06`, `TAB-11`, `TAB-12` | Not started (Phase 6) | |
 
 ---
