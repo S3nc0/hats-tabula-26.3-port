@@ -7,6 +7,7 @@ package ichunport.hats.gametest;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.TextInputManager;
+import ichunport.hats.client.HatsClient;
 import ichunport.hats.client.gui.WorkspaceHats;
 import ichunport.hats.client.gui.element.ElementHatRender;
 import ichunport.hats.client.gui.element.ElementHatsScrollView;
@@ -67,6 +68,11 @@ public class HatsGuiClientGameTest implements FabricClientGameTest
     {
         String ownedName = ownedHat.name();
         TestInput input = context.getInput();
+        boolean prevLegacy = context.computeOnClient(mc -> {
+            boolean prev = HatsClient.configClient.legacyHatsMenu;
+            HatsClient.configClient.legacyHatsMenu = true;
+            return prev;
+        });
         try(TestSingleplayerContext world = context.worldBuilder().create())
         {
             world.getConnection().waitForChunksRender();
@@ -380,6 +386,10 @@ public class HatsGuiClientGameTest implements FabricClientGameTest
             context.waitTicks(2);
             input.pressKey(InputConstants.KEY_ESCAPE);
             context.waitForScreen(null);
+        }
+        finally
+        {
+            context.runOnClient(mc -> HatsClient.configClient.legacyHatsMenu = prevLegacy);
         }
     }
 
