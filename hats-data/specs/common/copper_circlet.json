@@ -1,0 +1,91 @@
+{
+  "id": "copper_circlet",
+  "tier": "common",
+  "nameKey": "hats_port.hat.copper_circlet",
+  "descriptionKey": "hats_port.hat.copper_circlet.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "c": "#D97742",
+      "d": "#8C4523",
+      "g": "#3ED4C0"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band_front",
+      "from": [-4.5, -1.5, 3.5],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "cdccdccdc"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "band_back",
+      "from": [-4.5, -1.5, -4.5],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "cdccdccdc"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "band_left",
+      "from": [-4.5, -1.5, -3.5],
+      "size": [1, 1, 7],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "dcdcdcd"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "band_right",
+      "from": [3.5, -1.5, -3.5],
+      "size": [1, 1, 7],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "dcdcdcd"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "front_gem",
+      "pivot": [0, -1, 4.5],
+      "from": [-1, -1, -0.5],
+      "size": [2, 2, 1],
+      "rotation": [0, 0, 45],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": {
+          "type": "solid",
+          "colors": ["g"]
+        }
+      }
+    }
+  ]
+}
