@@ -18,6 +18,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.Dynamic2CommandExceptionType;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import ichunport.hats.common.data.EntityHat;
 import ichunport.hats.common.data.HatAttachments;
 import ichunport.hats.common.data.PlayerHats;
 import ichunport.hats.common.hats.HatHandler;
@@ -32,9 +33,15 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 public final class CommandHats
 {
@@ -66,6 +73,38 @@ public final class CommandHats
     {
         dispatcher.register(Commands.literal("hats")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("setHat")
+                        .then(Commands.argument("targets", EntityArgument.entities())
+                                .then(Commands.literal("silent")
+                                        .then(Commands.argument("names", StringArgumentType.string())
+                                                .suggests(HAT_SUGGESTIONS)
+                                                .executes(context -> setHat(
+                                                        context.getSource(),
+                                                        EntityArgument.getEntities(context, "targets"),
+                                                        StringArgumentType.getString(context, "names"),
+                                                        true
+                                                ))
+                                        )
+                                )
+                                .then(Commands.argument("names", StringArgumentType.string())
+                                        .suggests(HAT_SUGGESTIONS)
+                                        .executes(context -> setHat(
+                                                context.getSource(),
+                                                EntityArgument.getEntities(context, "targets"),
+                                                StringArgumentType.getString(context, "names"),
+                                                false
+                                        ))
+                                )
+                        )
+                )
+                .then(Commands.literal("getHat")
+                        .then(Commands.argument("target", EntityArgument.entity())
+                                .executes(context -> getHat(
+                                        context.getSource(),
+                                        EntityArgument.getEntity(context, "target")
+                                ))
+                        )
+                )
                 .then(Commands.literal("addCount")
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("names", StringArgumentType.string())
@@ -110,6 +149,86 @@ public final class CommandHats
                         )
                 )
         );
+    }
+
+    /**
+     * Sets the worn hat directly on each living target (matching 1.16 admin command behaviour, which bypasses player
+     * ownership checks; {@code silent} in 1.16 only suppressed the poof particle/sound packet, which is not yet ported).
+     */
+    private static int setHat(CommandSourceStack source, Collection<? extends Entity> targets, String namesArg, boolean silent) throws CommandSyntaxException
+    {
+        ResolvedHat resolved = resolveHatNames(namesArg, true);
+        HatPart hat = buildWornPart(resolved.base(), new HashSet<>(resolved.accessories()));
+        int count = 0;
+        for(Entity entity : targets)
+        {
+            if(entity instanceof LivingEntity living)
+            {
+                living.setAttached(HatAttachments.ENTITY_HAT, EntityHat.of(hat));
+                count++;
+            }
+        }
+        final int updated = count;
+        source.sendSuccess(() -> Component.translatable("commands.hats_port.setHat.success", updated), true);
+        return updated;
+    }
+
+    private static int getHat(CommandSourceStack source, Entity target)
+    {
+        if(target instanceof LivingEntity living)
+        {
+            HatPart hat = HatHandler.getHatPart(living);
+            if(hat.isAHat())
+            {
+                String text = formatHatPart(hat);
+                source.sendSuccess(() -> Component.translatable("commands.hats_port.getHat.value", text), true);
+                return Command.SINGLE_SUCCESS;
+            }
+        }
+        source.sendFailure(Component.translatable("commands.hats_port.getHat.fail"));
+        return 0;
+    }
+
+    public static String formatHatPart(HatPart part)
+    {
+        StringBuilder sb = new StringBuilder(part.name());
+        List<String> details = new ArrayList<>();
+        if(!part.showing())
+        {
+            details.add("hidden");
+        }
+        if(!part.colour().equals(HatPart.Colour.NONE))
+        {
+            HatPart.Colour c = part.colour();
+            details.add(String.format(Locale.ROOT, "colour=%.2f,%.2f,%.2f,%.2f", c.r(), c.g(), c.b(), c.a()));
+        }
+        if(!part.hsb().isNone())
+        {
+            HatPart.Hsb h = part.hsb();
+            details.add(String.format(Locale.ROOT, "hsb=%.2f,%.2f,%.2f", h.h(), h.s(), h.b()));
+        }
+        if(part.enchanted())
+        {
+            details.add("enchanted");
+        }
+        if(!details.isEmpty())
+        {
+            sb.append(" (").append(String.join("; ", details)).append(')');
+        }
+        if(!part.children().isEmpty())
+        {
+            sb.append(" [");
+            for(int i = 0; i < part.children().size(); i++)
+            {
+                if(i > 0)
+                {
+                    sb.append(", ");
+                }
+                sb.append(formatHatPart(part.children().get(i)));
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 
     private static int addCount(CommandSourceStack source, ServerPlayer player, String namesArg, int count) throws CommandSyntaxException
@@ -237,6 +356,31 @@ public final class CommandHats
             }
         }
         return HatPart.of(info.name()).withCount(0).withShowing(false);
+    }
+
+    private static HatPart buildWornPart(HatInfo info, Set<String> wantedAccessories)
+    {
+        List<HatPart> children = new ArrayList<>();
+        for(HatInfo accessory : info.accessories())
+        {
+            if(wantedAccessories.contains(accessory.name()) || hasDescendantIn(accessory, wantedAccessories))
+            {
+                children.add(buildWornPart(accessory, wantedAccessories));
+            }
+        }
+        return HatPart.of(info.name()).withChildren(children);
+    }
+
+    private static boolean hasDescendantIn(HatInfo info, Set<String> wanted)
+    {
+        for(HatInfo child : info.accessories())
+        {
+            if(wanted.contains(child.name()) || hasDescendantIn(child, wanted))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private record ResolvedHat(HatInfo base, List<String> accessories) {}
