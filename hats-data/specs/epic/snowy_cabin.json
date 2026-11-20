@@ -1,0 +1,280 @@
+{
+  "id": "snowy_cabin",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.snowy_cabin",
+  "descriptionKey": "hats_port.hat.snowy_cabin.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "s": "#F4F8FC",
+      "i": "#BBD6EC",
+      "w": "#8C532B",
+      "d": "#4E2B15",
+      "y": "#FFD25A",
+      "b": "#9C4134",
+      "m": "#DCE3EA"
+    }
+  },
+  "cubes": [
+    {
+      "name": "snow_yard",
+      "from": [-6, 0, -6],
+      "size": [12, 1, 12],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["s"], "outline": "i" }
+      }
+    },
+    {
+      "name": "snow_drift_front",
+      "from": [-5, 1, 4],
+      "size": [10, 1, 2],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "cabin_walls",
+      "from": [-4, 1, -4],
+      "size": [8, 5, 7],
+      "fill": { "type": "stripes", "colors": ["w", "d"], "period": 1, "axis": "y" },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwww",
+            "dywddwyd",
+            "wywddwyw",
+            "dwddddwd",
+            "wwwddwww"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwww",
+            "dwyyydw",
+            "wwyyyww",
+            "ddddddd",
+            "wwwwwww"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwww",
+            "dwyyydw",
+            "wwyyyww",
+            "ddddddd",
+            "wwwwwww"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwww",
+            "ddyyyydd",
+            "wwyyyyww",
+            "dddddddd",
+            "wwwwwwww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "porch_step",
+      "from": [-1.5, 1, 3],
+      "size": [3, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "porch_post_l",
+      "from": [-3, 1, 3],
+      "size": [1, 4, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "porch_post_r",
+      "from": [2, 1, 3],
+      "size": [1, 4, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "porch_awning",
+      "from": [-2, 4.5, 2.5],
+      "size": [4, 1, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["d"] },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ssis"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gable_front_low",
+      "from": [-2.5, 6, 2],
+      "size": [5, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wwyww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gable_front_peak",
+      "from": [-1, 7, 2],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "gable_back_low",
+      "from": [-2.5, 6, -4],
+      "size": [5, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "gable_back_peak",
+      "from": [-1, 7, -4],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "roof_wood_l",
+      "pivot": [-4.5, 5.5, 0],
+      "from": [0, 0, -4.5],
+      "size": [5, 1, 9],
+      "rotation": [0, 0, 34],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "roof_wood_r",
+      "pivot": [4.5, 5.5, 0],
+      "from": [-5, 0, -4.5],
+      "size": [5, 1, 9],
+      "rotation": [0, 0, -34],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "roof_snow_l",
+      "pivot": [-5, 6.1, 0],
+      "from": [0, 0, -5],
+      "size": [6, 1, 10],
+      "rotation": [0, 0, 34],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["s"], "outline": "i" }
+      }
+    },
+    {
+      "name": "roof_snow_r",
+      "pivot": [5, 6.1, 0],
+      "from": [-6, 0, -5],
+      "size": [6, 1, 10],
+      "rotation": [0, 0, -34],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["s"], "outline": "i" }
+      }
+    },
+    {
+      "name": "ridge_snow",
+      "from": [-1, 8.7, -5],
+      "size": [2, 1, 10],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "firewood_stack",
+      "from": [-5, 1, -2],
+      "size": [1, 2, 3],
+      "fill": { "type": "stripes", "colors": ["w", "d"], "period": 1, "axis": "y" }
+    },
+    {
+      "name": "chimney_stack",
+      "from": [1.5, 7, -3],
+      "size": [2, 5, 2],
+      "fill": { "type": "checker", "colors": ["b", "d"], "period": 1 }
+    },
+    {
+      "name": "chimney_cap",
+      "from": [1, 12, -3.5],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "sss",
+            "sds",
+            "sss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "smoke_puff_1",
+      "from": [2, 13.5, -2.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "smoke_puff_2",
+      "from": [2.5, 15, -2],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["i"] }
+      }
+    },
+    {
+      "name": "smoke_puff_3",
+      "from": [3.5, 17.5, -1.5],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["m"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "icicle_eaves",
+      "nameKey": "hats_port.hat.icicle_eaves",
+      "cubes": [
+        {
+          "name": "icicle_l",
+          "from": [-5, 4.5, 1],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["i"] }
+        },
+        {
+          "name": "icicle_r",
+          "from": [4, 4.5, 1.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["i"] }
+        }
+      ]
+    },
+    {
+      "id": "cabin_lantern",
+      "nameKey": "hats_port.hat.cabin_lantern",
+      "cubes": [
+        {
+          "name": "lantern_hook",
+          "from": [2.5, 4, 3.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["d"] }
+        },
+        {
+          "name": "lantern_glow",
+          "from": [2.5, 3, 3.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["y"] }
+        }
+      ]
+    }
+  ]
+}

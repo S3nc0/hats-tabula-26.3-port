@@ -1,0 +1,146 @@
+{
+  "id": "leaf_pile",
+  "tier": "common",
+  "nameKey": "hats_port.hat.leaf_pile",
+  "descriptionKey": "hats_port.hat.leaf_pile.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "r": "#C93B2B",
+      "o": "#E87A24",
+      "y": "#F2C138"
+    }
+  },
+  "cubes": [
+    {
+      "name": "leaf_base",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["o"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rrooyyoor",
+            "oyyrooroy"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "yoorrrooy",
+            "rooyyoorr"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "oorryyoor",
+            "yrooyroro"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "rooyyoorr",
+            "oyrorrooy"
+          ]
+        },
+        "up": {
+          "type": "checker",
+          "colors": ["o", "r"],
+          "period": 2
+        }
+      }
+    },
+    {
+      "name": "leaf_mound_l",
+      "pivot": [-1.5, 1.6, 0],
+      "from": [-2.5, 0, -3],
+      "size": [5, 2, 6],
+      "rotation": [0, 14, 6],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rryro",
+            "orror"
+          ]
+        },
+        "up": {
+          "type": "stripes",
+          "colors": ["r", "o", "y"],
+          "direction": "horizontal",
+          "period": 1
+        }
+      }
+    },
+    {
+      "name": "leaf_mound_r",
+      "pivot": [2, 1.6, 0.5],
+      "from": [-2, 0, -2.5],
+      "size": [4, 2, 5],
+      "rotation": [6, -18, -8],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "yoyy",
+            "oyro"
+          ]
+        },
+        "up": {
+          "type": "stripes",
+          "colors": ["y", "o", "r"],
+          "direction": "vertical",
+          "period": 1
+        }
+      }
+    },
+    {
+      "name": "leaf_top",
+      "pivot": [0, 2.5, -0.5],
+      "from": [-2, 0, -2],
+      "size": [4, 2, 4],
+      "rotation": [-8, 25, 6],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "oyro",
+            "rory"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "royr",
+            "oyro",
+            "yroy",
+            "rory"
+          ]
+        }
+      }
+    },
+    {
+      "name": "leaf_flake_f",
+      "pivot": [-3, 1.5, 3.5],
+      "from": [-1, 0, -1],
+      "size": [2, 1, 2],
+      "rotation": [22, 18, -12],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "leaf_flake_r",
+      "pivot": [3.5, 1.5, -2.5],
+      "from": [-1, 0, -1],
+      "size": [2, 1, 2],
+      "rotation": [-18, -22, 15],
+      "fill": { "type": "solid", "colors": ["r"] }
+    }
+  ]
+}
