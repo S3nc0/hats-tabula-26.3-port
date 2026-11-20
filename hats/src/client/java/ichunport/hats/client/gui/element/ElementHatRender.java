@@ -338,8 +338,9 @@ public class ElementHatRender extends ElementClickable<ElementHatRender>
             {
                 root = root.withCount(1);
             }
-            return HatPartHelper.setModifier(HatPartHelper.clearNew(root.mapTree(p -> p.withFavourite(false))),
+            HatPart updated = HatPartHelper.setModifier(HatPartHelper.clearNew(root.mapTree(p -> p.withFavourite(false))),
                     levelForRender.withNew(false).withFavourite(false));
+            return HatPartHelper.forceShowingPath(updated, levelForRender.name());
         }
         return HatPartHelper.clearNew(levelForRender.mapTree(p -> p.withFavourite(false))).withShowing(true);
     }

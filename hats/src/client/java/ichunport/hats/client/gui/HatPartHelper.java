@@ -109,6 +109,27 @@ public final class HatPartHelper
         return changed ? root.withChildren(children) : root;
     }
 
+    /** Ensures {@code targetName} and every ancestor leading to it has {@code showing = true} for preview rendering. */
+    public static HatPart forceShowingPath(HatPart part, String targetName)
+    {
+        if(part.name().equals(targetName))
+        {
+            return part.withShowing(true);
+        }
+        List<HatPart> children = new ArrayList<>(part.children().size());
+        boolean found = false;
+        for(HatPart child : part.children())
+        {
+            HatPart next = forceShowingPath(child, targetName);
+            if(findPart(next, targetName) != null)
+            {
+                found = true;
+            }
+            children.add(next);
+        }
+        return found ? part.withShowing(true).withChildren(children) : part;
+    }
+
     /** Copies personalisation flags (favourite, new, showing, colour, hsb, enchanted) from {@code from} onto {@code base}. */
     public static HatPart copyPersonalisation(HatPart base, HatPart from)
     {

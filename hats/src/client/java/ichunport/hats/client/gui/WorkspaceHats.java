@@ -15,6 +15,7 @@ import ichunport.hats.client.gui.element.ElementHatRender;
 import ichunport.hats.client.gui.element.ElementHatsScrollView;
 import ichunport.hats.client.gui.sort.SortHandler;
 import ichunport.hats.client.gui.window.WindowHatSorter;
+import ichunport.hats.client.gui.window.WindowSetColouriser;
 import ichunport.hats.common.data.PlayerHats;
 import ichunport.hats.common.hats.HatInfo;
 import ichunport.hats.common.hats.HatPart;
@@ -174,7 +175,7 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
 
     public void openColouriser(ElementHatRender cell)
     {
-        // Wired in WindowSetColouriser commit.
+        openModalWindow(new WindowSetColouriser(this, cell.hatOrigin, cell.hatLevel));
     }
 
     public void openAccessorizer(ElementHatRender cell)
