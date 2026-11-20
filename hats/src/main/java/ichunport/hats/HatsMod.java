@@ -1,18 +1,24 @@
+/*
+ * Hats
+ * Copyright (C) iChun
+ * Licensed under the GNU Lesser General Public License v3.0 (LGPL-3.0)
+ * Modified 2026 for the 26.3 Fabric port (was me.ichun.mods.hats.common.Hats).
+ */
 package ichunport.hats;
 
-import ichunport.hats.common.config.ConfigHats;
+import ichunport.hats.common.config.ConfigServer;
 import ichunport.ichunutil.common.config.ConfigHandler;
 import net.fabricmc.api.ModInitializer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-public class HatsMod implements ModInitializer {
-    private static final Logger LOGGER = LoggerFactory.getLogger("hats_port");
-    public static ConfigHats config;
+public class HatsMod implements ModInitializer
+{
+    public static final String MOD_ID = "hats_port";
+
+    public static ConfigServer configServer;
 
     @Override
-    public void onInitialize() {
-        LOGGER.info("hello from hats_port");
-        config = ConfigHandler.registerConfig(new ConfigHats());
+    public void onInitialize()
+    {
+        configServer = ConfigHandler.registerConfig(new ConfigServer());
     }
 }
