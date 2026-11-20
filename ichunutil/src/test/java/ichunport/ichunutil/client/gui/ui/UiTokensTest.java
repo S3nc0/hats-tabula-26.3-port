@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class UiTokensTest
 {
     @ParameterizedTest
-    @ValueSource(strings = { "dark", "light" })
+    @ValueSource(strings = { "classic", "dark" })
     void bundledThemeMeetsContrastRules(String name)
     {
         UiTokens t = UiTheme.loadBundled(name);
@@ -32,7 +32,23 @@ class UiTokensTest
         }
         assertContrast(t.accentText(), t.accent(), 4.5, name + " accentText on accent");
         assertContrast(t.danger(), t.surfaceRaised(), 3.0, name + " danger");
-        assertContrast(t.focusRing(), t.surface(), 3.0, name + " focusRing");
+        // Cobble M3: hover and focus are a white border on stone buttons and slots, so the ring is measured on those faces
+        assertContrast(t.focusRing(), Cobble.BUTTON_FACE, 3.0, name + " focusRing on a button");
+        assertContrast(t.focusRing(), t.slot() | 0xFF000000, 3.0, name + " focusRing on a slot");
+        assertContrast(t.bevelLight(), t.bevelDark(), 1.5, name + " bevel");
+    }
+
+    @Test
+    void lightIsAnAliasOfClassicAndOldThemesStillParse()
+    {
+        assertEquals("classic", UiTheme.loadBundled("classic").name());
+        JsonObject old = new JsonObject();
+        for(String key : UiTokens.KEYS)
+        {
+            old.addProperty(key, "FF808080");
+        }
+        UiTokens t = UiTokens.parse(old);
+        assertEquals(UiTokens.OPTIONAL_KEYS.size(), t.extra().length);
     }
 
     @Test

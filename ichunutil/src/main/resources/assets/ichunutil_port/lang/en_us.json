@@ -32,9 +32,9 @@
   "config.ichunutil_port.cat.ui.name": "Modern UI",
   "config.ichunutil_port.cat.ui.desc": "These configs affect the modern Hats and Tabula screens.",
   "config.ichunutil_port.prop.uiTheme.name": "UI Theme",
-  "config.ichunutil_port.prop.uiTheme.desc": "Colour theme of the modern screens: dark or light, or the name of a theme file in config/ichunutil_port/themes/ui/.",
+  "config.ichunutil_port.prop.uiTheme.desc": "Colour theme of the modern screens (Cobble M3): classic (vanilla container gray) or dark, or the name of a theme file in config/ichunutil_port/themes/ui/.",
   "config.ichunutil_port.prop.uiAnimations.name": "UI Animations",
-  "config.ichunutil_port.prop.uiAnimations.desc": "Short hover, scroll and panel animations (under 150 ms). Turn off for instant changes.",
+  "config.ichunutil_port.prop.uiAnimations.desc": "Short scroll and panel animations (under 150 ms). Off by default: vanilla screens change on the next frame.",
 
   "gui.ichunutil_port.configs.title": "Config Editor",
   "gui.ichunutil_port.configs.configs": "Configs",
@@ -101,5 +101,6 @@
   "ichunutil_port.ui.demo.empty": "Nothing matches the search.",
   "ichunutil_port.ui.demo.colour": "Colour",
   "ichunutil_port.ui.demo.preview": "Player preview",
-  "ichunutil_port.ui.demo.autorotate": "Auto-rotate"
+  "ichunutil_port.ui.demo.autorotate": "Auto-rotate",
+  "ichunutil_port.ui.progress.narration": "%s: %s of %s"
 }

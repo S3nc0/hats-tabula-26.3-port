@@ -56,7 +56,7 @@ public class ConfigClient extends ConfigBase
     public String uiTheme = UiTheme.DEFAULT;
 
     @Prop
-    public boolean uiAnimations = true;
+    public boolean uiAnimations = false;
 
     @Override
     public boolean addToSubfolder()

@@ -21,15 +21,15 @@ import java.util.Locale;
 
 /**
  * The active UI theme. Bundled themes are {@code /ichunutil_port/themes/ui/<name>.json} on the classpath; users can add
- * more in {@code config/ichunutil_port/themes/ui/}. A broken or unknown theme falls back to {@code dark} with a warning.
+ * more in {@code config/ichunutil_port/themes/ui/}. A broken or unknown theme keeps the current theme with a warning. Bundled: {@code classic} (default) and {@code dark}, the two Cobble M3 themes; {@code light} is an alias of {@code classic}.
  */
 public final class UiTheme
 {
     private static final Logger LOGGER = LoggerFactory.getLogger("ichunutil_port");
-    public static final String DEFAULT = "dark";
+    public static final String DEFAULT = "classic";
 
     private static volatile UiTokens tokens = loadBundled(DEFAULT);
-    private static volatile boolean animations = true;
+    private static volatile boolean animations = false;
 
     private UiTheme() {}
 
@@ -64,6 +64,10 @@ public final class UiTheme
     public static @Nullable UiTokens load(String name)
     {
         String n = name.toLowerCase(Locale.ROOT);
+        if(n.equals("light"))
+        {
+            n = "classic"; // the pre-Cobble light theme became Classic; keep old configs working
+        }
         if(!n.matches("[a-z0-9_\\-]+"))
         {
             return null;
