@@ -9,8 +9,10 @@
     "fabric-client-gametest": [
       "ichunport.hats.gametest.HatsClientGameTest",
       "ichunport.hats.gametest.CommandsClientGameTest",
+      "ichunport.hats.gametest.HeadInfoClientGameTest",
       "ichunport.hats.gametest.HatsGuiClientGameTest",
-      "ichunport.hats.gametest.TabulaExportClientGameTest"
+      "ichunport.hats.gametest.TabulaExportClientGameTest",
+      "ichunport.hats.gametest.HardeningClientGameTest"
     ]
   },
   "depends": {

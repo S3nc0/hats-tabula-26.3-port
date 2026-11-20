@@ -54,7 +54,7 @@ public class ElementHatPreview<P extends Fragment<?>> extends Element<P>
         }
         int x0 = getLeft();
         int y0 = getTop();
-        float size = height / Math.max(0.1F, living.getBbHeight() * 1.15F) * zoom;
+        float size = height / Math.max(0.1F, living.getBbHeight() * 1.38F) * zoom;
         HatPreview.extract(graphics, x0, y0, x0 + width, y0 + height, size, living, hat.get(), yaw, pitch, invisible);
     }
 }

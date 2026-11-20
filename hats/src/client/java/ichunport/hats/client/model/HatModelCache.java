@@ -48,6 +48,8 @@ public final class HatModelCache
     private static final LinkedHashMap<String, Identifier> HSB_TEXTURES = new LinkedHashMap<>(16, 0.75F, true);
     private static int generation = -1;
     private static int textureCounter;
+    /** Textures this cache registered and hasn't released yet (base + HSB). For the leak check and debugging. */
+    private static int liveTextures;
 
     private HatModelCache() {}
 
@@ -132,7 +134,7 @@ public final class HatModelCache
             if(HSB_TEXTURES.size() > MAX_HSB_TEXTURES)
             {
                 var eldest = HSB_TEXTURES.entrySet().iterator().next();
-                Minecraft.getInstance().getTextureManager().release(eldest.getValue());
+                releaseTexture(eldest.getValue());
                 HSB_TEXTURES.remove(eldest.getKey());
             }
         }
@@ -144,13 +146,19 @@ public final class HatModelCache
     {
         BAKED.values().forEach(HatModelCache::release);
         BAKED.clear();
-        HSB_TEXTURES.values().forEach(id -> Minecraft.getInstance().getTextureManager().release(id));
+        HSB_TEXTURES.values().forEach(HatModelCache::releaseTexture);
         HSB_TEXTURES.clear();
     }
 
     public static int size()
     {
         return BAKED.size();
+    }
+
+    /** Number of GPU textures this cache owns right now. */
+    public static int liveTextures()
+    {
+        return liveTextures;
     }
 
     private static void checkGeneration()
@@ -167,7 +175,7 @@ public final class HatModelCache
     {
         if(baked.texture != null)
         {
-            Minecraft.getInstance().getTextureManager().release(baked.texture); //closes the DynamicTexture and its image
+            releaseTexture(baked.texture); //closes the DynamicTexture and its image
         }
         if(baked.image != null)
         {
@@ -224,7 +232,14 @@ public final class HatModelCache
     {
         Identifier id = Identifier.fromNamespaceAndPath("hats_port", "dynamic/" + kind + "_" + (textureCounter++));
         Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(id::toString, image));
+        liveTextures++;
         return id;
+    }
+
+    private static void releaseTexture(Identifier id)
+    {
+        Minecraft.getInstance().getTextureManager().release(id);
+        liveTextures--;
     }
 
     private static NativeImage copy(NativeImage source)

@@ -590,11 +590,15 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
     @Override
     public ComponentPath nextFocusPath(FocusNavigationEvent event)
     {
-        if(parent.getFocused() == this)
+        int idx = parent.windows.indexOf(this);
+        for(int i = 0; i < idx; i++)
         {
-            return super.nextFocusPath(event);
+            if(parent.windows.get(i) instanceof WindowGreyout)
+            {
+                return null;
+            }
         }
-        return null; //we're not focused anyway, so, nah
+        return super.nextFocusPath(event);
     }
 
     @Override

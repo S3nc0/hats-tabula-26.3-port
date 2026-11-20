@@ -58,7 +58,7 @@ public final class HatPreview
             living.scale = 1F;
             living.isInvisible = invisible;
         }
-        Vector3f translation = new Vector3f(0F, state.boundingBoxHeight / 2F, 0F);
+        Vector3f translation = new Vector3f(0F, state.boundingBoxHeight / 2F + 0.22F, 0F);
         graphics.entity(state, size, translation, rotation, xRotation, x0, y0, x1, y1);
     }
 }
