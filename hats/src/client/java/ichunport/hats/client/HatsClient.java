@@ -1,14 +1,50 @@
+/*
+ * Hats
+ * Copyright (C) iChun
+ * Licensed under the GNU Lesser General Public License v3.0 (LGPL-3.0)
+ * Modified 2026 for the 26.3 Fabric port (client half of me.ichun.mods.hats.common.Hats + EventHandlerClient).
+ */
 package ichunport.hats.client;
 
+import ichunport.hats.client.config.ConfigClient;
+import ichunport.hats.client.layer.LayerHat;
+import ichunport.hats.client.model.HatModelCache;
+import ichunport.hats.client.render.HatRenderExtractor;
+import ichunport.hats.common.hats.HatResourceHandler;
+import ichunport.ichunutil.common.config.ConfigHandler;
 import net.fabricmc.api.ClientModInitializer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 
-public class HatsClient implements ClientModInitializer {
-    private static final Logger LOGGER = LoggerFactory.getLogger("hats_port");
+public class HatsClient implements ClientModInitializer
+{
+    public static ConfigClient configClient;
 
     @Override
-    public void onInitializeClient() {
-        LOGGER.info("hello from hats_port (client)");
+    public void onInitializeClient()
+    {
+        configClient = ConfigHandler.registerConfig(new ConfigClient());
+
+        //Every living entity renderer gets the layer; entities without head info or a hat simply skip it.
+        LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> addLayer(renderer, helper));
+        LevelExtractionEvents.END_EXTRACTION.register(context -> HatRenderExtractor.resetFrame());
+
+        //A reload swaps the snapshot on the loader thread; GPU textures are freed on the render thread.
+        HatResourceHandler.addListener(snapshot -> Minecraft.getInstance().execute(HatModelCache::clear));
+        ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> client.execute(HatModelCache::clear));
+    }
+
+    /**
+     * The callback hands out {@code LivingEntityRenderer<?, ?, ?>}, whose model type is {@code EntityModel<? super S>},
+     * while the helper wants {@code RenderLayer<S, ? extends EntityModel<S>>}; no wildcard capture satisfies both.
+     * LayerHat only calls model methods that take no state, so the raw construction is safe.
+     */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static void addLayer(LivingEntityRenderer<?, ?, ?> renderer, LivingEntityRenderLayerRegistrationCallback.RegistrationHelper helper)
+    {
+        helper.register(new LayerHat(renderer));
     }
 }
