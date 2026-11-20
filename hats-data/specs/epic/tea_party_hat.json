@@ -1,0 +1,274 @@
+{
+  "id": "tea_party_hat",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.tea_party_hat",
+  "descriptionKey": "hats_port.hat.tea_party_hat.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "w": "#F7F3EA",
+      "b": "#5FA8B8",
+      "t": "#3C707D",
+      "g": "#E8BA48",
+      "a": "#A65E28",
+      "s": "#DED4C3",
+      "c": "#FFFFFFB4"
+    }
+  },
+  "cubes": [
+    {
+      "name": "headband",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "saucer_base",
+      "from": [-6.5, 0.5, -6.5],
+      "size": [13, 1, 13],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ttttttttttttt",
+            "tgggggggggggt",
+            "tgwwwwwwwwwgt",
+            "tgwwwwwwwwwgt",
+            "tgwwwwwwwwwgt",
+            "tgwwwwwwwwwgt",
+            "tgwwwwwwwwwgt",
+            "tgwwwwwwwwwgt",
+            "tgwwwwwwwwwgt",
+            "tgwwwwwwwwwgt",
+            "tgwwwwwwwwwgt",
+            "tgggggggggggt",
+            "ttttttttttttt"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "saucer_rim_l",
+      "pivot": [-6.5, 1, 0],
+      "from": [-1, -0.5, -5.5],
+      "size": [1, 1, 11],
+      "rotation": [0, 0, -25],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["t"] }
+      }
+    },
+    {
+      "name": "saucer_rim_r",
+      "pivot": [6.5, 1, 0],
+      "from": [0, -0.5, -5.5],
+      "size": [1, 1, 11],
+      "rotation": [0, 0, 25],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["t"] }
+      }
+    },
+    {
+      "name": "saucer_rim_f",
+      "pivot": [0, 1, 6.5],
+      "from": [-5.5, -0.5, 0],
+      "size": [11, 1, 1],
+      "rotation": [-25, 0, 0],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["t"] }
+      }
+    },
+    {
+      "name": "saucer_rim_b",
+      "pivot": [0, 1, -6.5],
+      "from": [-5.5, -0.5, -1],
+      "size": [11, 1, 1],
+      "rotation": [25, 0, 0],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["t"] }
+      }
+    },
+    {
+      "name": "teapot_body",
+      "from": [-4, 1.5, -4],
+      "size": [5, 4, 5],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "bbbbb",
+          "bgggb",
+          "btgtb",
+          "bbbbb"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["b"] },
+        "down": { "type": "solid", "colors": ["t"] }
+      }
+    },
+    {
+      "name": "teapot_lid",
+      "from": [-3, 5.5, -3],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["w"], "outline": "b" }
+    },
+    {
+      "name": "teapot_knob",
+      "from": [-2, 6.5, -2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "teapot_spout_1",
+      "pivot": [1, 3, -1.5],
+      "from": [0, 0, -0.5],
+      "size": [2, 1, 1],
+      "rotation": [0, 0, 35],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "teapot_spout_2",
+      "from": [2.4, 4, -2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "teapot_handle_top",
+      "from": [-5, 4.5, -2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "teapot_handle_side",
+      "from": [-5.5, 2.5, -2],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "cup_1_body",
+      "from": [-4.5, 1.5, 2],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["w"], "outline": "b" },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "www",
+            "waw",
+            "www"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cup_1_handle",
+      "from": [-5.5, 2, 3],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "cup_2_body",
+      "from": [2, 1.5, -3.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["w"], "outline": "b" },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "www",
+            "waw",
+            "www"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cup_2_handle",
+      "from": [5, 2, -2.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "sugar_1",
+      "from": [1.5, 1.5, 2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "sugar_2",
+      "from": [2.7, 1.5, 2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "sugar_3",
+      "from": [2.1, 1.5, 3.2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "sugar_4",
+      "from": [2.1, 2.5, 2.4],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "sugar_5",
+      "pivot": [2.6, 3.5, 2.9],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 1, 1],
+      "rotation": [0, 22, 0],
+      "fill": { "type": "solid", "colors": ["s"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "teapot_steam",
+      "nameKey": "hats_port.hat.teapot_steam",
+      "cubes": [
+        {
+          "name": "steam_1",
+          "from": [2.8, 5.5, -2],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "steam_2",
+          "from": [3.5, 7, -1.8],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "steam_3",
+          "from": [3, 8.5, -2.2],
+          "size": [2, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        }
+      ]
+    },
+    {
+      "id": "lemon_biscuit",
+      "nameKey": "hats_port.hat.lemon_biscuit",
+      "cubes": [
+        {
+          "name": "biscuit_base",
+          "from": [-1, 1.5, 3.5],
+          "size": [2, 1, 2],
+          "fill": { "type": "solid", "colors": ["g"] }
+        },
+        {
+          "name": "biscuit_icing",
+          "from": [-0.5, 2.5, 4],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["w"] }
+        }
+      ]
+    }
+  ]
+}
