@@ -1,0 +1,186 @@
+{
+  "id": "noodle_bowl",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.noodle_bowl",
+  "descriptionKey": "hats_port.hat.noodle_bowl.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "w": "#EFECE6",
+      "s": "#C4BEB3",
+      "n": "#F2C85B",
+      "c": "#8A5630"
+    }
+  },
+  "cubes": [
+    {
+      "name": "bowl_foot",
+      "from": [-3.5, 0, -3.5],
+      "size": [7, 1, 7],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "bowl_front",
+      "from": [-4.5, 1, 3.5],
+      "size": [9, 3, 1],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": { "type": "gradient", "colors": ["w", "s"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "bowl_back",
+      "from": [-4.5, 1, -4.5],
+      "size": [9, 3, 1],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "back": { "type": "gradient", "colors": ["w", "s"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "bowl_left",
+      "from": [-4.5, 1, -3.5],
+      "size": [1, 3, 7],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "left": { "type": "gradient", "colors": ["w", "s"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "bowl_right",
+      "from": [3.5, 1, -3.5],
+      "size": [1, 3, 7],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "right": { "type": "gradient", "colors": ["w", "s"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "noodle_heap",
+      "from": [-3.5, 1.5, -3.5],
+      "size": [7, 3, 7],
+      "fill": { "type": "solid", "colors": ["n"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "nnnnnnn",
+            "nwnnwnn",
+            "nnnnnnn",
+            "nnwnnwn",
+            "nnnnnnn",
+            "nwnnnwn",
+            "nnnnnnn"
+          ]
+        }
+      }
+    },
+    {
+      "name": "noodle_drape_f",
+      "from": [-2, 1.2, 4.5],
+      "size": [3, 3, 1],
+      "fill": { "type": "solid", "colors": ["n"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "n.n",
+            "n.n",
+            ".n."
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "n.n",
+            "n.n",
+            ".n."
+          ]
+        },
+        "down": {
+          "type": "pixels",
+          "pixels": [
+            ".n."
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "n",
+            "n",
+            "."
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "n",
+            "n",
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "name": "noodle_drape_l",
+      "from": [-5.5, 2, -1],
+      "size": [1, 2, 3],
+      "fill": { "type": "solid", "colors": ["n"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "n.n",
+            "n.."
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "n.n",
+            "n.."
+          ]
+        },
+        "down": {
+          "type": "pixels",
+          "pixels": [
+            ".",
+            ".",
+            "n"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "n",
+            "."
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "n",
+            "n"
+          ]
+        }
+      }
+    },
+    {
+      "name": "chopstick_1",
+      "pivot": [0, 4.8, 0.5],
+      "from": [-5, -0.5, -0.5],
+      "size": [10, 1, 1],
+      "rotation": [0, 18, -14],
+      "fill": { "type": "solid", "colors": ["c"] }
+    },
+    {
+      "name": "chopstick_2",
+      "pivot": [0, 4.8, 1.8],
+      "from": [-5, -0.5, -0.5],
+      "size": [10, 1, 1],
+      "rotation": [0, 26, -11],
+      "fill": { "type": "solid", "colors": ["c"] }
+    }
+  ]
+}
