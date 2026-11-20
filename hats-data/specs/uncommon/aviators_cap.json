@@ -1,0 +1,99 @@
+{
+  "id": "aviators_cap",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.aviators_cap",
+  "descriptionKey": "hats_port.hat.aviators_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "l": "#704327",
+      "d": "#452715",
+      "b": "#C89545",
+      "g": "#A8D8E6"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cap_dome",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 3, 9],
+      "fill": { "type": "solid", "colors": ["l"] },
+      "faces": {
+        "front": { "type": "gradient", "colors": ["l", "d"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "cap_crown",
+      "from": [-3.5, 3, -3.5],
+      "size": [7, 1, 7],
+      "fill": { "type": "solid", "colors": ["l"], "outline": "d" }
+    },
+    {
+      "name": "cap_seam",
+      "from": [-1, 3.2, -4],
+      "size": [2, 1, 8],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "ear_flap_l",
+      "from": [-5, -4, -2],
+      "size": [1, 5, 4],
+      "fill": { "type": "solid", "colors": ["l"], "outline": "d" }
+    },
+    {
+      "name": "ear_flap_r",
+      "from": [4, -4, -2],
+      "size": [1, 5, 4],
+      "fill": { "type": "solid", "colors": ["l"], "outline": "d" }
+    },
+    {
+      "name": "strap_l",
+      "from": [-4.8, 0.5, -2.5],
+      "size": [1, 1, 6],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "strap_r",
+      "from": [3.8, 0.5, -2.5],
+      "size": [1, 1, 6],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "goggle_bridge",
+      "from": [-1, 0.5, 4.4],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "goggle_l",
+      "from": [-4, 0, 4.2],
+      "size": [3, 2, 1],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bgg",
+            "ggg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "goggle_r",
+      "from": [1, 0, 4.2],
+      "size": [3, 2, 1],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ggb",
+            "ggg"
+          ]
+        }
+      }
+    }
+  ]
+}
