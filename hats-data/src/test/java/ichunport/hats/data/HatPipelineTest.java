@@ -68,14 +68,14 @@ class HatPipelineTest
         assertEquals(List.of("Sample Bucket.tbl", "Sample Tower.tbl", "Sample Tower/Sample Tower Bird.tbl"), names);
     }
 
-    /** Spec space -> model space: y and z flip, rotations become (x, -y, -z), notes carry tier, pool, worth, lang key. */
+    /** Spec space -> model space: y and z flip, rotations become (x, -y, -z); notes carry tier, pool, lang key (no worth when unset). */
     @Test
     void specMapsToTabulaModelSpace() throws Exception
     {
         HatSpec tower = specs().get("specs/rare/sample_tower.json");
         List<HatBuilder.Built> built = HatBuilder.build(tower, lang());
         TblProject p = built.getFirst().project();
-        assertEquals(List.of("hats-rarity:RARE", "hats-pool:sample_tower", "hats-worth:0",
+        assertEquals(List.of("hats-rarity:RARE", "hats-pool:sample_tower",
                 "hats-description:A test hat with parents, rotation and an accessory.", "hats-lang-key:hats_port.hat.sample_tower"), p.notes());
         TblPart base = p.parts().getFirst();
         TblBox box = base.boxes().getFirst();

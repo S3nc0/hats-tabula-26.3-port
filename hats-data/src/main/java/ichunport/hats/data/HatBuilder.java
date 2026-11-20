@@ -50,7 +50,10 @@ public final class HatBuilder
         List<String> notes = new ArrayList<>();
         notes.add("hats-rarity:" + spec.tier().toUpperCase(Locale.ROOT));
         notes.add("hats-pool:" + spec.poolsOrDefault().getFirst());
-        notes.add("hats-worth:" + spec.worthOrDefault());
+        if(spec.worth() != null) //without the note the game uses the tier's default worth (ConfigServer.rarityCost)
+        {
+            notes.add("hats-worth:" + spec.worth());
+        }
         String description = lang.get(spec.descriptionKey());
         if(description != null)
         {

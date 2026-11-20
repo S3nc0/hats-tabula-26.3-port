@@ -16,7 +16,7 @@ import java.util.Map;
  * @param id             lower_snake_case, unique, equal to the file name
  * @param tier           common, uncommon, rare, epic or legendary
  * @param pools          hat pools (the first one is written as {@code hats-pool:}); default = the id
- * @param worth          the hat's worth (written as {@code hats-worth:})
+ * @param worth          the hat's worth (written as {@code hats-worth:}); null = the tier's default worth
  * @param nameKey        lang key of the English name, which is also the hat's file name in game
  * @param descriptionKey lang key of the one-sentence description
  * @param texture        texture size and palette
@@ -106,11 +106,6 @@ public record HatSpec(
     public List<String> poolsOrDefault()
     {
         return pools == null || pools.isEmpty() ? List.of(id) : pools;
-    }
-
-    public int worthOrDefault()
-    {
-        return worth == null ? 0 : worth;
     }
 
     public List<AccessorySpec> accessoriesOrEmpty()
