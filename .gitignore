@@ -10,3 +10,5 @@ run/
 *.iws
 out/
 .DS_Store
+logs/
+*/logs/

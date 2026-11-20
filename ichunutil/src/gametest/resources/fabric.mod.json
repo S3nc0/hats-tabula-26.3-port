@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "ichunutil_port_gametest",
+  "version": "1.0.0",
+  "name": "iChunUtil (26.3 Port) client gametests",
+  "license": "LGPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ichunport.ichunutil.gametest.GametestServerConfig"
+    ],
+    "fabric-client-gametest": [
+      "ichunport.ichunutil.gametest.BnsClientGameTest",
+      "ichunport.ichunutil.gametest.ConfigEditorClientGameTest",
+      "ichunport.ichunutil.gametest.ConfigSyncClientGameTest"
+    ]
+  },
+  "depends": {
+    "ichunutil_port": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}

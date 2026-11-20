@@ -6,6 +6,17 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    compileOnly 'com.google.errorprone:error_prone_annotations:2.48.0'
+
+    testCompileOnly 'com.google.errorprone:error_prone_annotations:2.48.0'
+    testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
 }
 
 loom {
@@ -18,10 +29,24 @@ loom {
     }
 }
 
+// Client gametests (the in-game BNS check). Loom adds a `gametest` source set and the `runClientGameTest` task.
+// They need a display, so they are run by hand (scripts/client-gametest.sh), not by `check`/CI.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "ichunutil_port_gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
 processResources {
-    inputs.property "version", project.version
+    // Capture at configuration time: reading Task.project during execution is deprecated (fails in Gradle 10).
+    def modVersion = project.version.toString()
+    inputs.property "version", modVersion
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand "version": modVersion
     }
 }
