@@ -1,0 +1,83 @@
+{
+  "id": "chefs_toque",
+  "tier": "common",
+  "nameKey": "hats_port.hat.chefs_toque",
+  "descriptionKey": "hats_port.hat.chefs_toque.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "w": "#F6F6F2",
+      "p": "#D8DCE3",
+      "d": "#B4BCC8"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "ddddddddd",
+          "wwwwwwwww"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["p"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "cylinder",
+      "from": [-4, 1.5, -4],
+      "size": [8, 6, 8],
+      "fill": { "type": "stripes", "colors": ["w", "p"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"] },
+        "down": { "type": "solid", "colors": ["p"] }
+      }
+    },
+    {
+      "name": "puff_base",
+      "from": [-5, 7.5, -5],
+      "size": [10, 3, 10],
+      "fill": { "type": "stripes", "colors": ["w", "p"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"], "outline": "p" },
+        "down": { "type": "solid", "colors": ["p"] }
+      }
+    },
+    {
+      "name": "puff_top",
+      "from": [-4.5, 10.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"], "outline": "p" },
+        "down": { "type": "solid", "colors": ["p"] }
+      }
+    },
+    {
+      "name": "puff_lobe_l",
+      "from": [-5.5, 8, -3],
+      "size": [1, 2, 6],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "left": { "type": "stripes", "colors": ["w", "p"], "direction": "horizontal", "period": 1 },
+        "down": { "type": "solid", "colors": ["p"] }
+      }
+    },
+    {
+      "name": "puff_lobe_r",
+      "from": [4.5, 8, -3],
+      "size": [1, 2, 6],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "right": { "type": "stripes", "colors": ["w", "p"], "direction": "horizontal", "period": 1 },
+        "down": { "type": "solid", "colors": ["p"] }
+      }
+    }
+  ]
+}
