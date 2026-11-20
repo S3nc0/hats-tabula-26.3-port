@@ -1,0 +1,59 @@
+{
+  "id": "pencil_tuck",
+  "tier": "common",
+  "nameKey": "hats_port.hat.pencil_tuck",
+  "descriptionKey": "hats_port.hat.pencil_tuck.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "s": "#455163",
+      "y": "#F2BC2C",
+      "p": "#E87C87"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band",
+      "from": [-4.5, -3, -0.5],
+      "size": [9, 4, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "pencil_body",
+      "pivot": [5.5, -1.2, 0],
+      "from": [-1, -1, -3],
+      "size": [2, 2, 6],
+      "rotation": [-18, -5, 0],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "pencil_tip",
+      "parent": "pencil_body",
+      "from": [-0.5, -0.5, 3],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "pencil_point",
+      "parent": "pencil_body",
+      "from": [-0.5, -0.5, 4],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "pencil_ferrule",
+      "parent": "pencil_body",
+      "from": [-1, -1, -4],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "pencil_eraser",
+      "parent": "pencil_body",
+      "from": [-1, -1, -5],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["p"] }
+    }
+  ]
+}

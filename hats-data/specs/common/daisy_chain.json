@@ -1,0 +1,101 @@
+{
+  "id": "daisy_chain",
+  "tier": "common",
+  "nameKey": "hats_port.hat.daisy_chain",
+  "descriptionKey": "hats_port.hat.daisy_chain.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "g": "#4FA842",
+      "w": "#F7F7F4",
+      "y": "#F2C434"
+    }
+  },
+  "cubes": [
+    {
+      "name": "chain_front",
+      "from": [-4.5, -1.2, 3.6],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wgggwgggw",
+            "ywgwywgwy"
+          ]
+        }
+      }
+    },
+    {
+      "name": "chain_back",
+      "from": [-4.5, -1.2, -4.6],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "wgggwgggw",
+            "ywgwywgwy"
+          ]
+        }
+      }
+    },
+    {
+      "name": "chain_left",
+      "from": [-4.6, -1.2, -4.5],
+      "size": [1, 2, 9],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "ggwgggwgg",
+            "gwywgwywg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "chain_right",
+      "from": [3.6, -1.2, -4.5],
+      "size": [1, 2, 9],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "ggwgggwgg",
+            "gwywgwywg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "daisy_front_r",
+      "pivot": [2.8, 0.3, 4.3],
+      "from": [-1.5, -1.5, -0.5],
+      "size": [3, 3, 1],
+      "rotation": [-12, 12, 0],
+      "fill": { "type": "solid", "colors": ["."] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": [".w.", "wyw", ".w."] },
+        "back": { "type": "pixels", "pixels": [".w.", "wyw", ".w."] }
+      }
+    },
+    {
+      "name": "daisy_side_l",
+      "pivot": [-4.4, 0.3, 3.6],
+      "from": [-1.5, -1.5, -0.5],
+      "size": [3, 3, 1],
+      "rotation": [-10, -45, 0],
+      "fill": { "type": "solid", "colors": ["."] },
+      "faces": {
+        "front": { "type": "pixels", "pixels": [".w.", "wyw", ".w."] },
+        "back": { "type": "pixels", "pixels": [".w.", "wyw", ".w."] }
+      }
+    }
+  ]
+}
