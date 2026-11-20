@@ -3,9 +3,8 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
-import ichunport.ichunutil.client.gui.ui.UiAnim;
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
-import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -14,7 +13,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-
 import java.util.List;
 import java.util.function.IntConsumer;
 
@@ -26,7 +24,6 @@ public class Tabs extends AbstractWidget
 {
     private final List<Component> labels;
     private final IntConsumer onChange;
-    private final UiAnim underline = new UiAnim(0F);
     private int selected;
 
     public Tabs(int x, int y, int width, Component name, List<Component> labels, int selected, IntConsumer onChange)
@@ -35,7 +32,6 @@ public class Tabs extends AbstractWidget
         this.labels = List.copyOf(labels);
         this.onChange = onChange;
         this.selected = Math.max(0, Math.min(labels.size() - 1, selected));
-        this.underline.set(this.selected);
     }
 
     public int selected()
@@ -49,7 +45,6 @@ public class Tabs extends AbstractWidget
         if(i != selected)
         {
             selected = i;
-            underline.target(i);
             onChange.accept(i);
         }
     }
@@ -80,34 +75,36 @@ public class Tabs extends AbstractWidget
         return false;
     }
 
+    /**
+     * Cobble M3 text tabs, drawn like vanilla's create-world tab bar: the widget/tab sprites, white shadowed labels on
+     * the backdrop, the selected tab raised 3px with a white underline under its label. Hover and focus share the
+     * highlighted sprite.
+     */
     @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
     {
-        UiTokens t = UiTheme.tokens();
         int tw = tabW();
-        g.fill(getX(), getBottom() - 1, getRight(), getBottom(), t.border());
         for(int i = 0; i < labels.size(); i++)
         {
             int x = getX() + i * tw;
+            boolean sel = i == selected;
             boolean hover = isHovered() && mouseX >= x && mouseX < x + tw;
-            if(hover && i != selected)
-            {
-                UiDraw.rect(g, x, getY(), tw, getHeight() - 1, UiTokens.RADIUS_CONTROL, t.surfaceHover());
-            }
+            boolean lit = active && (hover || sel && UiDraw.showFocus(isFocused()));
+            UiDraw.stone(g, Cobble.TAB, x, getY(), tw, getHeight(), sel, lit);
             String full = labels.get(i).getString();
             String shown = UiDraw.truncate(UiDraw.font(), full, tw - 2 * UiTokens.XS);
-            int color = i == selected ? t.textPrimary() : t.textSecondary();
-            g.text(UiDraw.font(), shown, x + (tw - UiDraw.font().width(shown)) / 2, getY() + (getHeight() - 9) / 2, color, false);
+            int lw = UiDraw.font().width(shown);
+            int ty = getY() + (getHeight() - 8) / 2 + (sel ? -1 : 1);
+            int color = active ? Cobble.FMT_WHITE : Cobble.BUTTON_LABEL_DISABLED;
+            g.text(UiDraw.font(), shown, x + (tw - lw) / 2, ty, color, true);
+            if(sel)
+            {
+                g.fill(x + (tw - lw) / 2, getBottom() - 3, x + (tw + lw) / 2, getBottom() - 2, color);
+            }
             if(hover && !shown.equals(full))
             {
                 g.setTooltipForNextFrame(UiDraw.font(), labels.get(i), mouseX, mouseY);
             }
-        }
-        int ux = getX() + Math.round(underline.get() * tw) + UiTokens.XS;
-        g.fill(ux, getBottom() - 2, ux + tw - 2 * UiTokens.XS, getBottom(), t.accent());
-        if(UiDraw.showFocus(isFocused()))
-        {
-            UiDraw.focusRing(g, getX() + selected * tw, getY(), tw, getHeight(), UiTokens.RADIUS_CONTROL);
         }
     }
 

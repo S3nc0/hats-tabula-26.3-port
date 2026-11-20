@@ -3,21 +3,22 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
-import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.cursor.CursorTypes;
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiAnim;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
 import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -33,7 +34,7 @@ import java.util.function.Function;
  */
 public class VirtualGrid<T> extends AbstractWidget
 {
-    public static final int SCROLLBAR_W = 4;
+    public static final int SCROLLBAR_W = 6; // vanilla AbstractScrollArea.SCROLLBAR_WIDTH
 
     @FunctionalInterface
     public interface CellRenderer<T>
@@ -392,9 +393,9 @@ public class VirtualGrid<T> extends AbstractWidget
             int bx = getRight() - SCROLLBAR_W;
             int barH = barHeight();
             int by = getY() + Math.round((getHeight() - barH) * (s / maxScroll()));
-            UiDraw.rect(g, bx, getY(), SCROLLBAR_W, getHeight(), UiTokens.RADIUS_CONTROL, t.surface());
-            boolean overBar = mouseX >= bx - 2 && mouseX < getRight() && mouseY >= getY() && mouseY < getBottom();
-            UiDraw.rect(g, bx, by, SCROLLBAR_W, barH, UiTokens.RADIUS_CONTROL, overBar || draggingBar ? t.textMuted() : t.border());
+            // vanilla's scroller sprites (AbstractScrollArea), so packs restyle them
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, Cobble.SCROLLER_BACKGROUND, bx, getY(), SCROLLBAR_W, getHeight());
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, Cobble.SCROLLER, bx, by, SCROLLBAR_W, barH);
         }
         if(hovered >= 0)
         {
