@@ -123,3 +123,17 @@ This document records build system mechanics and verified 26.3 / Fabric API symb
 | `CommandSourceStack` | `public class CommandSourceStack implements SharedSuggestionProvider, ExecutionCommandSource<CommandSourceStack>` | `minecraft-common-...-sources.jar!net/minecraft/commands/CommandSourceStack.java` | 2026-11-20 |
 | `Minecraft.execute` (`BlockableEventLoop.execute`) | `public void execute(final Runnable command)` (inherited by `public class Minecraft extends ReentrantBlockableEventLoop<Runnable>`) | `minecraft-common-...-sources.jar!net/minecraft/util/thread/BlockableEventLoop.java` & `minecraft-clientOnly-...-sources.jar!net/minecraft/client/Minecraft.java` | 2026-11-20 |
 
+## Commands & Suggestions (verified 2026-11-20 against decompiled 26.3 + Fabric sources)
+
+| Symbol | Exact Signature | Source File Verified In | Date |
+|---|---|---|---|
+| `Commands.LEVEL_GAMEMASTERS` | `public static final PermissionCheck LEVEL_GAMEMASTERS = new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)` (`PermissionLevel.GAMEMASTERS` id = 2) | `net/minecraft/commands/Commands.java:167`, `Permissions.java`, `PermissionLevel.java` | 2026-11-20 |
+| `Commands.hasPermission` | `public static <T extends PermissionSetSupplier> PermissionProviderCheck<T> hasPermission(final PermissionCheck permission)` | `net/minecraft/commands/Commands.java:543` | 2026-11-20 |
+| `Commands.literal` / `argument` / `getDispatcher` | `static LiteralArgumentBuilder<CommandSourceStack> literal(String)`, `static <T> RequiredArgumentBuilder<CommandSourceStack, T> argument(String, ArgumentType<T>)`, `CommandDispatcher<CommandSourceStack> getDispatcher()` | `net/minecraft/commands/Commands.java:443,447,462` | 2026-11-20 |
+| `CommandSourceStack.sendSuccess` / `sendFailure` / `getServer` | `void sendSuccess(Supplier<Component>, boolean)`, `void sendFailure(Component)`, `MinecraftServer getServer()` | `net/minecraft/commands/CommandSourceStack.java:431,474,505` | 2026-11-20 |
+| `EntityArgument` | `static EntityArgument entity()`, `static Entity getEntity(CommandContext<CommandSourceStack>, String)`, `static EntityArgument entities()`, `static Collection<? extends Entity> getEntities(...)`, `static EntityArgument player()`, `static ServerPlayer getPlayer(...)` | `net/minecraft/commands/arguments/EntityArgument.java:46-80` | 2026-11-20 |
+| `SharedSuggestionProvider.suggest` | `static CompletableFuture<Suggestions> suggest(Iterable<String> values, SuggestionsBuilder builder)` | `net/minecraft/commands/SharedSuggestionProvider.java:240` | 2026-11-20 |
+| `Component.literal` / `translatable` / `translatableEscape` | `static MutableComponent literal(String)`, `static MutableComponent translatable(String, Object...)`, `static MutableComponent translatableEscape(String, Object...)` | `net/minecraft/network/chat/Component.java:135-147` | 2026-11-20 |
+| `MinecraftServer.getCommands` | `public Commands getCommands()` (`MinecraftServer` inherits `BlockableEventLoop.execute(Runnable)`) | `net/minecraft/server/MinecraftServer.java:1665` | 2026-11-20 |
+| `TestServerContext.runCommand` | `void runCommand(String command)` | `fabric-client-gametest-api-v1/.../TestServerContext.java` | 2026-11-20 |
+
