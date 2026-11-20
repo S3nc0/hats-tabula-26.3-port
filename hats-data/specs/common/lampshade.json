@@ -1,0 +1,105 @@
+{
+  "id": "lampshade",
+  "tier": "common",
+  "nameKey": "hats_port.hat.lampshade",
+  "descriptionKey": "hats_port.hat.lampshade.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "c": "#F5E8C7",
+      "t": "#C9A773",
+      "g": "#8F3D38"
+    }
+  },
+  "cubes": [
+    {
+      "name": "shade_lower",
+      "from": [-5, 0, -5],
+      "size": [10, 3, 10],
+      "fill": { "type": "stripes", "colors": ["c", "t"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ctctctctct",
+            "ctctctctct",
+            "gggggggggg"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "ctctctctct",
+            "ctctctctct",
+            "gggggggggg"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "ctctctctct",
+            "ctctctctct",
+            "gggggggggg"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "ctctctctct",
+            "ctctctctct",
+            "gggggggggg"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["c"], "outline": "g" }
+      }
+    },
+    {
+      "name": "shade_mid",
+      "from": [-4, 3, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "stripes", "colors": ["c", "t"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "shade_upper",
+      "from": [-3, 6, -3],
+      "size": [6, 2, 6],
+      "fill": { "type": "stripes", "colors": ["c", "t"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "up": { "type": "solid", "colors": ["t"], "outline": "g" }
+      }
+    },
+    {
+      "name": "lamp_finial",
+      "from": [-0.5, 8, -0.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "pull_chain",
+      "from": [4.1, -3.5, 2],
+      "size": [1, 4, 1],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "t",
+            "t",
+            "t",
+            "g"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "t",
+            "t",
+            "t",
+            "g"
+          ]
+        }
+      }
+    }
+  ]
+}
