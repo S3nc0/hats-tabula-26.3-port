@@ -1,0 +1,178 @@
+{
+  "id": "pinwheel_cap",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.pinwheel_cap",
+  "descriptionKey": "hats_port.hat.pinwheel_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "b": "#3A7CA5",
+      "w": "#F7F4EA",
+      "r": "#E85D4A",
+      "y": "#F4C44E"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cap_base",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bbbbbbbbb",
+            "bwwwwwwwb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cap_crown",
+      "from": [-3.5, 2, -3.5],
+      "size": [7, 2, 7],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": {
+          "type": "solid",
+          "colors": ["b"],
+          "outline": "w"
+        }
+      }
+    },
+    {
+      "name": "cap_bill",
+      "pivot": [0, 0, 4.5],
+      "from": [-4, 0, 0],
+      "size": [8, 1, 3],
+      "rotation": [10, 0, 0],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["w"] },
+        "up": { "type": "solid", "colors": ["r"], "outline": "w" }
+      }
+    },
+    {
+      "name": "pinwheel_stick",
+      "pivot": [1.5, 4, 1],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 5, 1],
+      "rotation": [10, 0, -14],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "pinwheel_hub",
+      "parent": "pinwheel_stick",
+      "pivot": [0, 5, 0.8],
+      "from": [-0.5, -0.5, -0.5],
+      "size": [1, 1, 2],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "blade_up",
+      "parent": "pinwheel_hub",
+      "pivot": [0, 0, 0.5],
+      "from": [-0.5, 0.5, -0.5],
+      "size": [2, 3, 1],
+      "rotation": [0, 0, 12],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rr",
+            "rw",
+            "rr"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "rr",
+            "wr",
+            "rr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "blade_right",
+      "parent": "pinwheel_hub",
+      "pivot": [0, 0, 0.5],
+      "from": [0.5, -1.5, -0.5],
+      "size": [3, 2, 1],
+      "rotation": [0, 0, 12],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "yyy",
+            "ywy"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "yyy",
+            "ywy"
+          ]
+        }
+      }
+    },
+    {
+      "name": "blade_down",
+      "parent": "pinwheel_hub",
+      "pivot": [0, 0, 0.5],
+      "from": [-1.5, -3.5, -0.5],
+      "size": [2, 3, 1],
+      "rotation": [0, 0, 12],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rr",
+            "wr",
+            "rr"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "rr",
+            "rw",
+            "rr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "blade_left",
+      "parent": "pinwheel_hub",
+      "pivot": [0, 0, 0.5],
+      "from": [-3.5, -0.5, -0.5],
+      "size": [3, 2, 1],
+      "rotation": [0, 0, 12],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ywy",
+            "yyy"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "ywy",
+            "yyy"
+          ]
+        }
+      }
+    }
+  ]
+}
