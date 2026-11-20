@@ -1,0 +1,12 @@
+{
+  "tabula.gui.title": "Tabula",
+  "tabula.gui.window.viewport": "Viewport",
+  "tabula.gui.window.toolbar": "Toolbar",
+  "tabula.gui.button.addPart": "Add part",
+  "tabula.gui.button.addBox": "Add box",
+  "tabula.gui.button.duplicate": "Duplicate",
+  "tabula.gui.button.delete": "Delete",
+  "tabula.gui.button.undo": "Undo",
+  "tabula.gui.button.redo": "Redo",
+  "tabula.gui.button.ghost": "Ghost"
+}
