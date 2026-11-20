@@ -8,7 +8,8 @@
   "entrypoints": {
     "fabric-client-gametest": [
       "ichunport.hats.gametest.HatsClientGameTest",
-      "ichunport.hats.gametest.CommandsClientGameTest"
+      "ichunport.hats.gametest.CommandsClientGameTest",
+      "ichunport.hats.gametest.HeadInfoClientGameTest"
     ]
   },
   "depends": {
