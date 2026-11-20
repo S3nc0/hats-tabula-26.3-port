@@ -10,26 +10,39 @@
 package ichunport.tabula.client.gui;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import ichunport.tabula.client.editor.EditorSession;
-import ichunport.tabula.client.gui.window.WindowBoxInfo;
-import ichunport.tabula.client.gui.window.WindowModelTree;
-import ichunport.tabula.client.gui.window.WindowPartInfo;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
 import ichunport.ichunutil.client.gui.bns.window.Window;
+import ichunport.ichunutil.client.gui.bns.window.WindowDock;
 import ichunport.ichunutil.client.gui.bns.window.WindowGeneric;
+import ichunport.ichunutil.client.gui.bns.window.WindowGreyout;
 import ichunport.ichunutil.client.gui.bns.window.view.View;
 import ichunport.ichunutil.client.gui.bns.window.view.element.ElementButton;
+import ichunport.ichunutil.client.gui.bns.window.view.impl.ViewConfirmation;
+import ichunport.ichunutil.client.gui.bns.window.view.impl.ViewPopup;
+import ichunport.ichunutil.client.gui.bns.window.view.impl.ViewYesNoCancel;
+import ichunport.tabula.client.editor.EditorSession;
+import ichunport.tabula.client.editor.TabulaPaths;
+import ichunport.tabula.client.gui.window.WindowBoxInfo;
+import ichunport.tabula.client.gui.window.WindowFileBrowser;
+import ichunport.tabula.client.gui.window.WindowModelTree;
+import ichunport.tabula.client.gui.window.WindowNamePrompt;
+import ichunport.tabula.client.gui.window.WindowPartInfo;
+import ichunport.tabula.client.gui.window.WindowProjectProps;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputQuirks;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -211,6 +224,10 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
         {
             return true;
         }
+        if(hasModalWindow())
+        {
+            return false;
+        }
         boolean ctrl = event.hasControlDownWithQuirk() || shortcutModifierDown();
         boolean shift = event.hasShiftDown() || minecraft.hasShiftDown();
         int key = event.shortcutKey();
@@ -229,6 +246,18 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
         if(ctrl && (key == 'y' || key == 'Y'))
         {
             session.redo();
+            return true;
+        }
+        if(ctrl && (key == 's' || key == 'S'))
+        {
+            if(shift)
+            {
+                onSaveAs();
+            }
+            else
+            {
+                onSave();
+            }
             return true;
         }
         if(ctrl && (key == 'd' || key == 'D'))
@@ -263,8 +292,199 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
     @Override
     public void onClose()
     {
+        Window<WorkspaceTabula, ?> modal = topModalWindow();
+        if(modal != null)
+        {
+            closeModalWindow(modal);
+            return;
+        }
+        if(session.isDirty())
+        {
+            promptUnsavedChanges(this::forceClose);
+            return;
+        }
+        forceClose();
+    }
+
+    public void forceClose()
+    {
         viewport().close();
         super.onClose();
+    }
+
+    @Nullable
+    public Window<WorkspaceTabula, ?> topModalWindow()
+    {
+        for(Window<WorkspaceTabula, ?> window : windows)
+        {
+            if(!(window instanceof WindowDock) && !(window instanceof WindowGreyout))
+            {
+                return window;
+            }
+        }
+        return null;
+    }
+
+    public boolean hasModalWindow()
+    {
+        return topModalWindow() != null;
+    }
+
+    public void closeModalWindow(Window<WorkspaceTabula, ?> modal)
+    {
+        removeWindow(modal);
+        for(int i = windows.size() - 1; i >= 0; i--)
+        {
+            Window<WorkspaceTabula, ?> w = windows.get(i);
+            if(w instanceof WindowGreyout<?> greyout && greyout.attachedWindow == modal)
+            {
+                removeWindow(w);
+            }
+        }
+        setFocused(null);
+    }
+
+    public void confirmDiscardThen(Runnable action)
+    {
+        session.endMerge();
+        if(!session.isDirty())
+        {
+            action.run();
+            return;
+        }
+        promptUnsavedChanges(action);
+    }
+
+    private void promptUnsavedChanges(Runnable afterSaveOrDiscard)
+    {
+        ViewYesNoCancel.popup(this, 270, 124, "tabula.gui.popup.unsavedTitle", I18n.get("tabula.gui.popup.unsavedBody"),
+                w -> w.saveCurrentOrPrompt(afterSaveOrDiscard),
+                w -> afterSaveOrDiscard.run(),
+                null);
+    }
+
+    public void onNewProject()
+    {
+        confirmDiscardThen(() -> WindowProjectProps.open(this, false));
+    }
+
+    public void onEditProject()
+    {
+        session.endMerge();
+        WindowProjectProps.open(this, true);
+    }
+
+    public void onOpenProject()
+    {
+        confirmDiscardThen(() -> WindowFileBrowser.open(
+                this,
+                "tabula.gui.window.openProject",
+                TabulaPaths.projectsDir(),
+                ".tbl",
+                "tabula/projects/",
+                "tabula.gui.button.open",
+                null,
+                false,
+                (file, flag) -> openProjectFile(file)
+        ));
+    }
+
+    public void openProjectFile(Path file)
+    {
+        try
+        {
+            EditorSession loaded = EditorSession.open(file);
+            setSession(loaded);
+        }
+        catch(IOException e)
+        {
+            String msg = e.getMessage() != null && !e.getMessage().isBlank() ? e.getMessage() : e.getClass().getSimpleName();
+            ViewPopup.popup(this, 280, 130, "tabula.gui.popup.openFailed", null, msg);
+        }
+    }
+
+    public void onSave()
+    {
+        saveCurrentOrPrompt(null);
+    }
+
+    public void saveCurrentOrPrompt(@Nullable Runnable afterSave)
+    {
+        session.endMerge();
+        Path currentFile = session.file();
+        if(currentFile != null)
+        {
+            saveToPath(currentFile, afterSave);
+        }
+        else
+        {
+            promptSaveAs(afterSave);
+        }
+    }
+
+    public void onSaveAs()
+    {
+        session.endMerge();
+        promptSaveAs(null);
+    }
+
+    private void promptSaveAs(@Nullable Runnable afterSave)
+    {
+        Path existing = session.file();
+        String suggested = existing != null
+                ? TabulaPaths.stripExtension(existing.getFileName().toString(), ".tbl")
+                : TabulaPaths.sanitizeSuggestedName(session.project().name(), "model");
+        WindowNamePrompt.open(
+                this,
+                "tabula.gui.window.saveAs",
+                "tabula.gui.prompt.saveAs",
+                suggested,
+                "tabula.gui.button.save",
+                rawName -> {
+                    Path target = TabulaPaths.projectsDir().resolve(TabulaPaths.ensureExtension(rawName, ".tbl"));
+                    if(Files.exists(target))
+                    {
+                        ViewConfirmation.popup(this, 270, 124, "tabula.gui.popup.overwriteTitle",
+                                I18n.get("tabula.gui.popup.overwriteBody", target.getFileName().toString()),
+                                w -> w.saveToPath(target, afterSave),
+                                null);
+                    }
+                    else
+                    {
+                        saveToPath(target, afterSave);
+                    }
+                }
+        );
+    }
+
+    private void saveToPath(Path target, @Nullable Runnable afterSave)
+    {
+        try
+        {
+            Files.createDirectories(target.getParent());
+            session.save(target);
+            if(afterSave != null)
+            {
+                afterSave.run();
+            }
+        }
+        catch(IOException e)
+        {
+            String msg = e.getMessage() != null && !e.getMessage().isBlank() ? e.getMessage() : e.getClass().getSimpleName();
+            ViewPopup.popup(this, 280, 130, "tabula.gui.popup.saveFailed", null, msg);
+        }
+    }
+
+    public void onNewHat()
+    {
+        // Implemented in TAB-11 step.
+        ViewPopup.popup(this, 260, 120, "tabula.gui.popup.error", null, "Hat template loading not wired yet.");
+    }
+
+    public void onExportToHats()
+    {
+        // Implemented in TAB-11 step.
+        ViewPopup.popup(this, 260, 120, "tabula.gui.popup.error", null, "Hats export not wired yet.");
     }
 
     // ---- views -------------------------------------------------------------------------------------------------------
@@ -297,6 +517,14 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
 
     public static class ViewToolbar extends View<WindowGeneric<WorkspaceTabula, ViewToolbar>>
     {
+        public static final String ID_NEW = "tabula_new";
+        public static final String ID_NEW_HAT = "tabula_new_hat";
+        public static final String ID_OPEN = "tabula_open";
+        public static final String ID_SAVE = "tabula_save";
+        public static final String ID_SAVE_AS = "tabula_save_as";
+        public static final String ID_EDIT_PROJECT = "tabula_edit_project";
+        public static final String ID_EXPORT_HATS = "tabula_export_hats";
+
         public static final String ID_ADD_PART = "tabula_add_part";
         public static final String ID_ADD_BOX = "tabula_add_box";
         public static final String ID_DUPLICATE = "tabula_duplicate";
@@ -310,22 +538,34 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
         {
             super(parent, "tabula.gui.window.toolbar");
             WorkspaceTabula workspace = parent.parent;
-            ElementButton last = null;
-            last = button(last, ID_ADD_PART, "tabula.gui.button.addPart", () -> workspace.session().addPart());
-            last = button(last, ID_ADD_BOX, "tabula.gui.button.addBox", () -> workspace.session().addBox());
-            last = button(last, ID_DUPLICATE, "tabula.gui.button.duplicate", () -> workspace.session().duplicateSelected());
-            last = button(last, ID_DELETE, "tabula.gui.button.delete", () -> workspace.session().deleteSelected());
-            last = button(last, ID_UNDO, "tabula.gui.button.undo", () -> workspace.session().undo());
-            last = button(last, ID_REDO, "tabula.gui.button.redo", () -> workspace.session().redo());
-            button(last, ID_GHOST, "tabula.gui.button.ghost", () -> workspace.viewport().showGhost = !workspace.viewport().showGhost);
+
+            // Row 1: File / Project / Export actions
+            ElementButton row1 = null;
+            row1 = button(row1, 2, 36, ID_NEW, "tabula.gui.button.new", workspace::onNewProject);
+            row1 = button(row1, 2, 52, ID_NEW_HAT, "tabula.gui.button.newHat", workspace::onNewHat);
+            row1 = button(row1, 2, 40, ID_OPEN, "tabula.gui.button.open", workspace::onOpenProject);
+            row1 = button(row1, 2, 40, ID_SAVE, "tabula.gui.button.save", workspace::onSave);
+            row1 = button(row1, 2, 52, ID_SAVE_AS, "tabula.gui.button.saveAs", workspace::onSaveAs);
+            row1 = button(row1, 2, 52, ID_EDIT_PROJECT, "tabula.gui.button.project", workspace::onEditProject);
+            button(row1, 2, 74, ID_EXPORT_HATS, "tabula.gui.button.exportHats", workspace::onExportToHats);
+
+            // Row 2: Model edit & viewport actions
+            ElementButton row2 = null;
+            row2 = button(row2, 18, 56, ID_ADD_PART, "tabula.gui.button.addPart", () -> workspace.session().addPart());
+            row2 = button(row2, 18, 52, ID_ADD_BOX, "tabula.gui.button.addBox", () -> workspace.session().addBox());
+            row2 = button(row2, 18, 60, ID_DUPLICATE, "tabula.gui.button.duplicate", () -> workspace.session().duplicateSelected());
+            row2 = button(row2, 18, 46, ID_DELETE, "tabula.gui.button.delete", () -> workspace.session().deleteSelected());
+            row2 = button(row2, 18, 40, ID_UNDO, "tabula.gui.button.undo", () -> workspace.session().undo());
+            row2 = button(row2, 18, 40, ID_REDO, "tabula.gui.button.redo", () -> workspace.session().redo());
+            button(row2, 18, 44, ID_GHOST, "tabula.gui.button.ghost", () -> workspace.viewport().showGhost = !workspace.viewport().showGhost);
         }
 
-        private ElementButton button(@Nullable ElementButton after, String id, String key, Runnable action)
+        private ElementButton button(@Nullable ElementButton after, int top, int width, String id, String key, Runnable action)
         {
             ElementButton button = new ElementButton(this, key, (btn, mouseX, mouseY) -> action.run());
             button.setId(id);
-            button.setSize(60, 16);
-            Constraint constraint = new Constraint(button).top(this, Constraint.Property.Type.TOP, 2);
+            button.setSize(width, 14);
+            Constraint constraint = new Constraint(button).top(this, Constraint.Property.Type.TOP, top);
             constraint = after == null ? constraint.left(this, Constraint.Property.Type.LEFT, 2) : constraint.left(after, Constraint.Property.Type.RIGHT, 2);
             button.setConstraint(constraint);
             elements.add(button);
@@ -335,7 +575,9 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
         @Override
         public void setWindowGenericProperties(WindowGeneric<?, ?> window)
         {
-            window.size(400, 32);
+            window.size(420, 36);
+            window.disableTitle();
+            window.setBorderSize(() -> 1);
             window.disableUndocking();
             window.disableDrag();
             window.disableBringToFront();
