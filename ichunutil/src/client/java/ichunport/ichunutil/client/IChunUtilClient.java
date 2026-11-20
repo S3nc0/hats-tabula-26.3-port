@@ -10,8 +10,6 @@ import net.fabricmc.api.ClientModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.nio.charset.StandardCharsets;
-
 public class IChunUtilClient implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger("ichunutil_port");
 
@@ -25,6 +23,6 @@ public class IChunUtilClient implements ClientModInitializer {
         configClient = ConfigHandler.registerConfig(new ConfigClient());
         // SERVER-config sync (was PacketConfig). receiveServerConfig ignores file names that are not registered SERVER configs.
         ClientNetworking.registerReceiver(ConfigSyncPayload.TYPE, (payload, player) ->
-                ConfigHandler.receiveServerConfig(payload.fileName(), new String(payload.toml(), StandardCharsets.UTF_8)));
+                ConfigHandler.receiveServerConfig(payload.fileName(), payload.toml()));
     }
 }

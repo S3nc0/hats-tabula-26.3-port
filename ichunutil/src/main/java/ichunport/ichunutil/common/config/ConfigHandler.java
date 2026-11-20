@@ -323,7 +323,7 @@ public final class ConfigHandler
         // Keep config files in configDir accessible; nothing to tear down on dedicated/integrated stop.
     }
 
-    public static void receiveServerConfig(String fileName, String tomlString)
+    public static void receiveServerConfig(String fileName, byte[] toml)
     {
         ArrayList<ConfigBase> configBases = REGISTERED_CONFIGS.get(ConfigBase.Type.SERVER);
         if(configBases != null)
@@ -332,7 +332,7 @@ public final class ConfigHandler
             {
                 if(configBase.getFileName().equals(fileName))
                 {
-                    configBase.applySynced(tomlString.getBytes(StandardCharsets.UTF_8));
+                    configBase.applySynced(toml);
                 }
             }
         }
