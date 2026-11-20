@@ -1,0 +1,172 @@
+{
+  "id": "bubble_wand_hat",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.bubble_wand_hat",
+  "descriptionKey": "hats_port.hat.bubble_wand_hat.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "b": "#3C8AD6",
+      "y": "#F5C542",
+      "p": "#E866A6",
+      "i": "#AEEBF5D0",
+      "l": "#F5B8E8D0",
+      "w": "#FFFFFF"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cap_band",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "cap_bill",
+      "from": [-4, 0, 4.5],
+      "size": [8, 1, 3],
+      "fill": { "type": "solid", "colors": ["y"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["y"], "outline": "b" }
+      }
+    },
+    {
+      "name": "cap_dome_low",
+      "from": [-4, 1, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bbbbbbbb",
+            "pppppppp",
+            "bbbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cap_dome_top",
+      "from": [-3, 4, -3],
+      "size": [6, 1, 6],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "cap_button",
+      "from": [-1, 5, -1],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["p"] }
+    },
+    {
+      "name": "wand_clip",
+      "from": [3.5, 1.5, 1],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "wand_stem",
+      "pivot": [4.5, 2, 2],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 5, 1],
+      "rotation": [12, 0, -18],
+      "fill": { "type": "solid", "colors": ["y"] }
+    },
+    {
+      "name": "wand_loop_base",
+      "parent": "wand_stem",
+      "pivot": [0, 5, 0],
+      "from": [-1.5, 0, -0.5],
+      "size": [3, 1, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["p"] }
+    },
+    {
+      "name": "wand_loop_left",
+      "parent": "wand_stem",
+      "pivot": [0, 5, 0],
+      "from": [-1.5, 1, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["p"] }
+    },
+    {
+      "name": "wand_loop_right",
+      "parent": "wand_stem",
+      "pivot": [0, 5, 0],
+      "from": [0.5, 1, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["p"] }
+    },
+    {
+      "name": "wand_loop_top",
+      "parent": "wand_stem",
+      "pivot": [0, 5, 0],
+      "from": [-1.5, 3, -0.5],
+      "size": [3, 1, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["p"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "soap_bubbles",
+      "nameKey": "hats_port.hat.soap_bubbles",
+      "cubes": [
+        {
+          "name": "bubble_small_low",
+          "from": [6.5, 8.5, 2.5],
+          "size": [2, 2, 2],
+          "fill": {
+            "type": "pixels",
+            "pixels": [
+              "wi",
+              "il"
+            ]
+          }
+        },
+        {
+          "name": "bubble_mid",
+          "from": [3.5, 11, 2],
+          "size": [3, 3, 3],
+          "fill": {
+            "type": "pixels",
+            "pixels": [
+              "wii",
+              "i.l",
+              "ill"
+            ]
+          }
+        },
+        {
+          "name": "bubble_big",
+          "from": [6, 13.5, -1],
+          "size": [4, 4, 4],
+          "fill": {
+            "type": "pixels",
+            "pixels": [
+              "iwii",
+              "i..l",
+              "i..l",
+              "illi"
+            ]
+          }
+        },
+        {
+          "name": "bubble_top_tiny",
+          "from": [2, 16, 0.5],
+          "size": [2, 2, 2],
+          "fill": {
+            "type": "pixels",
+            "pixels": [
+              "wi",
+              "li"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
