@@ -11,6 +11,7 @@ import ichunport.ichunutil.client.gui.bns.BnsSettings;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
 import ichunport.ichunutil.client.gui.bns.window.view.element.ElementDropdownContextMenu;
 import ichunport.ichunutil.client.gui.bns.window.view.element.ElementList;
+import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.common.config.ConfigBase;
 import ichunport.ichunutil.common.config.annotations.CategoryDivider;
 import ichunport.ichunutil.common.config.annotations.Prop;
@@ -49,6 +50,13 @@ public class ConfigClient extends ConfigBase
 
     @Prop(guiElementOverride = "iChunUtil:bnsTheme")
     public String bnsTheme = "default";
+
+    @CategoryDivider(name = "ui")
+    @Prop
+    public String uiTheme = UiTheme.DEFAULT;
+
+    @Prop
+    public boolean uiAnimations = true;
 
     @Override
     public boolean addToSubfolder()
@@ -128,6 +136,7 @@ public class ConfigClient extends ConfigBase
     {
         applyToBns();
         ResourceHelper.loadTheme(bnsTheme);
+        applyToUi();
     }
 
     @Override
@@ -138,6 +147,14 @@ public class ConfigClient extends ConfigBase
         {
             ResourceHelper.loadTheme(String.valueOf(newObj));
         }
+        applyToUi();
+    }
+
+    /** The modern UI kit (ADR-010) reads its theme and the animation switch from UiTheme. */
+    private void applyToUi()
+    {
+        UiTheme.select(uiTheme);
+        UiTheme.setAnimations(uiAnimations);
     }
 
     private void applyToBns()
