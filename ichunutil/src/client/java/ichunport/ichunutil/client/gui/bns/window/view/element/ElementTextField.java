@@ -154,6 +154,12 @@ public class ElementTextField extends Element<Fragment<?>>
     public void init()
     {
         super.init();
+        // Port: init() can run again (resize, list repopulation). Release text input held by the old EditBox first,
+        // or TextInputManager keeps an orphaned owner and SDL3 text input stays on.
+        if(widget != null && widget.isFocused())
+        {
+            widget.setFocused(false);
+        }
         widget = new FilteredEditBox(getFontRenderer(), getLeft(), getTop(), width, height, Component.literal("Text Field"));
         widget.setMaxLength(maxStringLength);
         widget.setValue(defaultText);
@@ -290,6 +296,17 @@ public class ElementTextField extends Element<Fragment<?>>
         super.unfocus(guiReplacing);
         widget.setFocused(false);
         setFocused(null);
+    }
+
+    @Override
+    public void onClose()
+    {
+        super.onClose();
+        // Port: a window can be removed while this field is focused; release SDL3 text input.
+        if(widget != null && widget.isFocused())
+        {
+            widget.setFocused(false);
+        }
     }
 
     @Override

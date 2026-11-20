@@ -235,6 +235,13 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
     @Override
     public void unfocus(@Nullable GuiEventListener guiReplacing)
     {
+        // The original kept the focused item when the list lost focus (it is the visible selection), and stopped the
+        // unfocus there. Port: still keep the item, but unfocus whatever is focused inside it, so a text field in a
+        // row releases SDL3 text input (EditBox.setFocused(false)) when focus moves outside the list or the screen closes.
+        if(getFocused() instanceof Item<?> item && item.getFocused() != null)
+        {
+            item.setFocused(null);
+        }
     }
 
     @Override
