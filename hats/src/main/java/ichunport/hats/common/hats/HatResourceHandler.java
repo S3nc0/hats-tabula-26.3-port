@@ -34,6 +34,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
@@ -58,6 +59,18 @@ public final class HatResourceHandler
         return t;
     });
     private static volatile CompletableFuture<Snapshot> pending = CompletableFuture.completedFuture(Snapshot.EMPTY);
+
+    /** The extra bundled hats (HAT_PLAN.md): extracted into {@code <hats dir>/extra}, loaded only when enabled. */
+    public static final String EXTRA_DIR = "extra";
+    private static final String EXTRA_ZIP = "/hats_extra.zip";
+    private static final String EXTRA_MARKER = "extra.extracted";
+    private static volatile BooleanSupplier extraHatsEnabled = () -> true;
+
+    /** Set by the mod from the server config ({@code bundledExtraHats}); read on every (re)load. */
+    public static void setExtraHatsEnabled(BooleanSupplier enabled)
+    {
+        extraHatsEnabled = enabled;
+    }
 
     private HatResourceHandler() {}
 
@@ -101,8 +114,8 @@ public final class HatResourceHandler
     }
 
     /**
-     * Re-extracts missing files from the bundled {@code hats.zip} without overwriting existing files, then reloads
-     * the hat snapshot on the loader executor. Returns the number of extracted files, or {@code -1} on failure.
+     * Re-extracts missing files from the bundled {@code hats.zip} and {@code hats_extra.zip} without overwriting existing
+     * files, then reloads the hat snapshot on the loader executor. Returns the number of extracted files, or {@code -1} on failure.
      */
     public static synchronized CompletableFuture<Integer> reextract()
     {
@@ -128,6 +141,14 @@ public final class HatResourceHandler
                             Files.writeString(marker, "");
                         }
                         LOGGER.info("Reextracted {} Hat files.", extracted);
+                    }
+                }
+                if(extracted >= 0)
+                {
+                    int extra = extractExtra(dir, true);
+                    if(extra > 0)
+                    {
+                        extracted += extra;
                     }
                 }
             }
@@ -156,13 +177,17 @@ public final class HatResourceHandler
             Path dir = getHatsDir();
             Files.createDirectories(dir);
             extractBundledHatsOnce(dir);
+            extractExtra(dir, false);
+            boolean extraEnabled = extraHatsEnabled.getAsBoolean();
+            Path extraDir = dir.resolve(EXTRA_DIR);
 
             List<HatInfo> bases = new ArrayList<>();
             List<HatInfo> accessories = new ArrayList<>();
             int[] files = new int[1];
             try(Stream<Path> walk = Files.walk(dir))
             {
-                walk.filter(p -> Files.isRegularFile(p) && p.getFileName().toString().endsWith(".tbl")).sorted().forEach(p -> {
+                walk.filter(p -> Files.isRegularFile(p) && p.getFileName().toString().endsWith(".tbl"))
+                        .filter(p -> extraEnabled || !p.startsWith(extraDir)).sorted().forEach(p -> {
                     HatInfo info = readHat(p);
                     if(info != null)
                     {
@@ -301,6 +326,41 @@ public final class HatResourceHandler
             return;
         }
         Files.writeString(marker, "");
+    }
+
+    /**
+     * Extracts the bundled extra hats into {@code <dir>/extra}. The marker holds the zip's SHA-1, so a new mod version
+     * with more extra hats extracts the missing files; existing files are never overwritten. {@code force} extracts
+     * missing files even when the marker matches (used by /hats reextract). Returns the number of files written, 0 when
+     * nothing was needed, or -1 on failure (logged).
+     */
+    static int extractExtra(Path dir, boolean force)
+    {
+        try(InputStream in = HatResourceHandler.class.getResourceAsStream(EXTRA_ZIP))
+        {
+            if(in == null)
+            {
+                return 0; //a build without the extra hats
+            }
+            byte[] zip = in.readAllBytes();
+            String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(zip));
+            Path marker = dir.resolve(EXTRA_MARKER);
+            if(!force && Files.exists(marker) && Files.readString(marker).trim().equals(hash))
+            {
+                return 0;
+            }
+            Path target = dir.resolve(EXTRA_DIR);
+            Files.createDirectories(target);
+            int count = extract(target, new ByteArrayInputStream(zip));
+            Files.writeString(marker, hash);
+            LOGGER.info("Extracted {} extra Hat files.", count);
+            return count;
+        }
+        catch(IOException | NoSuchAlgorithmException | RuntimeException e)
+        {
+            LOGGER.error("Error extracting {} into {}", EXTRA_ZIP, dir.resolve(EXTRA_DIR), e);
+            return -1;
+        }
     }
 
     static int extract(Path dir, InputStream in) throws IOException
