@@ -1,0 +1,404 @@
+{
+  "id": "castle_in_the_clouds",
+  "tier": "legendary",
+  "nameKey": "hats_port.hat.castle_in_the_clouds",
+  "descriptionKey": "hats_port.hat.castle_in_the_clouds.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "w": "#F5F7FA",
+      "c": "#C7D5E8",
+      "s": "#A8ADB5",
+      "d": "#6A707A",
+      "b": "#3C64A8",
+      "r": "#D43B3B",
+      "o": "#8C5D34",
+      "g": "#F0C446"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cloud_core",
+      "from": [-6.5, 0, -6.5],
+      "size": [13, 3, 13],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "cloud_puff_fl",
+      "from": [-7.5, 0.5, 2],
+      "size": [4, 2, 5],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "cloud_puff_fr",
+      "from": [3.5, 0.5, 2.5],
+      "size": [4, 2, 4],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "cloud_puff_l",
+      "from": [-8, 1, -3.5],
+      "size": [3, 2, 6],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "cloud_puff_r",
+      "from": [5.5, 1, -3],
+      "size": [3, 2, 6],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "cloud_puff_b",
+      "from": [-4.5, 0.5, -8],
+      "size": [9, 2, 3],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "cloud_puff_f",
+      "from": [-3, -0.5, 5],
+      "size": [6, 2, 3],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "wall_front_l",
+      "from": [-4, 3, 3],
+      "size": [3, 4, 1],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "sds",
+            "sss",
+            "dsd",
+            "sss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "wall_front_r",
+      "from": [1, 3, 3],
+      "size": [3, 4, 1],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "sds",
+            "sss",
+            "dsd",
+            "sss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gate_arch",
+      "from": [-1, 5, 3],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "merlon_fl",
+      "from": [-2.5, 7, 3],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "merlon_fr",
+      "from": [1.5, 7, 3],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "wall_back",
+      "from": [-4, 3, -4],
+      "size": [8, 4, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "wall_left",
+      "from": [-4, 3, -3],
+      "size": [1, 4, 6],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "wall_right",
+      "from": [3, 3, -3],
+      "size": [1, 4, 6],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "drawbridge",
+      "pivot": [0, 3, 4],
+      "from": [-1, 0, 0],
+      "size": [2, 1, 4],
+      "rotation": [15, 0, 0],
+      "fill": { "type": "solid", "colors": ["o"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["o", "d"], "direction": "vertical", "period": 1 }
+      }
+    },
+    {
+      "name": "chain_l",
+      "pivot": [-1, 5.5, 3.8],
+      "from": [-0.5, -2.5, 0],
+      "size": [1, 3, 1],
+      "rotation": [35, 0, 0],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "chain_r",
+      "pivot": [1, 5.5, 3.8],
+      "from": [-0.5, -2.5, 0],
+      "size": [1, 3, 1],
+      "rotation": [35, 0, 0],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "turret_fl",
+      "from": [-5, 3, 2.5],
+      "size": [2, 6, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ss",
+            "dg",
+            "ss",
+            "ss",
+            "dg",
+            "ss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_fl",
+      "from": [-5.5, 9, 2],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "spire_fl",
+      "from": [-4.5, 11, 3],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "turret_fr",
+      "from": [3, 3, 2.5],
+      "size": [2, 6, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ss",
+            "gd",
+            "ss",
+            "ss",
+            "gd",
+            "ss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_fr",
+      "from": [2.5, 9, 2],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "spire_fr",
+      "from": [3.5, 11, 3],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "turret_bl",
+      "from": [-5, 3, -4.5],
+      "size": [2, 7, 2],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "roof_bl",
+      "from": [-5.5, 10, -5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "spire_bl",
+      "from": [-4.5, 12, -4],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "flag_bl",
+      "from": [-3.5, 13, -4],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "turret_br",
+      "from": [3, 3, -4.5],
+      "size": [2, 7, 2],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "roof_br",
+      "from": [2.5, 10, -5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "spire_br",
+      "from": [3.5, 12, -4],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "flag_br",
+      "from": [4.5, 13, -4],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "keep_tower",
+      "from": [-2, 3, -2],
+      "size": [4, 9, 4],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "sdds",
+            "sggs",
+            "sggs",
+            "ssss",
+            "dsds",
+            "sggs",
+            "ssss",
+            "sdds",
+            "ssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "keep_roof_base",
+      "from": [-2.5, 12, -2.5],
+      "size": [5, 2, 5],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "keep_roof_top",
+      "from": [-1.5, 14, -1.5],
+      "size": [3, 2, 3],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "keep_flagpole",
+      "from": [-0.5, 16, -0.5],
+      "size": [1, 3, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "keep_flag",
+      "from": [0.5, 17.5, -0.5],
+      "size": [3, 2, 1],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rgr",
+            "rrr"
+          ]
+        }
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "cloud_wisps",
+      "nameKey": "hats_port.hat.cloud_wisps",
+      "cubes": [
+        {
+          "name": "wisp_1",
+          "from": [-9, 2.5, -0.5],
+          "size": [2, 1, 2],
+          "fill": { "type": "solid", "colors": ["w"] }
+        },
+        {
+          "name": "wisp_2",
+          "from": [7.5, 3, -1.5],
+          "size": [2, 1, 2],
+          "fill": { "type": "solid", "colors": ["w"] }
+        },
+        {
+          "name": "wisp_3",
+          "from": [3.5, 2, 6.5],
+          "size": [2, 1, 1],
+          "fill": { "type": "solid", "colors": ["c"] }
+        }
+      ]
+    },
+    {
+      "id": "sky_gull",
+      "nameKey": "hats_port.hat.sky_gull",
+      "cubes": [
+        {
+          "name": "gull_body",
+          "from": [7, 13, 1.5],
+          "size": [1, 1, 2],
+          "fill": { "type": "solid", "colors": ["w"] },
+          "faces": {
+            "front": { "type": "solid", "colors": ["g"] }
+          }
+        },
+        {
+          "name": "gull_wing_l",
+          "pivot": [7, 13.5, 2.5],
+          "from": [-2, 0, -0.5],
+          "size": [2, 1, 1],
+          "rotation": [0, 0, -25],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "gull_wing_r",
+          "pivot": [8, 13.5, 2.5],
+          "from": [0, 0, -0.5],
+          "size": [2, 1, 1],
+          "rotation": [0, 0, 25],
+          "fill": { "type": "solid", "colors": ["c"] }
+        }
+      ]
+    }
+  ]
+}
