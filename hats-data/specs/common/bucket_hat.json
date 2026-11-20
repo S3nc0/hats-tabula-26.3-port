@@ -1,0 +1,130 @@
+{
+  "id": "bucket_hat",
+  "tier": "common",
+  "nameKey": "hats_port.hat.bucket_hat",
+  "descriptionKey": "hats_port.hat.bucket_hat.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "a": "#D8C39E",
+      "b": "#2E5B6E",
+      "s": "#F4ECE0"
+    }
+  },
+  "cubes": [
+    {
+      "name": "band",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "bbbbbbbbb",
+          "bsbsbsbsb"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["b"] },
+        "down": { "type": "solid", "colors": ["b"] }
+      }
+    },
+    {
+      "name": "brim_left",
+      "pivot": [-4.5, 0.5, 0],
+      "from": [-3, -0.5, -4.5],
+      "size": [3, 1, 9],
+      "rotation": [0, 0, 20],
+      "fill": { "type": "solid", "colors": ["a"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "saa",
+            "aaa",
+            "saa",
+            "aaa",
+            "saa",
+            "aaa",
+            "saa",
+            "aaa",
+            "saa"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["b"] }
+      }
+    },
+    {
+      "name": "crown",
+      "from": [-4, 2, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "solid", "colors": ["a"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["a"], "outline": "s" }
+      }
+    },
+    {
+      "name": "brim_front",
+      "pivot": [0, 0.5, 4.5],
+      "from": [-6.5, -0.5, 0],
+      "size": [13, 1, 3],
+      "rotation": [20, 0, 0],
+      "fill": { "type": "solid", "colors": ["a"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "aaaaaaaaaaaaa",
+            "aaaaaaaaaaaaa",
+            "asasasasasasa"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["b"] }
+      }
+    },
+    {
+      "name": "brim_back",
+      "pivot": [0, 0.5, -4.5],
+      "from": [-6.5, -0.5, -3],
+      "size": [13, 1, 3],
+      "rotation": [-20, 0, 0],
+      "fill": { "type": "solid", "colors": ["a"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "asasasasasasa",
+            "aaaaaaaaaaaaa",
+            "aaaaaaaaaaaaa"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["b"] }
+      }
+    },
+    {
+      "name": "brim_right",
+      "pivot": [4.5, 0.5, 0],
+      "from": [0, -0.5, -4.5],
+      "size": [3, 1, 9],
+      "rotation": [0, 0, -20],
+      "fill": { "type": "solid", "colors": ["a"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "aas",
+            "aaa",
+            "aas",
+            "aaa",
+            "aas",
+            "aaa",
+            "aas",
+            "aaa",
+            "aas"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["b"] }
+      }
+    }
+  ]
+}

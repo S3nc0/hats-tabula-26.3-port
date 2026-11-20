@@ -1,0 +1,63 @@
+{
+  "id": "apprentice_cone",
+  "tier": "common",
+  "nameKey": "hats_port.hat.apprentice_cone",
+  "descriptionKey": "hats_port.hat.apprentice_cone.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "p": "#3C3566",
+      "d": "#272145",
+      "g": "#F2C94C"
+    }
+  },
+  "cubes": [
+    {
+      "name": "tier1",
+      "from": [-4, 0, -4],
+      "size": [8, 2, 8],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "pppppppp",
+          "dddddddd"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["p"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "tier2",
+      "from": [-2.5, 2, -2.5],
+      "size": [5, 5, 5],
+      "fill": { "type": "solid", "colors": ["p"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ppgpp",
+            "ggggg",
+            "pgggp",
+            "pgpgp",
+            "ppppp"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tier3",
+      "from": [-1.5, 7, -1.5],
+      "size": [3, 3, 3],
+      "fill": { "type": "solid", "colors": ["p"] }
+    },
+    {
+      "name": "tip",
+      "from": [-0.5, 10, -0.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["p"] }
+    }
+  ]
+}
