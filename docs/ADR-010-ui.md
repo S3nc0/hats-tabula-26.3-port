@@ -58,9 +58,17 @@ pixel-art UI.
 | `disabledText` | `FF5A5F6B` | `FFA9AFBA` | disabled text |
 | `scrim` | `B0000000` | `80000000` | behind modals |
 
-Rarity colours, one per real tier in `EnumRarity` (same in both themes, picked to stay readable on both surfaces and close
-to the vanilla `ChatFormatting` colours the tiers already use):
-`rarityCommon FFC8CCD4` · `rarityUncommon FF55D16E` · `rarityRare FF4F8DFF` · `rarityEpic FFC86BFF` · `rarityLegendary FFFFB23F`.
+Rarity colours, one per real tier in `EnumRarity`, close to the vanilla `ChatFormatting` colours the tiers already use.
+They are per theme: the bright dark-theme set only reaches 1.5–3.0:1 on the light surfaces, so the light theme uses darker
+shades of the same hues (found by `UiTokensTest`, 2026-11-21):
+
+| Tier | Dark | Light |
+|---|---|---|
+| `rarityCommon` | `FFC8CCD4` | `FF5E6573` |
+| `rarityUncommon` | `FF55D16E` | `FF1F8A3B` |
+| `rarityRare` | `FF4F8DFF` | `FF2462D6` |
+| `rarityEpic` | `FFC86BFF` | `FF9A3FD1` |
+| `rarityLegendary` | `FFFFB23F` | `FFB06A00` |
 A tier chip is the rarity colour at 25 % alpha as fill, a 1px rarity-colour border and the tier name in the rarity colour.
 
 **States:** hover = `surfaceHover`; pressed = `surfacePressed`; disabled = `disabledFill` + `disabledText` and no hover;
