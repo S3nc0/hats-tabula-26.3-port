@@ -3,6 +3,7 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
+import ichunport.ichunutil.client.gui.ui.UiScreen;
 import ichunport.ichunutil.client.gui.ui.UiTheme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -15,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
  * is trapped and Esc closes it (back to the parent). The parent is re-initialised by {@code setScreen} when it
  * returns, so parent screens must rebuild their widgets from their own state in {@code init()}.
  */
-public abstract class OverlayScreen extends Screen
+public abstract class OverlayScreen extends UiScreen
 {
     protected final @Nullable Screen parent;
     private final boolean scrim;

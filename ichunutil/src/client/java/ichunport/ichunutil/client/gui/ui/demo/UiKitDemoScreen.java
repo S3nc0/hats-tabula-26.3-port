@@ -5,6 +5,7 @@ package ichunport.ichunutil.client.gui.ui.demo;
 
 import ichunport.ichunutil.client.gui.ui.UiDraw;
 import ichunport.ichunutil.client.gui.ui.UiIcon;
+import ichunport.ichunutil.client.gui.ui.UiScreen;
 import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
 import ichunport.ichunutil.client.gui.ui.widget.Card;
@@ -28,7 +29,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.ARGB;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -40,7 +40,7 @@ import java.util.stream.IntStream;
  * Every UI kit component on one screen (ADR-010), for the UI gate: three tabs that each fit 320x240 GUI px. State lives
  * in fields so {@code init()} can rebuild the widgets after a resize or a dialog. Opened by {@code UiKitClientGameTest}.
  */
-public class UiKitDemoScreen extends Screen
+public class UiKitDemoScreen extends UiScreen
 {
     public static final int ITEMS = 500;
     private static final String K = "ichunutil_port.ui.demo.";
@@ -228,13 +228,6 @@ public class UiKitDemoScreen extends Screen
     private void openDialog()
     {
         minecraft.gui.setScreen(new ConfirmDialog(this, t("dialog.title"), t("dialog.message"), t("danger"), true, ok -> lastDialogResult = ok));
-    }
-
-    @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
-    {
-        super.extractBackground(g, mouseX, mouseY, a);
-        g.fill(0, 0, width, height, ARGB.color(0xD8, UiTheme.tokens().background() & 0xFFFFFF));
     }
 
     @Override
