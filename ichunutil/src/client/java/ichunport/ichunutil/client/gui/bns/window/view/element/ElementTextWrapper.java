@@ -172,7 +172,6 @@ public class ElementTextWrapper extends Element<Fragment<?>>
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) //we can't click on this
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return false;
     }
 

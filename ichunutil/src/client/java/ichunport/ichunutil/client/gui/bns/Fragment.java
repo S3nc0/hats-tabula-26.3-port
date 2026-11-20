@@ -331,7 +331,6 @@ public abstract class Fragment<P extends Rectangle>
     @Override
     public boolean mouseReleased(MouseButtonEvent event) //pass down the mouse released to the focused event
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         this.setDragging(false);
         return getFocused() != null && getFocused().mouseReleased(event);
     }
@@ -339,7 +338,7 @@ public abstract class Fragment<P extends Rectangle>
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         if(isMouseOver(mouseX, mouseY)) //only return true if we're clicking on us
         {
             boolean hasElement = ContainerEventHandler.super.mouseClicked(event, doubleClick); //this calls setDragging();

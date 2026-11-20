@@ -232,7 +232,7 @@ public class ElementNumberInput extends ElementTextField
     @Override
     public boolean mouseReleased(MouseButtonEvent event)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         if(clickUp)
         {
             clickUp = false;

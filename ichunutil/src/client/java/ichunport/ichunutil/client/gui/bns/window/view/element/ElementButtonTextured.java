@@ -1,6 +1,5 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
-import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.render.RenderHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -37,7 +36,6 @@ public class ElementButtonTextured extends ElementButtonAbstract<ElementButtonTe
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
 
-        Matrix3x2fStack stack = graphics.pose();
         if(warping)
         {
             RenderHelper.draw(graphics, textureLocation, getLeft() + 2, getTop() + 2, width - 4, height - 4, 0);

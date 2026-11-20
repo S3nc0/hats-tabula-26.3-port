@@ -111,21 +111,18 @@ public class WindowDock<W extends Workspace<W>> extends Window<W, View<?>>
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return false;
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return false;
     }
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return false;
     }
 

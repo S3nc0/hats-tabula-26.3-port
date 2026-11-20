@@ -441,14 +441,12 @@ public abstract class Workspace<W extends Workspace<W>> extends Screen
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return super.mouseDragged(event, distX, distY);
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         this.setDragging(false);
         return getFocused() != null && getFocused().mouseReleased(event);
     }

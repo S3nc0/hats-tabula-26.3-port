@@ -28,7 +28,6 @@ public class ElementPadding extends Element<Fragment<?>>
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return false;
     }
 

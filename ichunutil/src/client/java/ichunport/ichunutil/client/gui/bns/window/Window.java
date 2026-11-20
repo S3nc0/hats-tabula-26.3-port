@@ -6,7 +6,6 @@ import ichunport.ichunutil.client.gui.bns.BnsSettings;
 import net.minecraft.client.input.MouseButtonEvent;
 
 import com.google.common.collect.ImmutableList;
-import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
@@ -226,7 +225,7 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
     @Override
     public boolean mouseReleased(MouseButtonEvent event)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         if(edgeGrab != null)
         {
             if(edgeGrab.titleGrab && canBeDocked() && !parent.isDocked(this))
@@ -256,7 +255,7 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         if(edgeGrab != null) //we're dragging a corner
         {
             if(edgeGrab.titleGrab)
@@ -419,7 +418,6 @@ public abstract class Window<W extends Workspace<W>, V extends View<?>> extends 
     {
         if(renderMinecraftStyle() > 0)
         {
-            Matrix3x2fStack stack = graphics.pose();
             //draw the corners
             RenderHelper.Batch vertexConsumer = RenderHelper.startDrawBatch(graphics, resourceHorse());
 

@@ -37,7 +37,7 @@ public abstract class ElementFertile<P extends Fragment<?>> extends Element<P>
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         if(isMouseOver(mouseX, mouseY))
         {
             boolean hasElement = defaultMouseClicked(event, doubleClick); //this calls setDragging();

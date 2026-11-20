@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 
 import net.minecraft.client.input.MouseButtonEvent;
 
-import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.TextureDefinition;
 import ichunport.ichunutil.client.render.RenderHelper;
@@ -121,7 +120,6 @@ public class ElementScrollBar extends Element<Fragment<?>>
         {
             return;
         }
-        Matrix3x2fStack stack = graphics.pose();
 
         int scrollBar = Math.max(8, (int)(getDistance() * scrollBarSize)); // the size of the scroll bar over the entire
         int space = getDistance() - scrollBar; //how much space we have.
@@ -238,7 +236,7 @@ public class ElementScrollBar extends Element<Fragment<?>>
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         if(isMouseOver(mouseX, mouseY))
         {
             pos = new MousePos((int)mouseX, (int)mouseY);
@@ -250,7 +248,7 @@ public class ElementScrollBar extends Element<Fragment<?>>
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         if(pos != null)
         {
             int moved;
@@ -305,7 +303,6 @@ public class ElementScrollBar extends Element<Fragment<?>>
     @Override
     public boolean mouseReleased(MouseButtonEvent event)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         pos = null;
         super.mouseReleased(event); // unsets dragging;
         parent.setFocused(null); //we're a one time click, stop focusing on us

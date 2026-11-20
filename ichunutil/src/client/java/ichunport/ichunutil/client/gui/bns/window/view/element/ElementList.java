@@ -179,7 +179,6 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        Matrix3x2fStack stack = graphics.pose();
         if(renderBackground)
         {
             if(renderMinecraftStyle() > 0)
@@ -279,14 +278,13 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
         return pos != null;
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         if(pos != null)
         {
             Item<I> item = getItemAt(mouseX, mouseY);
@@ -783,7 +781,6 @@ public class ElementList<P extends Fragment<?>, I> extends ElementFertile<P>
         @Override
         public boolean keyPressed(KeyEvent event)
         {
-            int keyCode = event.key(); int scanCode = event.keycode(); int modifiers = event.modifiers();
             if(parent.getFocused() == this)
             {
                 boolean flag = super.keyPressed(event);

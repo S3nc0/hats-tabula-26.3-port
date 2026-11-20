@@ -8,7 +8,6 @@ import net.minecraft.client.input.KeyEvent;
 
 import net.minecraft.client.input.MouseButtonEvent;
 
-import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import net.minecraft.client.Minecraft;
@@ -206,7 +205,6 @@ public class ElementTextField extends Element<Fragment<?>>
         }
         else
         {
-            Matrix3x2fStack stack = graphics.pose();
             int[] colour;
             if(isMouseOver(mouseX, mouseY))
             {
@@ -254,7 +252,6 @@ public class ElementTextField extends Element<Fragment<?>>
     @Override
     public boolean keyPressed(KeyEvent event)
     {
-        int keyCode = event.key(); int p_keyPressed_2_ = event.keycode(); int p_keyPressed_3_ = event.modifiers();
         boolean flag = super.keyPressed(event);
         if(event.isConfirmation() && enterResponder != null)
         {

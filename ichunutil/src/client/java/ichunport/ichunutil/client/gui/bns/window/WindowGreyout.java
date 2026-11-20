@@ -78,7 +78,7 @@ public class WindowGreyout<M extends Workspace<M>> extends Window<M, View<?>>
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         if(!disableClickOut && isMouseOver(mouseX, mouseY))
         {
             parent.removeWindow(attachedWindow);
@@ -95,14 +95,12 @@ public class WindowGreyout<M extends Workspace<M>> extends Window<M, View<?>>
     @Override
     public boolean keyPressed(KeyEvent event)
     {
-        int p_keyPressed_1_ = event.key(); int p_keyPressed_2_ = event.keycode(); int p_keyPressed_3_ = event.modifiers();
         return false;
     }
 
     @Override
     public boolean keyReleased(KeyEvent event)
     {
-        int keyCode = event.key(); int scanCode = event.keycode(); int modifiers = event.modifiers();
         return false;
     }
 }

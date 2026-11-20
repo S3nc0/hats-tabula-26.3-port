@@ -1,6 +1,5 @@
 package ichunport.ichunutil.client.gui.bns.window.view.element;
 
-import org.joml.Matrix3x2fStack;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
@@ -37,7 +36,6 @@ public abstract class ElementButtonAbstract<T extends ElementButtonAbstract<T>> 
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         if(renderBackground)
         {
-            Matrix3x2fStack stack = graphics.pose();
             if(renderMinecraftStyle() > 0)
             {
                 renderMinecraftStyleButton(graphics, getLeft(), getTop(), width, height, disabled || parent.isDragging() && parent.getFocused() == this ? ButtonState.CLICK : hover ? ButtonState.HOVER : ButtonState.IDLE);

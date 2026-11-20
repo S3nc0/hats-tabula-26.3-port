@@ -56,7 +56,7 @@ public abstract class Element<P extends Fragment<?>> extends Fragment<P>
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        double mouseX = event.x(); double mouseY = event.y(); int button = event.button();
+        double mouseX = event.x(); double mouseY = event.y();
         return isMouseOver(mouseX, mouseY);
     }
 
