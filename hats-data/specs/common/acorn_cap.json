@@ -1,0 +1,82 @@
+{
+  "id": "acorn_cap",
+  "tier": "common",
+  "nameKey": "hats_port.hat.acorn_cap",
+  "descriptionKey": "hats_port.hat.acorn_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "b": "#6E492D",
+      "d": "#4A2E1B",
+      "t": "#966A46"
+    }
+  },
+  "cubes": [
+    {
+      "name": "rim",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "dbtbdbdbd",
+          "bdbdbtbdb"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["b"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "crown",
+      "from": [-2.5, 4.5, -2.5],
+      "size": [5, 1, 5],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "stem",
+      "pivot": [0, 5.5, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [-12, 0, 10],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["t"] }
+      }
+    },
+    {
+      "name": "dome",
+      "from": [-4, 1.5, -4],
+      "size": [8, 3, 8],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "bdbtbdbd",
+          "dbdbdbtd",
+          "btbdbdbd"
+        ]
+      },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "bdbdbdbd",
+            "dbtbdbtd",
+            "bdbdbdbd",
+            "dbdbtbdb",
+            "btbdbdbd",
+            "dbdbdbtd",
+            "bdbtbdbd",
+            "dbdbdbdb"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "led_visor",
+  "tier": "common",
+  "nameKey": "hats_port.hat.led_visor",
+  "descriptionKey": "hats_port.hat.led_visor.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "c": "#22E6FF",
+      "h": "#B8FAFF",
+      "k": "#232730"
+    }
+  },
+  "cubes": [
+    {
+      "name": "visor_lens",
+      "from": [-4.5, -5.5, 4.2],
+      "size": [9, 2, 1],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "cchhhhccc",
+            "ccccccchc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "frame_top",
+      "from": [-4.5, -3.5, 3.8],
+      "size": [9, 1, 1],
+      "fill": { "type": "solid", "colors": ["k"] }
+    },
+    {
+      "name": "temple_l",
+      "from": [-4.75, -5, -2],
+      "size": [1, 2, 7],
+      "fill": { "type": "solid", "colors": ["k"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "kkkkkkk",
+            "kkkccck"
+          ]
+        }
+      }
+    },
+    {
+      "name": "temple_r",
+      "from": [3.75, -5, -2],
+      "size": [1, 2, 7],
+      "fill": { "type": "solid", "colors": ["k"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "kkkkkkk",
+            "kccckkk"
+          ]
+        }
+      }
+    }
+  ]
+}
