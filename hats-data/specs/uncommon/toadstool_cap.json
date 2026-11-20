@@ -1,0 +1,136 @@
+{
+  "id": "toadstool_cap",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.toadstool_cap",
+  "descriptionKey": "hats_port.hat.toadstool_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "r": "#D9382E",
+      "s": "#A8241C",
+      "w": "#F5EFE4",
+      "k": "#D4C2A6"
+    }
+  },
+  "cubes": [
+    {
+      "name": "gill_band",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "stripes", "colors": ["w", "k"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "gill_under",
+      "from": [-5, 0.5, -5],
+      "size": [10, 1, 10],
+      "fill": { "type": "stripes", "colors": ["w", "k"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "cap_brim",
+      "from": [-6, 1.5, -6],
+      "size": [12, 2, 12],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "rrwwrrrrwwrr",
+          "rrwwrrrrwwrr"
+        ]
+      },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "rrwwrrrrwwrr",
+            "rrrrrrrrrrrr",
+            "wrrrrrrrrrrw",
+            "wrrrrrrrrrrw",
+            "rrrrrrrrrrrr",
+            "rrrrrrrrrrrr",
+            "rrrrrrrrrrrr",
+            "rrrrrrrrrrrr",
+            "wrrrrrrrrrrw",
+            "wrrrrrrrrrrw",
+            "rrrrrrrrrrrr",
+            "rrwwrrrrwwrr"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["k"] }
+      }
+    },
+    {
+      "name": "cap_mid",
+      "from": [-5, 3.5, -5],
+      "size": [10, 2, 10],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "rrrwwrrrrr",
+          "srrwwrrwws"
+        ]
+      },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "rrrrrrrrrr",
+            "rwwrrrrwwr",
+            "rwwrrrrwwr",
+            "rrrrrrrrrr",
+            "rrrrrrrrrr",
+            "rrrrrrrrrr",
+            "rrrrrrrrrr",
+            "rwwrrrrwwr",
+            "rwwrrrrwwr",
+            "rrrrrrrrrr"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "cap_upper",
+      "from": [-3.5, 5.5, -3.5],
+      "size": [7, 2, 7],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "rwwrrrr",
+          "rrrrwwr"
+        ]
+      },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "rrrrrrr",
+            "rwwrrwr",
+            "rrrrrrr",
+            "rrrrrrr",
+            "rrwwrrr",
+            "rrrrrwr",
+            "rrrrrrr"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "cap_crown",
+      "from": [-2, 7.5, -2],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "rrrr",
+            "rwwr",
+            "rwwr",
+            "rrrr"
+          ]
+        }
+      }
+    }
+  ]
+}

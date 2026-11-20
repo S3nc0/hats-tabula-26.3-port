@@ -1,0 +1,152 @@
+{
+  "id": "slime_drip_cap",
+  "tier": "common",
+  "nameKey": "hats_port.hat.slime_drip_cap",
+  "descriptionKey": "hats_port.hat.slime_drip_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "g": "#6AC74A",
+      "l": "#A4ED7A",
+      "d": "#3E7E26"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cap_base",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 3, 9],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "gggglgggg",
+            "dgddgddgd"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "gglgggggg",
+            "ddgddggdd"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "gggggglgg",
+            "ddggddgdd"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggggg",
+            "ggggggggg",
+            "ddgddgddd"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["g"], "outline": "l" },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "cap_crown",
+      "from": [-3.5, 2.5, -3.5],
+      "size": [7, 2, 7],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggg",
+            "ggggggg",
+            "ggggggg",
+            "ggggggg",
+            "ggggllg",
+            "gggglgg",
+            "ggggggg"
+          ]
+        },
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ggggggg",
+            "gggglgg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "drip_front_l",
+      "from": [-3, -3, 3.5],
+      "size": [1, 3, 1],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "g",
+          "g",
+          "l"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["g"] },
+        "down": { "type": "solid", "colors": ["l"] }
+      }
+    },
+    {
+      "name": "drip_front_r",
+      "from": [1.5, -2, 3.5],
+      "size": [1, 2, 1],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "g",
+          "l"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["g"] },
+        "down": { "type": "solid", "colors": ["l"] }
+      }
+    },
+    {
+      "name": "drip_left",
+      "from": [-4.5, -3.5, -1],
+      "size": [1, 3, 2],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "gg",
+            "gd",
+            "l."
+          ]
+        },
+        "down": { "type": "solid", "colors": ["l"] }
+      }
+    },
+    {
+      "name": "drip_right",
+      "from": [3.5, -2.5, -2],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["g"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "gg",
+            ".l"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["l"] }
+      }
+    }
+  ]
+}

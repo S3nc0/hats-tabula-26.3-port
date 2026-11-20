@@ -1,0 +1,80 @@
+{
+  "id": "plumed_cap",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.plumed_cap",
+  "descriptionKey": "hats_port.hat.plumed_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "t": "#276E67",
+      "d": "#184742",
+      "g": "#E5B44B",
+      "w": "#FAF4E6"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cap_cuff",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": { "type": "gradient", "colors": ["t", "d"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "cap_body",
+      "from": [-4, 1.5, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "cap_crown",
+      "from": [-3, 4.5, -3],
+      "size": [6, 1, 6],
+      "fill": { "type": "solid", "colors": ["t"], "outline": "d" }
+    },
+    {
+      "name": "plume_clasp",
+      "from": [-5, 1, 1],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "plume_1",
+      "pivot": [-4.8, 2.5, 1.5],
+      "from": [-0.5, 0, -1],
+      "size": [1, 4, 2],
+      "rotation": [-18, 0, 12],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "plume_2",
+      "parent": "plume_1",
+      "pivot": [0, 3.8, 0],
+      "from": [-0.5, 0, -1],
+      "size": [1, 4, 2],
+      "rotation": [-24, 0, -14],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "plume_3",
+      "parent": "plume_2",
+      "pivot": [0, 3.8, 0],
+      "from": [-0.5, 0, -1],
+      "size": [1, 4, 2],
+      "rotation": [-26, 0, -18],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "plume_4",
+      "parent": "plume_3",
+      "pivot": [0, 3.8, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [-24, 0, -14],
+      "fill": { "type": "solid", "colors": ["w"] }
+    }
+  ]
+}

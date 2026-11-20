@@ -33,6 +33,20 @@ public record HatInfo(String name, TblProject project, HatNotes notes, String co
         accessories = List.copyOf(accessories);
     }
 
+    /** Lang key of the hat's display name ({@code hats-lang-key:} note, HAT_PLAN.md), or null: then the name is the file name. */
+    public String langKey()
+    {
+        for(String note : notes.unknownNotes())
+        {
+            if(note.startsWith("hats-lang-key:"))
+            {
+                String key = note.substring("hats-lang-key:".length()).trim();
+                return key.isEmpty() ? null : key;
+            }
+        }
+        return null;
+    }
+
     public boolean isAccessory()
     {
         return notes.accessoryFor() != null;

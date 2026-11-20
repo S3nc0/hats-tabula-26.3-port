@@ -1,0 +1,60 @@
+{
+  "id": "jack_o_cap",
+  "tier": "common",
+  "nameKey": "hats_port.hat.jack_o_cap",
+  "descriptionKey": "hats_port.hat.jack_o_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "o": "#E86F1C",
+      "d": "#7D3B18",
+      "g": "#FFD24A"
+    }
+  },
+  "cubes": [
+    {
+      "name": "pumpkin_body",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 5, 9],
+      "fill": { "type": "stripes", "colors": ["o", "o", "d"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "oodooodoo",
+            "oggodoggo",
+            "oodogodoo",
+            "ogogggogo",
+            "oodooodoo"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["o"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "pumpkin_top",
+      "from": [-3.5, 5, -3.5],
+      "size": [7, 1, 7],
+      "fill": { "type": "solid", "colors": ["o"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["o"], "outline": "d" }
+      }
+    },
+    {
+      "name": "stem_base",
+      "from": [-1, 6, -1],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "stem_tip",
+      "pivot": [0, 8, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [-15, 0, 15],
+      "fill": { "type": "solid", "colors": ["d"] }
+    }
+  ]
+}

@@ -24,6 +24,7 @@ public class HatsMod implements ModInitializer
     public void onInitialize()
     {
         configServer = ConfigHandler.registerConfig(new ConfigServer());
+        HatResourceHandler.setExtraHatsEnabled(() -> configServer.bundledExtraHats);
         HatAttachments.init();
         HeadHandler.load();
         HatResourceHandler.reload();

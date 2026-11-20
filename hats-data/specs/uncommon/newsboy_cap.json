@@ -1,0 +1,109 @@
+{
+  "id": "newsboy_cap",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.newsboy_cap",
+  "descriptionKey": "hats_port.hat.newsboy_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "t": "#7A6855",
+      "d": "#524436",
+      "l": "#8F7C66",
+      "b": "#362B22"
+    }
+  },
+  "cubes": [
+    {
+      "name": "headband",
+      "from": [-4, -0.5, -4],
+      "size": [8, 2, 8],
+      "inflate": 0.25,
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "bill",
+      "pivot": [0, 0, 4.25],
+      "from": [-3.5, -0.5, 0],
+      "size": [7, 1, 3],
+      "rotation": [12, 0, 0],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "up": { "type": "gradient", "colors": ["t", "d"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "crown_top",
+      "pivot": [0, 3.6, 0.5],
+      "from": [-4, 0, -4],
+      "size": [8, 1, 8],
+      "rotation": [10, 0, 0],
+      "fill": { "type": "checker", "colors": ["t", "l"], "period": 1 },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "dltddtld",
+            "ldtdtdtl",
+            "tldttdlt",
+            "dddddddd",
+            "dddddddd",
+            "tldttdlt",
+            "ldtdtdtl",
+            "dltddtld"
+          ]
+        }
+      }
+    },
+    {
+      "name": "crown_front",
+      "pivot": [0, 1, 4],
+      "from": [-4.5, 0, -5],
+      "size": [9, 3, 6],
+      "rotation": [14, 0, 0],
+      "fill": { "type": "checker", "colors": ["t", "l"], "period": 1 },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "tlttdttlt",
+            "ltttdtttl",
+            "tlttdttlt"
+          ]
+        }
+      }
+    },
+    {
+      "name": "crown_back",
+      "pivot": [0, 1.5, -4],
+      "from": [-4.5, 0, 0],
+      "size": [9, 3, 5],
+      "rotation": [10, 0, 0],
+      "fill": { "type": "checker", "colors": ["t", "l"], "period": 1 }
+    },
+    {
+      "name": "crown_side_l",
+      "pivot": [-4.5, 1.5, 0],
+      "from": [-1, 0, -3.5],
+      "size": [2, 2, 7],
+      "rotation": [8, 0, -15],
+      "fill": { "type": "checker", "colors": ["t", "l"], "period": 1 }
+    },
+    {
+      "name": "crown_side_r",
+      "pivot": [4.5, 1.5, 0],
+      "from": [-1, 0, -3.5],
+      "size": [2, 2, 7],
+      "rotation": [8, 0, 15],
+      "fill": { "type": "checker", "colors": ["t", "l"], "period": 1 }
+    },
+    {
+      "name": "button",
+      "pivot": [0, 4.6, 0.6],
+      "from": [-1, 0, -1],
+      "size": [2, 1, 2],
+      "rotation": [10, 0, 0],
+      "fill": { "type": "solid", "colors": ["b"] }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "beret",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.beret",
+  "descriptionKey": "hats_port.hat.beret.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "m": "#8E2438",
+      "s": "#751C2D",
+      "d": "#5E1423",
+      "h": "#AD394F"
+    }
+  },
+  "cubes": [
+    {
+      "name": "inner_rim",
+      "from": [-4, -0.5, -4],
+      "size": [8, 2, 8],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "beret_disc",
+      "pivot": [0.8, 0.9, 0],
+      "from": [-5, -0.5, -5],
+      "size": [10, 2, 10],
+      "rotation": [5, 0, -11],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["m"], "outline": "s" },
+        "down": { "type": "solid", "colors": ["d"] },
+        "front": { "type": "gradient", "colors": ["m", "s"], "direction": "vertical" }
+      }
+    },
+    {
+      "name": "beret_crown",
+      "parent": "beret_disc",
+      "pivot": [0, 1.5, 0],
+      "from": [-4, -0.5, -4],
+      "size": [8, 1, 8],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["h"], "outline": "m" }
+      }
+    },
+    {
+      "name": "beret_overhang",
+      "parent": "beret_disc",
+      "pivot": [5, 0.5, 0],
+      "from": [-0.5, -0.5, -4],
+      "size": [1, 1, 8],
+      "rotation": [0, 0, -12],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "beret_stalk",
+      "parent": "beret_disc",
+      "pivot": [0, 2, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 1, 1],
+      "rotation": [0, 0, 14],
+      "fill": { "type": "solid", "colors": ["d"] }
+    }
+  ]
+}

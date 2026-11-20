@@ -1,0 +1,274 @@
+{
+  "id": "mushroom_island",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.mushroom_island",
+  "descriptionKey": "hats_port.hat.mushroom_island.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "m": "#8A758E",
+      "s": "#A490A8",
+      "d": "#6E4C36",
+      "r": "#C43832",
+      "w": "#EDE6D8",
+      "k": "#C9B79C",
+      "v": "#B89AD9B0"
+    }
+  },
+  "cubes": [
+    {
+      "name": "dirt_bottom",
+      "from": [-3.5, 0, -3.5],
+      "size": [7, 1, 7],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "dirt_mid",
+      "from": [-4.5, 1, -4.5],
+      "size": [9, 1, 9],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "dirt_upper",
+      "from": [-5.5, 2, -5.5],
+      "size": [11, 1, 11],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "mycelium_top",
+      "from": [-6, 3, -6],
+      "size": [12, 1, 12],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "mmmmmmmmmmmm",
+            "mmsmmmmmmmsm",
+            "mmmmmmmmmmmm",
+            "mmmmmsmmmmmm",
+            "mmmmmmmmmmmm",
+            "msmmmmmmmmmm",
+            "mmmmmmmsmmmm",
+            "mmmmmmmmmmmm",
+            "mmmsmmmmmmms",
+            "mmmmmmmmmmmm",
+            "mmmmmsmmmmmm",
+            "mmmmmmmmmmmm"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "red_stem_1",
+      "from": [-3.5, 4, -3],
+      "size": [2, 5, 2],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "red_stem_2",
+      "pivot": [-2.5, 9, -2],
+      "from": [-1, 0, -1],
+      "size": [2, 4, 2],
+      "rotation": [8, 0, 6],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "red_gill",
+      "parent": "red_stem_2",
+      "from": [-2.5, 3, -2.5],
+      "size": [5, 1, 5],
+      "fill": { "type": "stripes", "colors": ["k", "w"], "direction": "horizontal", "period": 1 }
+    },
+    {
+      "name": "red_cap_skirt",
+      "parent": "red_stem_2",
+      "from": [-3.5, 3.5, -3.5],
+      "size": [7, 2, 7],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "rrwrrwr",
+          "wrrrrrw"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["r"] },
+        "down": { "type": "solid", "colors": ["k"] }
+      }
+    },
+    {
+      "name": "red_cap_mid",
+      "parent": "red_stem_2",
+      "from": [-3, 5.5, -3],
+      "size": [6, 2, 6],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "rwrrwr",
+          "rrrrrr"
+        ]
+      },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "rwrrwr",
+            "rrrrrr",
+            "rrwwrr",
+            "rrrrrr",
+            "wrrrrw",
+            "rrwrrr"
+          ]
+        },
+        "down": { "type": "solid", "colors": ["r"] }
+      }
+    },
+    {
+      "name": "red_cap_top",
+      "parent": "red_stem_2",
+      "from": [-2, 7.5, -2],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "rrwr",
+            "wrrr",
+            "rrrw",
+            "rwrr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "brown_stem",
+      "from": [2, 4, 1],
+      "size": [2, 5, 2],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "brown_gill",
+      "from": [1, 8.5, 0],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["k"] }
+    },
+    {
+      "name": "brown_cap_main",
+      "from": [0, 9, -1],
+      "size": [6, 2, 6],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "dddddd",
+            "dkdddd",
+            "ddddkd",
+            "ddkddd",
+            "dddddk",
+            "dddddd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "brown_cap_top",
+      "from": [1, 11, 0],
+      "size": [4, 1, 4],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "mini_red_stem",
+      "from": [-4.5, 4, 2],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "mini_red_cap",
+      "from": [-5, 6, 1.5],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "rw",
+            "rr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "mini_brown_stem",
+      "from": [3.5, 4, -3.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "mini_brown_cap",
+      "from": [3, 6, -4],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["d"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "spore_puffs",
+      "nameKey": "hats_port.hat.spore_puffs",
+      "cubes": [
+        {
+          "name": "spore_1",
+          "from": [-4.5, 17, -2.5],
+          "size": [2, 2, 2],
+          "fill": { "type": "solid", "colors": ["v"] }
+        },
+        {
+          "name": "spore_2",
+          "from": [-1.5, 15.8, -0.2],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["v"] }
+        },
+        {
+          "name": "spore_3",
+          "from": [2, 12.2, 1],
+          "size": [2, 1, 2],
+          "fill": { "type": "solid", "colors": ["v"] }
+        },
+        {
+          "name": "spore_4",
+          "from": [4, 11.4, 3],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["v"] }
+        }
+      ]
+    },
+    {
+      "id": "shelf_fungi",
+      "nameKey": "hats_port.hat.shelf_fungi",
+      "cubes": [
+        {
+          "name": "shelf_1",
+          "from": [-1.8, 6, -2.5],
+          "size": [2, 1, 2],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "shelf_2",
+          "from": [-4.5, 7.5, -2],
+          "size": [2, 1, 2],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "shelf_3",
+          "from": [1.2, 6.5, 1.5],
+          "size": [1, 1, 2],
+          "fill": { "type": "solid", "colors": ["k"] }
+        }
+      ]
+    }
+  ]
+}

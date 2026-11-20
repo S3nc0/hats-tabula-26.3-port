@@ -1,0 +1,251 @@
+{
+  "id": "coral_crown",
+  "tier": "epic",
+  "nameKey": "hats_port.hat.coral_crown",
+  "descriptionKey": "hats_port.hat.coral_crown.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "b": "#3C596B",
+      "s": "#B8A98A",
+      "c": "#F26457",
+      "m": "#D94FA8",
+      "t": "#2DC4B6",
+      "g": "#FFBF47",
+      "w": "#FFFFFF"
+    }
+  },
+  "cubes": [
+    {
+      "name": "reef_band",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "noise", "colors": ["b", "b", "s"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["s"], "outline": "b" },
+        "down": { "type": "solid", "colors": ["b"] }
+      }
+    },
+    {
+      "name": "reef_ledge_fl",
+      "from": [-5, 0.5, 1.5],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["s"], "outline": "b" }
+    },
+    {
+      "name": "reef_ledge_fr",
+      "from": [2, 0.5, 1.5],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["s"], "outline": "b" }
+    },
+    {
+      "name": "reef_ledge_back",
+      "from": [-3, 0.5, -5],
+      "size": [6, 1, 2],
+      "fill": { "type": "solid", "colors": ["b"], "outline": "s" }
+    },
+    {
+      "name": "coral_red_stem",
+      "from": [-3.8, 2, 1.5],
+      "size": [2, 4, 2],
+      "fill": { "type": "solid", "colors": ["c"] }
+    },
+    {
+      "name": "coral_red_arm_l",
+      "pivot": [-3.3, 4.5, 2.5],
+      "from": [-1, 0, -0.5],
+      "size": [1, 4, 1],
+      "rotation": [12, 0, 28],
+      "fill": { "type": "solid", "colors": ["c"] }
+    },
+    {
+      "name": "coral_red_arm_r",
+      "pivot": [-2.3, 5.5, 2.5],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 4, 1],
+      "rotation": [-14, 0, -24],
+      "fill": { "type": "solid", "colors": ["c"] }
+    },
+    {
+      "name": "coral_red_tip_f",
+      "from": [-4.5, 2, 3],
+      "size": [1, 3, 1],
+      "rotation": [18, 0, 14],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "coral_pink_stem",
+      "from": [2, 2, 0.5],
+      "size": [2, 3, 2],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "coral_pink_fan_l",
+      "pivot": [2.5, 4.5, 1.5],
+      "from": [-1, 0, -0.5],
+      "size": [1, 4, 2],
+      "rotation": [10, 15, 22],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "coral_pink_fan_r",
+      "pivot": [3.5, 4.5, 1.5],
+      "from": [0, 0, -0.5],
+      "size": [1, 5, 2],
+      "rotation": [-12, -15, -24],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "coral_pink_twig",
+      "from": [2.8, 2, 2.5],
+      "size": [1, 3, 1],
+      "rotation": [22, 0, -14],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "coral_pink_nub",
+      "from": [3.8, 2, -1],
+      "size": [1, 3, 1],
+      "rotation": [-16, 0, -22],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "coral_teal_trunk",
+      "from": [-1, 2, -3.8],
+      "size": [2, 5, 2],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "coral_teal_arm_l",
+      "pivot": [-0.5, 6, -2.8],
+      "from": [-1, 0, -0.5],
+      "size": [1, 5, 1],
+      "rotation": [-12, 0, 26],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "coral_teal_arm_r",
+      "pivot": [0.5, 6, -2.8],
+      "from": [0, 0, -0.5],
+      "size": [1, 5, 1],
+      "rotation": [-14, 0, -26],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "coral_teal_spire",
+      "from": [-0.5, 7, -3.5],
+      "size": [1, 4, 1],
+      "fill": { "type": "solid", "colors": ["t"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "coral_teal_side_l",
+      "from": [-3.5, 2, -2.5],
+      "size": [1, 4, 1],
+      "rotation": [-18, 0, 20],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "coral_teal_side_r",
+      "from": [2.5, 2, -2.5],
+      "size": [1, 4, 1],
+      "rotation": [-18, 0, -20],
+      "fill": { "type": "solid", "colors": ["t"] }
+    },
+    {
+      "name": "coral_polyp_front",
+      "from": [-1, 2, 2.5],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "cm",
+            "tc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "shell_accent",
+      "from": [-1.5, 1.5, 4],
+      "size": [3, 1, 1],
+      "fill": { "type": "solid", "colors": ["w"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "reef_fish",
+      "nameKey": "hats_port.hat.reef_fish",
+      "cubes": [
+        {
+          "name": "fish_body",
+          "pivot": [5.5, 7.5, 2.5],
+          "from": [-1, -1, -1.5],
+          "size": [2, 2, 3],
+          "rotation": [12, 28, 0],
+          "fill": { "type": "solid", "colors": ["g"] },
+          "faces": {
+            "left": {
+              "type": "pixels",
+              "pixels": [
+                "wgg",
+                "gwg"
+              ]
+            },
+            "right": {
+              "type": "pixels",
+              "pixels": [
+                "ggw",
+                "gwg"
+              ]
+            }
+          }
+        },
+        {
+          "name": "fish_tail",
+          "parent": "fish_body",
+          "pivot": [0, 0, -1.5],
+          "from": [-0.5, -1, -2],
+          "size": [1, 2, 2],
+          "rotation": [0, -18, 0],
+          "fill": { "type": "solid", "colors": ["t"] }
+        },
+        {
+          "name": "fish_dorsal",
+          "parent": "fish_body",
+          "pivot": [0, 1, 0],
+          "from": [-0.5, 0, -1],
+          "size": [1, 1, 2],
+          "rotation": [-10, 0, 0],
+          "fill": { "type": "solid", "colors": ["t"] }
+        },
+        {
+          "name": "fish_fin_l",
+          "parent": "fish_body",
+          "pivot": [-1, 0, 0],
+          "from": [-1, -0.5, -0.5],
+          "size": [1, 1, 1],
+          "rotation": [0, 25, -20],
+          "fill": { "type": "solid", "colors": ["c"] }
+        },
+        {
+          "name": "fish_fin_r",
+          "parent": "fish_body",
+          "pivot": [1, 0, 0],
+          "from": [0, -0.5, -0.5],
+          "size": [1, 1, 1],
+          "rotation": [0, -25, 20],
+          "fill": { "type": "solid", "colors": ["c"] }
+        }
+      ]
+    }
+  ]
+}

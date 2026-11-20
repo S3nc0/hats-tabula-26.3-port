@@ -1,0 +1,397 @@
+{
+  "id": "lush_grotto",
+  "tier": "legendary",
+  "nameKey": "hats_port.hat.lush_grotto",
+  "descriptionKey": "hats_port.hat.lush_grotto.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "s": "#6A707A",
+      "d": "#363A42",
+      "m": "#4E8A34",
+      "l": "#82C44B",
+      "w": "#46C2BA",
+      "g": "#FFD447",
+      "p": "#F7A6C8",
+      "k": "#D94A84"
+    }
+  },
+  "cubes": [
+    {
+      "name": "cave_base",
+      "from": [-6, 0, -6],
+      "size": [12, 1, 12],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "dddddddddddd",
+            "dddddddddddd",
+            "dddddddddddd",
+            "dddddddddddd",
+            "dddwwwwwwddd",
+            "dddwwwwwwddd",
+            "dddwwwwwwddd",
+            "dddwwwwwwddd",
+            "dddwwwwwwddd",
+            "dddwwwwwwddd",
+            "sswwwwwwwwss",
+            "sswwwwwwwwss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "moss_floor_l",
+      "from": [-5, 1, -4],
+      "size": [2, 1, 7],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": { "type": "checker", "colors": ["m", "l"], "period": 1 }
+      }
+    },
+    {
+      "name": "moss_floor_r",
+      "from": [3, 1, -4],
+      "size": [2, 1, 7],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": { "type": "checker", "colors": ["m", "l"], "period": 1 }
+      }
+    },
+    {
+      "name": "moss_step_back",
+      "from": [-3, 1, -5],
+      "size": [6, 1, 3],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": { "type": "checker", "colors": ["m", "l"], "period": 1 }
+      }
+    },
+    {
+      "name": "wall_back",
+      "from": [-5, 1, -6],
+      "size": [10, 9, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "wall_left",
+      "from": [-6, 1, -4],
+      "size": [2, 8, 8],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "right": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "wall_right",
+      "from": [4, 1, -4],
+      "size": [2, 8, 8],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "left": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "arch_pillar_l",
+      "from": [-5, 1, 4],
+      "size": [2, 6, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "right": { "type": "solid", "colors": ["d"] },
+        "back": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "arch_pillar_r",
+      "from": [3, 1, 4],
+      "size": [2, 6, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "left": { "type": "solid", "colors": ["d"] },
+        "back": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "arch_corner_l",
+      "from": [-4, 7, 4],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "right": { "type": "solid", "colors": ["d"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "arch_corner_r",
+      "from": [2, 7, 4],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "left": { "type": "solid", "colors": ["d"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "arch_keystone",
+      "from": [-3, 9, 4],
+      "size": [6, 2, 2],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["d"] },
+        "back": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "dome_tier1",
+      "from": [-5, 9, -5],
+      "size": [10, 2, 9],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "dome_tier2",
+      "from": [-4, 11, -4],
+      "size": [8, 2, 8],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "ssssssss",
+            "ssmmssss",
+            "ssmmmsss",
+            "ssssssss",
+            "ssssssss",
+            "sssssmms",
+            "ssssmmms",
+            "ssssssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "dome_cap",
+      "from": [-2.5, 13, -2.5],
+      "size": [5, 1, 5],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "moss_crown",
+      "from": [-2, 14, -1.5],
+      "size": [3, 1, 3],
+      "fill": { "type": "checker", "colors": ["m", "l"], "period": 1 }
+    },
+    {
+      "name": "moss_patch_l",
+      "from": [-6.5, 5, -2],
+      "size": [1, 2, 4],
+      "fill": { "type": "checker", "colors": ["m", "l"], "period": 1 }
+    },
+    {
+      "name": "moss_patch_r",
+      "from": [5.5, 7, -3],
+      "size": [1, 2, 3],
+      "fill": { "type": "checker", "colors": ["m", "l"], "period": 1 }
+    },
+    {
+      "name": "moss_eave_l",
+      "from": [-5.5, 9, 2],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "berry_vine_l",
+      "from": [-2.5, 7.5, 2.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "glow_berry_l",
+      "from": [-2.5, 6.5, 2.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "berry_vine_r",
+      "from": [1.5, 7, 2.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "glow_berry_r",
+      "from": [1.5, 5.5, 2.5],
+      "size": [1, 2, 1],
+      "fill": { "type": "solid", "colors": ["g"] }
+    },
+    {
+      "name": "dripleaf_stem_in",
+      "from": [2.2, 2, 1],
+      "size": [1, 3, 1],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "dripleaf_pad_in",
+      "pivot": [2.7, 5, 1.5],
+      "from": [-1.5, 0, -1.5],
+      "size": [3, 1, 3],
+      "rotation": [12, 15, 10],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "lll",
+            "lml",
+            "lll"
+          ]
+        }
+      }
+    },
+    {
+      "name": "dripleaf_stem_out",
+      "from": [-5.5, 1, 3],
+      "size": [1, 4, 1],
+      "fill": { "type": "solid", "colors": ["m"] }
+    },
+    {
+      "name": "dripleaf_pad_out",
+      "pivot": [-5, 5, 3.5],
+      "from": [-1.5, 0, -1.5],
+      "size": [3, 1, 3],
+      "rotation": [10, -20, -10],
+      "fill": { "type": "solid", "colors": ["m"] },
+      "faces": {
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "lll",
+            "lml",
+            "lll"
+          ]
+        }
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "little_axolotl",
+      "nameKey": "hats_port.hat.little_axolotl",
+      "cubes": [
+        {
+          "name": "axo_body",
+          "pivot": [0, 1, 2.2],
+          "from": [-1, 0, -2],
+          "size": [2, 2, 4],
+          "rotation": [0, 12, 0],
+          "fill": { "type": "solid", "colors": ["p"] }
+        },
+        {
+          "name": "axo_head",
+          "parent": "axo_body",
+          "pivot": [0, 0.5, 2],
+          "from": [-1.5, -0.5, 0],
+          "size": [3, 2, 2],
+          "fill": { "type": "solid", "colors": ["p"] },
+          "faces": {
+            "front": {
+              "type": "pixels",
+              "pixels": [
+                "dpd",
+                "ppp"
+              ]
+            }
+          }
+        },
+        {
+          "name": "axo_gill_l",
+          "parent": "axo_head",
+          "from": [-2.5, -0.5, 0.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "axo_gill_r",
+          "parent": "axo_head",
+          "from": [1.5, -0.5, 0.5],
+          "size": [1, 2, 1],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "axo_tail",
+          "parent": "axo_body",
+          "pivot": [0, 0.5, -2],
+          "from": [-0.5, -0.5, -3],
+          "size": [1, 2, 3],
+          "rotation": [0, -20, 0],
+          "fill": { "type": "gradient", "colors": ["p", "k"], "direction": "horizontal" }
+        },
+        {
+          "name": "axo_leg_fl",
+          "parent": "axo_body",
+          "from": [-1.5, -0.5, 0.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["p"] }
+        },
+        {
+          "name": "axo_leg_fr",
+          "parent": "axo_body",
+          "from": [0.5, -0.5, 0.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["p"] }
+        }
+      ]
+    },
+    {
+      "id": "spore_blossom",
+      "nameKey": "hats_port.hat.spore_blossom",
+      "cubes": [
+        {
+          "name": "blossom_center",
+          "from": [-1, 8, -1.5],
+          "size": [2, 1, 2],
+          "fill": { "type": "solid", "colors": ["g"] }
+        },
+        {
+          "name": "blossom_petal_f",
+          "pivot": [0, 8.5, -0.5],
+          "from": [-1, -0.5, 0],
+          "size": [2, 1, 2],
+          "rotation": [25, 0, 0],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "blossom_petal_b",
+          "pivot": [0, 8.5, -1.5],
+          "from": [-1, -0.5, -2],
+          "size": [2, 1, 2],
+          "rotation": [-25, 0, 0],
+          "fill": { "type": "solid", "colors": ["k"] }
+        },
+        {
+          "name": "blossom_petal_l",
+          "pivot": [-1, 8.5, -1],
+          "from": [-2, -0.5, -1],
+          "size": [2, 1, 2],
+          "rotation": [0, 0, 25],
+          "fill": { "type": "solid", "colors": ["p"] }
+        },
+        {
+          "name": "blossom_petal_r",
+          "pivot": [1, 8.5, -1],
+          "from": [0, -0.5, -1],
+          "size": [2, 1, 2],
+          "rotation": [0, 0, -25],
+          "fill": { "type": "solid", "colors": ["p"] }
+        }
+      ]
+    }
+  ]
+}

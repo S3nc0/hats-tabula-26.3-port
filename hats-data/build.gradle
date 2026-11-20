@@ -1,0 +1,41 @@
+// Hat data pipeline (HAT_PLAN.md): JSON specs -> .tbl hats, validation and previews. Pure Java, no Minecraft.
+dependencies {
+    implementation project(':tabula-format')
+    implementation "com.google.code.gson:gson:${project.gson_version}"
+
+    testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'java.awt.headless', 'true'
+}
+
+def specsDir = file('specs')
+def langFile = rootProject.file('hats/src/main/resources/assets/hats_port/lang/en_us.json')
+def bundledZip = rootProject.file('hats/src/main/resources/hats.zip')
+def extraZip = layout.buildDirectory.file('generated/hats_extra.zip')
+
+def hatTask = { String name, String description, List<Object> taskArgs ->
+    tasks.register(name, JavaExec) {
+        group = 'hats'
+        it.description = description
+        classpath = sourceSets.main.runtimeClasspath
+        mainClass = 'ichunport.hats.data.HatsData'
+        systemProperty 'java.awt.headless', 'true'
+        args(taskArgs.collect { it instanceof Provider ? it.get().asFile.path : it.toString() })
+        inputs.dir(specsDir).optional() // the specs folder may not exist yet (review RISK-5)
+        inputs.file(langFile)
+    }
+}
+
+hatTask('validateHats', 'Fails if any hat spec breaks the rules in HAT_PLAN.md.', ['validate', specsDir, langFile, bundledZip])
+hatTask('generateHats', 'Builds hats_extra.zip from the hat specs (deterministic).', ['generate', specsDir, langFile, extraZip])
+tasks.named('generateHats') { outputs.file(extraZip); dependsOn 'validateHats' }
+hatTask('previewHats', 'Renders every hat and a contact sheet per tier into hats-data/previews.', ['preview', specsDir, langFile, file('previews')])
+tasks.named('previewHats') { outputs.dir(file('previews')); dependsOn 'validateHats' }
+
+configurations { generatedHats { canBeConsumed = true; canBeResolved = false } }
+artifacts { generatedHats(extraZip) { builtBy tasks.named('generateHats') } }

@@ -1,0 +1,145 @@
+{
+  "id": "cupcake_cap",
+  "tier": "uncommon",
+  "nameKey": "hats_port.hat.cupcake_cap",
+  "descriptionKey": "hats_port.hat.cupcake_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "p": "#E89AB8",
+      "c": "#FFF4E0",
+      "w": "#D8A86E",
+      "r": "#D62839"
+    }
+  },
+  "cubes": [
+    {
+      "name": "wrapper_base",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "stripes", "colors": ["w", "c"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"] },
+        "down": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "wrapper_rim",
+      "from": [-5, 2, -5],
+      "size": [10, 2, 10],
+      "fill": { "type": "stripes", "colors": ["w", "c"], "direction": "horizontal", "period": 1 },
+      "faces": {
+        "up": { "type": "solid", "colors": ["w"] },
+        "down": { "type": "solid", "colors": ["w"] }
+      }
+    },
+    {
+      "name": "frosting_1",
+      "from": [-5.5, 4, -5.5],
+      "size": [11, 2, 11],
+      "fill": { "type": "solid", "colors": ["p"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ppcprppppcp",
+            "pcppppwppcp"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "ppwppcppprp",
+            "ppppwppppcp"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "prppcppwppp",
+            "pcppppwpppp"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "pcppppwprpp",
+            "ppwppcppppp"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["p"], "outline": "c" },
+        "down": { "type": "solid", "colors": ["p"] }
+      }
+    },
+    {
+      "name": "frosting_2",
+      "from": [-4, 6, -4],
+      "size": [8, 2, 8],
+      "fill": { "type": "gradient", "colors": ["c", "p"], "direction": "vertical" },
+      "faces": {
+        "up": { "type": "solid", "colors": ["c"] },
+        "down": { "type": "solid", "colors": ["p"] }
+      }
+    },
+    {
+      "name": "frosting_3",
+      "from": [-2.5, 8, -2.5],
+      "size": [5, 2, 5],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ccccc",
+            "cpppc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "frosting_tip",
+      "from": [-1.5, 10, -1.5],
+      "size": [3, 1, 3],
+      "fill": { "type": "solid", "colors": ["c"] }
+    },
+    {
+      "name": "cherry",
+      "from": [-1.5, 11, -1.5],
+      "size": [3, 3, 3],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "rcr",
+            "rrr",
+            "rrr"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "rrr",
+            "rcr",
+            "rrr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cherry_stem",
+      "pivot": [0, 14, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 2, 1],
+      "rotation": [12, 0, -18],
+      "fill": { "type": "solid", "colors": ["w"] }
+    },
+    {
+      "name": "icing_drip",
+      "from": [2.5, 3, 4.5],
+      "size": [2, 1, 1],
+      "fill": { "type": "solid", "colors": ["p"] }
+    }
+  ]
+}

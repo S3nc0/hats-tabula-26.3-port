@@ -1,0 +1,13 @@
+{
+  "id": "sample_bucket",
+  "tier": "common",
+  "worth": 5,
+  "nameKey": "hats_port.hat.sample_bucket",
+  "descriptionKey": "hats_port.hat.sample_bucket.desc",
+  "texture": { "width": 64, "height": 32, "palette": { "a": "#3E7CB1", "b": "#2B5A83", "w": "#F2F2F2" } },
+  "cubes": [
+    { "name": "brim", "from": [-6, 0, -6], "size": [12, 1, 12], "fill": { "type": "solid", "colors": ["b"] } },
+    { "name": "crown", "from": [-4, 1, -4], "size": [8, 4, 8], "fill": { "type": "solid", "colors": ["a"] },
+      "faces": { "front": { "type": "stripes", "colors": ["a", "w"], "direction": "vertical", "period": 1 } } }
+  ]
+}

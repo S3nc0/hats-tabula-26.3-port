@@ -1,0 +1,197 @@
+{
+  "id": "deep_diver_helmet",
+  "tier": "rare",
+  "nameKey": "hats_port.hat.deep_diver_helmet",
+  "descriptionKey": "hats_port.hat.deep_diver_helmet.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "b": "#C9963B",
+      "d": "#7A561D",
+      "h": "#F0C869",
+      "g": "#3DA3AD",
+      "w": "#AEEBF2",
+      "a": "#AEEBF2B8"
+    }
+  },
+  "cubes": [
+    {
+      "name": "neck_collar",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "dbdbdbdbd",
+          "bbbbbbbbb"
+        ]
+      },
+      "faces": {
+        "up": { "type": "solid", "colors": ["d"] },
+        "down": { "type": "solid", "colors": ["d"] }
+      }
+    },
+    {
+      "name": "dome_lower",
+      "from": [-4, 1.5, -4],
+      "size": [8, 2, 8],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "dome_mid",
+      "from": [-4.5, 3.5, -4.5],
+      "size": [9, 4, 9],
+      "fill": { "type": "gradient", "colors": ["h", "b"], "direction": "vertical" }
+    },
+    {
+      "name": "dome_upper",
+      "from": [-4, 7.5, -4],
+      "size": [8, 2, 8],
+      "fill": { "type": "solid", "colors": ["h"] }
+    },
+    {
+      "name": "dome_cap",
+      "from": [-2.5, 9.5, -2.5],
+      "size": [5, 1, 5],
+      "fill": { "type": "solid", "colors": ["h"], "outline": "b" }
+    },
+    {
+      "name": "porthole_front",
+      "from": [-2.5, 3, 4.2],
+      "size": [5, 5, 1],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "dbbbd",
+            "bgbgb",
+            "bbbbb",
+            "bwbgb",
+            "dbbbd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "porthole_left",
+      "from": [-5.2, 3, -2.5],
+      "size": [1, 5, 5],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "dbbbd",
+            "bgbgb",
+            "bbbbb",
+            "bwbgb",
+            "dbbbd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "porthole_right",
+      "from": [4.2, 3, -2.5],
+      "size": [1, 5, 5],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "dbbbd",
+            "bgbgb",
+            "bbbbb",
+            "bwbgb",
+            "dbbbd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bolt_fl",
+      "from": [-4.8, 0, 3.8],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["h"] }
+    },
+    {
+      "name": "bolt_fr",
+      "from": [3.8, 0, 3.8],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["h"] }
+    },
+    {
+      "name": "bolt_bl",
+      "from": [-4.8, 0, -4.8],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["h"] }
+    },
+    {
+      "name": "bolt_br",
+      "from": [3.8, 0, -4.8],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["h"] }
+    },
+    {
+      "name": "bolt_top_l",
+      "from": [-3, 8.2, 3.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "bolt_top_r",
+      "from": [2, 8.2, 3.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "air_valve",
+      "from": [-1, 4.5, -5.5],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "top_hook",
+      "from": [-0.5, 10.5, -0.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "rising_bubbles",
+      "nameKey": "hats_port.hat.rising_bubbles",
+      "cubes": [
+        {
+          "name": "bubble_1",
+          "from": [4.8, 6.2, -1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["a"] }
+        },
+        {
+          "name": "bubble_2",
+          "from": [4.5, 8.6, -2.5],
+          "size": [2, 2, 2],
+          "fill": { "type": "solid", "colors": ["a"] },
+          "faces": {
+            "front": {
+              "type": "pixels",
+              "pixels": [
+                "wa",
+                "aa"
+              ]
+            }
+          }
+        },
+        {
+          "name": "bubble_3",
+          "from": [3.5, 11.8, -1.5],
+          "size": [1, 1, 1],
+          "fill": { "type": "solid", "colors": ["a"] }
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,8 @@
       "ichunport.hats.gametest.HeadInfoClientGameTest",
       "ichunport.hats.gametest.HatsGuiClientGameTest",
       "ichunport.hats.gametest.TabulaExportClientGameTest",
-      "ichunport.hats.gametest.HardeningClientGameTest"
+      "ichunport.hats.gametest.HardeningClientGameTest",
+      "ichunport.hats.gametest.ExtraHatsClientGameTest"
     ]
   },
   "depends": {

@@ -1,0 +1,185 @@
+{
+  "id": "chefs_toque",
+  "tier": "common",
+  "nameKey": "hats_port.hat.chefs_toque",
+  "descriptionKey": "hats_port.hat.chefs_toque.desc",
+  "texture": {
+    "width": 64,
+    "height": 64,
+    "palette": {
+      "w": "#FFFFFF",
+      "c": "#F4F2EC",
+      "s": "#DFDBD0"
+    }
+  },
+  "cubes": [
+    {
+      "name": "head_band",
+      "from": [-4.5, -0.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwwww",
+            "ccccccccc"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwwww",
+            "ccccccccc"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwwww",
+            "ccccccccc"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwwwwww",
+            "ccccccccc"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["w"] },
+        "down": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "pleated_band",
+      "from": [-4.5, 1.5, -4.5],
+      "size": [9, 5, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ccccccccc",
+            "wswwswwsw",
+            "wswwswwsw",
+            "wswwswwsw",
+            "wcwwcwwcw"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "ccccccccc",
+            "wswwswwsw",
+            "wswwswwsw",
+            "wswwswwsw",
+            "wcwwcwwcw"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "ccccccccc",
+            "wswwswwsw",
+            "wswwswwsw",
+            "wswwswwsw",
+            "wcwwcwwcw"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "ccccccccc",
+            "wswwswwsw",
+            "wswwswwsw",
+            "wswwswwsw",
+            "wcwwcwwcw"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["w"] },
+        "down": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "puff_lower",
+      "from": [-5.5, 6.5, -5.5],
+      "size": [11, 3, 11],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwwwwwc",
+            "wwwwwwwwwww",
+            "ccwwwwwwwcc"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwwwwwc",
+            "wwwwwwwwwww",
+            "ccwwwwwwwcc"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwwwwwc",
+            "wwwwwwwwwww",
+            "ccwwwwwwwcc"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwwwwwc",
+            "wwwwwwwwwww",
+            "ccwwwwwwwcc"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["w"], "outline": "c" },
+        "down": { "type": "solid", "colors": ["c"] }
+      }
+    },
+    {
+      "name": "puff_upper",
+      "from": [-4.5, 9.5, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwwwc",
+            "wwwwwwwww"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwwwc",
+            "wwwwwwwww"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwwwc",
+            "wwwwwwwww"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "cwwwwwwwc",
+            "wwwwwwwww"
+          ]
+        },
+        "up": { "type": "solid", "colors": ["w"], "outline": "c" },
+        "down": { "type": "solid", "colors": ["w"] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "id": "tinkerers_workshop",
+  "tier": "legendary",
+  "nameKey": "hats_port.hat.tinkerers_workshop",
+  "descriptionKey": "hats_port.hat.tinkerers_workshop.desc",
+  "texture": {
+    "width": 128,
+    "height": 64,
+    "palette": {
+      "d": "#3A3F47",
+      "s": "#7A8491",
+      "b": "#C98E42",
+      "w": "#784C2A",
+      "c": "#A86E3E",
+      "r": "#B84433",
+      "y": "#FFE066",
+      "l": "#FFF7C2"
+    }
+  },
+  "cubes": [
+    {
+      "name": "helm_band",
+      "from": [-4.5, -1, -4.5],
+      "size": [9, 2, 9],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "dbddbddbd",
+            "ddddddddd"
+          ]
+        }
+      }
+    },
+    {
+      "name": "helm_dome",
+      "from": [-4, 1, -4],
+      "size": [8, 3, 8],
+      "fill": { "type": "solid", "colors": ["s"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "ssssssss",
+            "sdssssds",
+            "ssssssss"
+          ]
+        }
+      }
+    },
+    {
+      "name": "helm_visor",
+      "from": [-4, 0, 4],
+      "size": [8, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "ear_guard_l",
+      "from": [-5, -2, -1.5],
+      "size": [1, 3, 3],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "left": { "type": "solid", "colors": ["d"], "outline": "b" }
+      }
+    },
+    {
+      "name": "ear_guard_r",
+      "from": [4, -2, -1.5],
+      "size": [1, 3, 3],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "right": { "type": "solid", "colors": ["d"], "outline": "b" }
+      }
+    },
+    {
+      "name": "bench_mount_l",
+      "from": [-3.5, 4, -3],
+      "size": [1, 1, 6],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "bench_mount_r",
+      "from": [2.5, 4, -3],
+      "size": [1, 1, 6],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "bench_top",
+      "from": [-6, 5, -4.5],
+      "size": [12, 1, 9],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "up": { "type": "stripes", "colors": ["w", "c"], "direction": "horizontal", "period": 1 }
+      }
+    },
+    {
+      "name": "bench_drawer",
+      "from": [-3, 4, 3.5],
+      "size": [4, 1, 1],
+      "fill": { "type": "solid", "colors": ["c"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "cbbc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bench_vise",
+      "from": [-6.5, 4.5, 1.5],
+      "size": [1, 2, 2],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "front": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "anvil_mini",
+      "from": [-4.5, 6, 1.5],
+      "size": [2, 2, 2],
+      "fill": { "type": "solid", "colors": ["d"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["s"] }
+      }
+    },
+    {
+      "name": "blueprint_roll",
+      "from": [-1.5, 6, 2.5],
+      "size": [3, 1, 1],
+      "fill": { "type": "solid", "colors": ["l"] }
+    },
+    {
+      "name": "toolbox",
+      "from": [2.5, 6, 1.5],
+      "size": [3, 2, 2],
+      "fill": { "type": "solid", "colors": ["r"] },
+      "faces": {
+        "up": { "type": "solid", "colors": ["r"], "outline": "s" }
+      }
+    },
+    {
+      "name": "gear_axle",
+      "from": [-2, 7.5, -4.5],
+      "size": [4, 1, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "gear_big_core",
+      "from": [-2.5, 6.5, -3.5],
+      "size": [3, 3, 1],
+      "fill": { "type": "solid", "colors": ["b"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "bbb",
+            "bdb",
+            "bbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gear_big_tooth_t",
+      "from": [-1.5, 9.5, -3.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "gear_big_tooth_b",
+      "from": [-1.5, 5.8, -3.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "gear_big_tooth_l",
+      "from": [-3.5, 7.5, -3.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "gear_big_tooth_r",
+      "from": [0.5, 7.5, -3.5],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "gear_small_core",
+      "from": [1, 6, -3.2],
+      "size": [2, 2, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "gear_small_tooth_t",
+      "from": [1.5, 8, -3.2],
+      "size": [1, 1, 1],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "crane_post",
+      "from": [3.5, 6, -3.5],
+      "size": [1, 6, 1],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "crane_brace",
+      "pivot": [4, 6.5, -3],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 4, 1],
+      "rotation": [35, 0, 0],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "crane_boom",
+      "pivot": [4, 11.5, -3],
+      "from": [-0.5, -0.5, 0],
+      "size": [1, 1, 6],
+      "rotation": [-18, -16, 0],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "crane_hook",
+      "parent": "crane_boom",
+      "pivot": [0, 0, 5.5],
+      "from": [-0.5, -2.5, -0.5],
+      "size": [1, 3, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["s"] }
+    },
+    {
+      "name": "lamp_base",
+      "from": [-5, 6, -1.5],
+      "size": [2, 1, 2],
+      "fill": { "type": "solid", "colors": ["d"] }
+    },
+    {
+      "name": "lamp_stem",
+      "pivot": [-4, 7, -0.5],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 4, 1],
+      "rotation": [10, 0, 14],
+      "fill": { "type": "solid", "colors": ["b"] }
+    },
+    {
+      "name": "lamp_socket",
+      "parent": "lamp_stem",
+      "pivot": [0, 4, 0],
+      "from": [-0.5, 0, -0.5],
+      "size": [1, 1, 1],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["r"] }
+    },
+    {
+      "name": "light_bulb",
+      "parent": "lamp_stem",
+      "pivot": [0, 5, 0],
+      "from": [-1.5, 0, -1.5],
+      "size": [3, 3, 3],
+      "rotation": [0, 0, 0],
+      "fill": {
+        "type": "pixels",
+        "pixels": [
+          "yyy",
+          "yly",
+          "yyy"
+        ]
+      }
+    },
+    {
+      "name": "light_bulb_dome",
+      "parent": "lamp_stem",
+      "pivot": [0, 5, 0],
+      "from": [-1, 3, -1],
+      "size": [2, 1, 2],
+      "rotation": [0, 0, 0],
+      "fill": { "type": "solid", "colors": ["l"] }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "tinkerers_goggles",
+      "nameKey": "hats_port.hat.tinkerers_goggles",
+      "cubes": [
+        {
+          "name": "goggle_strap",
+          "from": [-4.8, 1.5, -2],
+          "size": [1, 1, 6],
+          "fill": { "type": "solid", "colors": ["d"] }
+        },
+        {
+          "name": "goggle_strap_r",
+          "from": [3.8, 1.5, -2],
+          "size": [1, 1, 6],
+          "fill": { "type": "solid", "colors": ["d"] }
+        },
+        {
+          "name": "goggle_lens_l",
+          "from": [-3.5, 1, 4],
+          "size": [3, 2, 1],
+          "fill": { "type": "solid", "colors": ["l"], "outline": "b" }
+        },
+        {
+          "name": "goggle_lens_r",
+          "from": [0.5, 1, 4],
+          "size": [3, 2, 1],
+          "fill": { "type": "solid", "colors": ["l"], "outline": "b" }
+        }
+      ]
+    },
+    {
+      "id": "crane_coil",
+      "nameKey": "hats_port.hat.crane_coil",
+      "cubes": [
+        {
+          "name": "coil_spool",
+          "from": [1.5, 8.2, 1.2],
+          "size": [2, 2, 2],
+          "fill": { "type": "solid", "colors": ["r"], "outline": "b" }
+        },
+        {
+          "name": "coil_cap",
+          "from": [1.5, 10.2, 1.2],
+          "size": [2, 1, 2],
+          "fill": { "type": "solid", "colors": ["b"] }
+        }
+      ]
+    }
+  ]
+}

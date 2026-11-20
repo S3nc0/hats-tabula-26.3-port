@@ -1,0 +1,133 @@
+{
+  "id": "painters_cap",
+  "tier": "common",
+  "nameKey": "hats_port.hat.painters_cap",
+  "descriptionKey": "hats_port.hat.painters_cap.desc",
+  "texture": {
+    "width": 64,
+    "height": 32,
+    "palette": {
+      "w": "#F5F2E9",
+      "r": "#D94B43",
+      "b": "#3C78C4"
+    }
+  },
+  "cubes": [
+    {
+      "name": "paper_cuff_front",
+      "from": [-4.5, 0, 2.5],
+      "size": [9, 2, 2],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wwrwwwwbw",
+            "wwwwbwwww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "paper_cuff_back",
+      "from": [-4.5, 0, -4.5],
+      "size": [9, 2, 2],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "wbwwwwrww",
+            "wwwwrwwww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "paper_crown",
+      "from": [-4, 0.5, -3.5],
+      "size": [8, 3, 7],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "front": {
+          "type": "pixels",
+          "pixels": [
+            "wwbwwwww",
+            "wwwwwrww",
+            "wrwwwwbw"
+          ]
+        },
+        "back": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwrwww",
+            "wbwwwwww",
+            "wwwwwbww"
+          ]
+        },
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "wrwwbww",
+            "wwwwrww",
+            "wwbwwww"
+          ]
+        },
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "wbwwrww",
+            "wwwwbww",
+            "wwrwwww"
+          ]
+        },
+        "up": {
+          "type": "pixels",
+          "pixels": [
+            "wwwwrwww",
+            "wbwwwwbw",
+            "wwwwwwww",
+            "wwwrwwww",
+            "wrwwwwww",
+            "wwwwbwww",
+            "wbwwwwrw"
+          ]
+        }
+      }
+    },
+    {
+      "name": "fold_flap_l",
+      "pivot": [-4.5, 0, 0],
+      "from": [-0.5, 0, -4.5],
+      "size": [1, 2, 9],
+      "rotation": [0, 0, 12],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "left": {
+          "type": "pixels",
+          "pixels": [
+            "wwrwwbwww",
+            "wwwwwwrww"
+          ]
+        }
+      }
+    },
+    {
+      "name": "fold_flap_r",
+      "pivot": [4.5, 0, 0],
+      "from": [-0.5, 0, -4.5],
+      "size": [1, 2, 9],
+      "rotation": [0, 0, -12],
+      "fill": { "type": "solid", "colors": ["w"] },
+      "faces": {
+        "right": {
+          "type": "pixels",
+          "pixels": [
+            "wwwbwwrww",
+            "wwbwwwwww"
+          ]
+        }
+      }
+    }
+  ]
+}
