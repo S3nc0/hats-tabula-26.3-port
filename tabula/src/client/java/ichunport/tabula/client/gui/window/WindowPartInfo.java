@@ -326,7 +326,10 @@ public class WindowPartInfo extends Window<WorkspaceTabula, WindowPartInfo.ViewP
         @Override
         public void onClose()
         {
-            session.removeListener(sessionListener);
+            if(!parent.parent.isDocked(parent))
+            {
+                session.removeListener(sessionListener);
+            }
             super.onClose();
         }
 

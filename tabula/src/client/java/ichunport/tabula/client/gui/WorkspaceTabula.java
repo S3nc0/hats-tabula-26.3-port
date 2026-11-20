@@ -610,6 +610,7 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
             window.disableBringToFront();
             window.disableTitle();
             window.setBorderSize(() -> 0);
+            this.constraint = Constraint.matchParent(this, window, 0);
         }
     }
 
@@ -679,6 +680,7 @@ public class WorkspaceTabula extends Workspace<WorkspaceTabula>
             window.disableUndocking();
             window.disableDrag();
             window.disableBringToFront();
+            this.constraint = Constraint.matchParent(this, window, 1);
         }
     }
 }

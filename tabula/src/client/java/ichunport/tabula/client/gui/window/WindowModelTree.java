@@ -46,7 +46,7 @@ public class WindowModelTree extends Window<WorkspaceTabula, WindowModelTree.Vie
         super(parent);
         setId(ID_WINDOW);
         setView(new ViewModelTree(this));
-        size(112, 114);
+        size(116, 114);
         disableUndocking();
         disableDrag();
     }
@@ -156,7 +156,10 @@ public class WindowModelTree extends Window<WorkspaceTabula, WindowModelTree.Vie
         @Override
         public void onClose()
         {
-            session.removeListener(sessionListener);
+            if(!parent.parent.isDocked(parent))
+            {
+                session.removeListener(sessionListener);
+            }
             super.onClose();
         }
 

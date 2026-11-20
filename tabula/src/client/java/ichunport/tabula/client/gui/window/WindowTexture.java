@@ -51,7 +51,7 @@ public class WindowTexture extends Window<WorkspaceTabula, WindowTexture.ViewTex
         super(parent);
         setId(ID_WINDOW);
         setView(new ViewTexture(this));
-        size(112, 90);
+        size(116, 90);
         disableUndocking();
         disableDrag();
     }
@@ -104,7 +104,7 @@ public class WindowTexture extends Window<WorkspaceTabula, WindowTexture.ViewTex
             ElementButton loadBtn = new ElementButton(this, "tabula.gui.texture.load", (b, mx, my) -> openLoadBrowser());
             loadBtn.setTooltip(I18n.get("tabula.gui.texture.load.tooltip"));
             loadBtn.setId(ID_BTN_LOAD);
-            loadBtn.setSize(32, 14);
+            loadBtn.setSize(31, 14);
             loadBtn.setConstraint(new Constraint(loadBtn)
                     .left(this, Constraint.Property.Type.LEFT, 1)
                     .bottom(this, Constraint.Property.Type.BOTTOM, 1));
@@ -113,9 +113,9 @@ public class WindowTexture extends Window<WorkspaceTabula, WindowTexture.ViewTex
             ElementButton reloadBtn = new ElementButton(this, "tabula.gui.texture.reload", (b, mx, my) -> reloadTexture());
             reloadBtn.setTooltip(I18n.get("tabula.gui.texture.reload.tooltip"));
             reloadBtn.setId(ID_BTN_RELOAD);
-            reloadBtn.setSize(36, 14);
+            reloadBtn.setSize(41, 14);
             reloadBtn.setConstraint(new Constraint(reloadBtn)
-                    .left(loadBtn, Constraint.Property.Type.RIGHT, 2)
+                    .left(loadBtn, Constraint.Property.Type.RIGHT, 1)
                     .bottom(this, Constraint.Property.Type.BOTTOM, 1));
             elements.add(reloadBtn);
 
@@ -124,7 +124,7 @@ public class WindowTexture extends Window<WorkspaceTabula, WindowTexture.ViewTex
             clearBtn.setId(ID_BTN_CLEAR);
             clearBtn.setSize(32, 14);
             clearBtn.setConstraint(new Constraint(clearBtn)
-                    .left(reloadBtn, Constraint.Property.Type.RIGHT, 2)
+                    .left(reloadBtn, Constraint.Property.Type.RIGHT, 1)
                     .bottom(this, Constraint.Property.Type.BOTTOM, 1));
             elements.add(clearBtn);
 
@@ -143,7 +143,10 @@ public class WindowTexture extends Window<WorkspaceTabula, WindowTexture.ViewTex
         @Override
         public void onClose()
         {
-            session.removeListener(sessionListener);
+            if(!parent.parent.isDocked(parent))
+            {
+                session.removeListener(sessionListener);
+            }
             super.onClose();
         }
 

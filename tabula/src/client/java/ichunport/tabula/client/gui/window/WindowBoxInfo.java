@@ -251,7 +251,10 @@ public class WindowBoxInfo extends Window<WorkspaceTabula, WindowBoxInfo.ViewBox
         @Override
         public void onClose()
         {
-            session.removeListener(sessionListener);
+            if(!parent.parent.isDocked(parent))
+            {
+                session.removeListener(sessionListener);
+            }
             super.onClose();
         }
 
