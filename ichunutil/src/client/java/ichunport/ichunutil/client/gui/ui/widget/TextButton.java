@@ -3,27 +3,28 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
-import ichunport.ichunutil.client.gui.ui.UiAnim;
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
 import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
+import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
-
 import java.util.function.Consumer;
 
-/** A labelled button in one of four ADR-010 variants. Enter/Space press it (vanilla {@code AbstractButton}). */
+/** A labelled button in one of four Cobble M3 variants. Enter/Space press it (vanilla {@code AbstractButton}). */
 public class TextButton extends AbstractButton
 {
     public enum Variant { PRIMARY, SECONDARY, GHOST, DANGER }
 
     private final Variant variant;
     private final Consumer<TextButton> action;
-    private final UiAnim hover = new UiAnim(0F);
+    private boolean onBackdrop;
 
     public TextButton(int x, int y, int width, int height, Component label, Variant variant, Consumer<TextButton> action)
     {
@@ -54,65 +55,59 @@ public class TextButton extends AbstractButton
         return active && isHovered() && Minecraft.getInstance().mouseHandler.isLeftPressed();
     }
 
+    /**
+     * Text buttons sit on a Panel by default (label in {@code textPrimary}); on the screen backdrop they need the
+     * white, shadowed label. Only affects {@link Variant#GHOST}.
+     */
+    public TextButton onBackdrop(boolean onBackdrop)
+    {
+        this.onBackdrop = onBackdrop;
+        return this;
+    }
+
+    /**
+     * Cobble M3: PRIMARY is the filled green button (one per screen), SECONDARY the vanilla stone button, DANGER the
+     * red one for confirm screens, GHOST a text link. Hover and keyboard focus are one state (white border, yellow
+     * label); press has no visual (vanilla plays the click sound).
+     */
     @Override
     protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
     {
-        UiTokens t = UiTheme.tokens();
-        hover.target(active && isHovered() ? 1F : 0F);
-        float h = hover.get();
-        int fill, border, text;
-        if(!active)
+        boolean lit = active && isHoveredOrFocused();
+        if(variant == Variant.GHOST)
         {
-            fill = t.disabledFill();
-            border = t.disabledFill();
-            text = t.disabledText();
+            int color = !active ? UiTheme.tokens().textMuted() : onBackdrop ? Cobble.FMT_WHITE : UiTheme.tokens().textPrimary();
+            Component label = lit ? getMessage().copy().withStyle(s -> s.withUnderlined(true)) : getMessage();
+            Font font = UiDraw.font();
+            String shown = UiDraw.truncate(font, label.getString(), getWidth() - 2);
+            Component text = shown.equals(label.getString()) ? label : Component.literal(shown).withStyle(label.getStyle());
+            g.text(font, text, getX() + (getWidth() - font.width(text)) / 2, getY() + (getHeight() - 8) / 2, color, onBackdrop && active);
+            extractTruncationTooltip(g, shown, mouseX, mouseY);
+            return;
         }
-        else
+        WidgetSprites sprites = switch(variant)
         {
-            switch(variant)
-            {
-                case PRIMARY -> {
-                    fill = UiDraw.mix(t.accent(), t.textPrimary(), 0.15F * h);
-                    border = fill;
-                    text = t.accentText();
-                }
-                case DANGER -> {
-                    fill = UiDraw.mix(t.surfaceRaised(), t.danger(), 0.25F * h);
-                    border = t.danger();
-                    text = t.danger();
-                }
-                case GHOST -> {
-                    fill = UiDraw.mix(t.surfaceHover() & 0x00FFFFFF, t.surfaceHover(), h);
-                    border = fill;
-                    text = t.textPrimary();
-                }
-                default -> {
-                    fill = UiDraw.mix(t.surfaceRaised(), t.surfaceHover(), h);
-                    border = t.border();
-                    text = t.textPrimary();
-                }
-            }
-            if(pressed())
-            {
-                fill = variant == Variant.PRIMARY ? UiDraw.mix(t.accent(), 0xFF000000, 0.15F) : t.surfacePressed();
-            }
-        }
-        UiDraw.box(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL, fill, border);
-        extractLabel(g, text, mouseX, mouseY);
-        if(UiDraw.showFocus(isFocused()))
-        {
-            UiDraw.focusRing(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL);
-        }
+            case PRIMARY -> Cobble.BUTTON_PRIMARY;
+            case DANGER -> Cobble.BUTTON_DANGER;
+            default -> Cobble.BUTTON;
+        };
+        UiDraw.stone(g, sprites, getX(), getY(), getWidth(), getHeight(), active, lit);
+        extractLabel(g, UiDraw.buttonLabelColor(active, lit), mouseX, mouseY);
     }
 
     protected void extractLabel(GuiGraphicsExtractor g, int color, int mouseX, int mouseY)
     {
         int room = getWidth() - 2 * UiTokens.XS;
-        String full = getMessage().getString();
-        String shown = UiDraw.truncate(UiDraw.font(), full, room);
+        String shown = UiDraw.truncate(UiDraw.font(), getMessage().getString(), room);
         int w = UiDraw.font().width(shown);
-        g.text(UiDraw.font(), shown, getX() + (getWidth() - w) / 2, getY() + (getHeight() - 8) / 2, color, false);
-        if(!shown.equals(full) && isHovered())
+        // vanilla draws button labels with the drop shadow, except on inactive buttons
+        g.text(UiDraw.font(), shown, getX() + (getWidth() - w) / 2, getY() + (getHeight() - 8) / 2, color, active);
+        extractTruncationTooltip(g, shown, mouseX, mouseY);
+    }
+
+    private void extractTruncationTooltip(GuiGraphicsExtractor g, String shown, int mouseX, int mouseY)
+    {
+        if(!shown.equals(getMessage().getString()) && isHovered())
         {
             g.setTooltipForNextFrame(UiDraw.font(), getMessage(), mouseX, mouseY);
         }

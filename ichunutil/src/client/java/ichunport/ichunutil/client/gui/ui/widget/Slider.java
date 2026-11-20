@@ -4,10 +4,7 @@
 package ichunport.ichunutil.client.gui.ui.widget;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import ichunport.ichunutil.client.gui.ui.UiDraw;
-import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
@@ -97,29 +94,6 @@ public final class Slider extends AbstractSliderButton
         return super.keyPressed(event);
     }
 
-    @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
-    {
-        UiTokens t = UiTheme.tokens();
-        if(isHovered() && active)
-        {
-            UiDraw.rect(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL, t.surfaceHover());
-        }
-        int textY = getY() + 1;
-        String valueText = format.apply(getValue());
-        int vw = UiDraw.font().width(valueText);
-        UiDraw.label(g, name, getX() + UiTokens.XS, textY, getWidth() - vw - 3 * UiTokens.XS, active ? t.textSecondary() : t.disabledText(), mouseX, mouseY);
-        g.text(UiDraw.font(), valueText, getRight() - UiTokens.XS - vw, textY, active ? t.textPrimary() : t.disabledText(), false);
-        int trackX = getX() + UiTokens.XS, trackW = getWidth() - 2 * UiTokens.XS, trackY = getBottom() - 5;
-        UiDraw.rect(g, trackX, trackY, trackW, 2, 0, active ? t.border() : t.disabledFill());
-        int filled = (int)Math.round(value * trackW);
-        UiDraw.rect(g, trackX, trackY, filled, 2, 0, active ? t.accent() : t.disabledText());
-        int knobX = trackX + filled - 2;
-        UiDraw.rect(g, knobX, trackY - 2, 5, 6, 1, active ? t.textPrimary() : t.disabledText());
-        if(UiDraw.showFocus(isFocused()))
-        {
-            UiDraw.focusRing(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL);
-        }
-        handleCursor(g);
-    }
+    // Rendering is vanilla AbstractSliderButton's: the widget/slider track and handle sprites with "Option: Value"
+    // centred in white (Cobble M3 Slider).
 }
