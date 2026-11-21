@@ -93,6 +93,8 @@ public final class TabulaEditorScreen extends UiScreen
 
     // Active widgets & labels for partial updates
     private final List<TextButton> menuButtons = new ArrayList<>();
+    private final Map<EditorViewport.GizmoMode, TextButton> gizmoButtons = new LinkedHashMap<>();
+    private @Nullable TextButton compactGizmoButton;
     private @Nullable OutlinerList outliner;
     private @Nullable TextButton addPartButton;
     private @Nullable TextButton addBoxButton;
@@ -188,6 +190,8 @@ public final class TabulaEditorScreen extends UiScreen
         session.removeListener(sessionListener);
         session.addListener(sessionListener);
         menuButtons.clear();
+        gizmoButtons.clear();
+        compactGizmoButton = null;
         inspectorWidgets.clear();
         inspectorLabels.clear();
         inspectorFields.clear();
@@ -305,25 +309,56 @@ public final class TabulaEditorScreen extends UiScreen
         if(width >= 640)
         {
             EditorViewport.GizmoMode[] modes = EditorViewport.GizmoMode.values();
-            String[] shortKeys = { "tabula.editor.gizmo.move", "tabula.editor.gizmo.rotate", "tabula.editor.gizmo.scale" };
             int gx = rightEdge;
             for(int i = modes.length - 1; i >= 0; i--)
             {
                 EditorViewport.GizmoMode mode = modes[i];
-                Component label = Component.translatable(shortKeys[i]);
+                Component label = gizmoModeLabel(mode);
                 int mw = Math.max(34, font.width(label) + 2 * UiTokens.XS + 2);
                 gx -= mw + 2;
-                boolean activeMode = viewport.gizmoMode() == mode;
                 TextButton gBtn = new TextButton(gx, by, mw, UiTokens.CONTROL_HEIGHT, label,
-                        TextButton.Variant.SECONDARY, b -> setGizmoMode(mode));
-                if(activeMode)
+                        TextButton.Variant.SECONDARY, b -> setGizmoMode(mode))
                 {
-                    gBtn.setTooltip(Tooltip.create(Component.translatable("tabula.editor.gizmo.active", label)));
-                }
+                    @Override
+                    protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
+                    {
+                        super.extractContents(g, mouseX, mouseY, a);
+                        if(viewport.gizmoMode() == mode)
+                        {
+                            g.fill(getX() + 3, getBottom() - 3, getRight() - 3, getBottom() - 1, Cobble.FMT_GOLD);
+                        }
+                    }
+                };
+                gizmoButtons.put(mode, gBtn);
                 addRenderableWidget(gBtn);
             }
             rightEdge = gx - UiTokens.XS;
         }
+        else
+        {
+            int maxW = 44;
+            for(EditorViewport.GizmoMode m : EditorViewport.GizmoMode.values())
+            {
+                maxW = Math.max(maxW, font.width(gizmoModeLabel(m)) + 2 * UiTokens.XS + 2);
+            }
+            if(rightEdge - bx >= maxW + UiTokens.XS)
+            {
+                int gx = rightEdge - maxW;
+                compactGizmoButton = new TextButton(gx, by, maxW, UiTokens.CONTROL_HEIGHT,
+                        gizmoModeLabel(viewport.gizmoMode()), TextButton.Variant.SECONDARY, b -> cycleGizmoMode())
+                {
+                    @Override
+                    protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
+                    {
+                        super.extractContents(g, mouseX, mouseY, a);
+                        g.fill(getX() + 3, getBottom() - 3, getRight() - 3, getBottom() - 1, Cobble.FMT_GOLD);
+                    }
+                };
+                addRenderableWidget(compactGizmoButton);
+                rightEdge = gx - UiTokens.XS;
+            }
+        }
+        updateGizmoToolbarState();
 
         titleX = bx + UiTokens.XS;
         titleW = Math.max(0, rightEdge - titleX);
@@ -1283,12 +1318,43 @@ public final class TabulaEditorScreen extends UiScreen
         session.duplicateSelected();
     }
 
+    private static Component gizmoModeLabel(EditorViewport.GizmoMode mode)
+    {
+        return switch(mode)
+        {
+            case MOVE -> Component.translatable("tabula.editor.gizmo.move");
+            case ROTATE -> Component.translatable("tabula.editor.gizmo.rotate");
+            case SCALE -> Component.translatable("tabula.editor.gizmo.scale");
+        };
+    }
+
+    private void cycleGizmoMode()
+    {
+        EditorViewport.GizmoMode[] modes = EditorViewport.GizmoMode.values();
+        setGizmoMode(modes[(viewport.gizmoMode().ordinal() + 1) % modes.length]);
+    }
+
     private void setGizmoMode(EditorViewport.GizmoMode mode)
     {
         viewport.setGizmoMode(mode);
-        if(width >= 640)
+        updateGizmoToolbarState();
+    }
+
+    private void updateGizmoToolbarState()
+    {
+        EditorViewport.GizmoMode active = viewport.gizmoMode();
+        for(Map.Entry<EditorViewport.GizmoMode, TextButton> entry : gizmoButtons.entrySet())
         {
-            rebuildWidgets();
+            Component label = gizmoModeLabel(entry.getKey());
+            entry.getValue().setTooltip(entry.getKey() == active
+                    ? Tooltip.create(Component.translatable("tabula.editor.gizmo.active", label))
+                    : null);
+        }
+        if(compactGizmoButton != null)
+        {
+            Component label = gizmoModeLabel(active);
+            compactGizmoButton.setMessage(label);
+            compactGizmoButton.setTooltip(Tooltip.create(Component.translatable("tabula.editor.gizmo.active", label)));
         }
     }
 
@@ -2022,7 +2088,7 @@ public final class TabulaEditorScreen extends UiScreen
         {
             String name = session.project().name().isEmpty() ? "Untitled" : session.project().name();
             String dirty = session.isDirty() ? "*" : "";
-            String modeSuffix = width >= 460 && width < 640 ? " [" + viewport.gizmoMode().name().charAt(0) + "]" : "";
+            String modeSuffix = width < 640 && compactGizmoButton == null ? " [" + viewport.gizmoMode().name().charAt(0) + "]" : "";
             UiDraw.label(g, Component.literal(name + dirty + modeSuffix), titleX, (TOOLBAR_H - 8) / 2, titleW, t.textPrimary(), mouseX, mouseY);
         }
 
