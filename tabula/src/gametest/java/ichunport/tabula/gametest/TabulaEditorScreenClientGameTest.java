@@ -195,6 +195,34 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
             check(context.computeOnClient(mc -> ProjectEdits.findPart(editor(mc).session().project(), firstPartId).orElseThrow().name().equals(origPartName)),
                     "Ctrl/Cmd+Z restores original part name");
 
+            // 6b. Blur-commit on outliner selection change & inline rename -> clicking Inspector field preserves Inspector focus.
+            clickOutlinerNode(context, firstBoxId);
+            clickInspectorField(context, "box.posX");
+            clearFocusedField(context);
+            input.typeChars("12.5");
+            context.waitTick();
+            clickOutlinerNode(context, firstPartId);
+            check(context.computeOnClient(mc -> firstPartId.equals(editor(mc).session().selected())
+                            && Math.abs(ProjectEdits.findBox(editor(mc).session().project(), firstBoxId).orElseThrow().posX() - 12.5F) < 0.001F),
+                    "clicking outliner row commits uncommitted Inspector NumberField before switching selection");
+            undo(context);
+            check(context.computeOnClient(mc -> Math.abs(ProjectEdits.findBox(editor(mc).session().project(), firstBoxId).orElseThrow().posX() - origPosX) < 0.001F),
+                    "Ctrl/Cmd+Z restored box.posX after selection-change commit");
+
+            doubleClickOutlinerNode(context, firstPartId);
+            clearFocusedField(context);
+            input.typeChars("HeadRenamed");
+            context.waitTick();
+            clickInspectorField(context, "part.rotPX");
+            check(context.computeOnClient(mc -> ProjectEdits.findPart(editor(mc).session().project(), firstPartId).orElseThrow().name().equals("HeadRenamed")
+                            && editor(mc).inspectorField("part.rotPX") != null
+                            && editor(mc).inspectorField("part.rotPX").isFocused()),
+                    "clicking Inspector field commits inline rename without stealing focus back to outliner");
+            clickEmptyArea(context);
+            undo(context);
+            check(context.computeOnClient(mc -> ProjectEdits.findPart(editor(mc).session().project(), firstPartId).orElseThrow().name().equals(origPartName)),
+                    "Ctrl/Cmd+Z restored part name after inline rename blur commit");
+
             // 7. Drag-to-reparent in outliner + undo.
             context.runOnClient(mc -> editor(mc).session().select(null));
             clickButtonByText(context, Component.translatable("tabula.gui.tree.addPart").getString());
@@ -239,12 +267,60 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
             input.pressKey(InputConstants.KEY_ESCAPE);
             context.waitForScreen(TabulaEditorScreen.class);
 
-            // 9. Project Properties modal: inspect both tabs & layout.
+            // 8c. Lock parent part: verify child box Inspector, +B, Delete, reparent drop onto locked part, and gizmo drag are blocked.
+            clickOutlinerLock(context, firstPartId);
+            check(context.computeOnClient(mc -> editor(mc).isLocked(firstPartId) && editor(mc).isEffectivelyLocked(firstBoxId)),
+                    "locking parent part effectively locks child box");
+            clickOutlinerNode(context, firstBoxId);
+            check(context.computeOnClient(mc -> editor(mc).inspectorField("box.posX") != null
+                            && !editor(mc).inspectorField("box.posX").active
+                            && hasDisabledButton(mc, Component.translatable("tabula.gui.tree.addBox").getString())),
+                    "locked child box disables Inspector editing and +B button");
+            clickEmptyArea(context);
+            input.pressKey(InputConstants.KEY_DELETE);
+            context.waitTick();
+            check(context.computeOnClient(mc -> ProjectEdits.findBox(editor(mc).session().project(), firstBoxId).isPresent()),
+                    "Delete key does not delete box under locked parent");
+            dragOutlinerNode(context, addedPartId, firstPartId);
+            check(context.computeOnClient(mc -> ProjectEdits.parentOf(editor(mc).session().project(), addedPartId).isEmpty()),
+                    "dragging unlocked part onto locked target part is blocked");
+            checkLockedGizmoBlocked(context, firstBoxId);
+            clickOutlinerLock(context, firstPartId);
+            check(context.computeOnClient(mc -> !editor(mc).isLocked(firstPartId)
+                            && editor(mc).inspectorField("box.posX") != null
+                            && editor(mc).inspectorField("box.posX").active),
+                    "unlocking parent part re-enables child box Inspector");
+            clickOutlinerNode(context, addedPartId);
+            clickEmptyArea(context);
+            input.pressKey(InputConstants.KEY_DELETE);
+            context.waitTick();
+            check(context.computeOnClient(mc -> ProjectEdits.findPart(editor(mc).session().project(), addedPartId).isEmpty()),
+                    "cleanup removed temporary test part");
+            clickOutlinerNode(context, firstBoxId);
+
+            // 9. Project Properties modal: inspect both tabs, blur-commit on Apply, and 320x180 compact layout.
+            int origTexW = context.computeOnClient(mc -> editor(mc).session().project().texWidth());
             clickMenuAction(context, "Tools", Component.translatable("tabula.editor.menu.projectProps").getString());
             context.waitForScreen(TabulaProjectPropsScreen.class);
             context.waitTicks(2);
             checkLayout(context, "project_props_project_tab");
             context.takeScreenshot("tabula_editor_props_classic");
+            clickWidgetByText(context, Component.translatable("tabula.editor.props.texW").getString());
+            clearFocusedField(context);
+            input.typeChars("128");
+            context.waitTick();
+            clickButtonByText(context, Component.translatable("tabula.editor.props.apply").getString());
+            context.waitForScreen(TabulaEditorScreen.class);
+            context.waitTicks(2);
+            check(context.computeOnClient(mc -> editor(mc).session().project().texWidth() == 128),
+                    "Apply in Project Properties commits focused uncommitted NumberField");
+            undo(context);
+            check(context.computeOnClient(mc -> editor(mc).session().project().texWidth() == origTexW),
+                    "Ctrl/Cmd+Z restores project texWidth");
+
+            clickMenuAction(context, "Tools", Component.translatable("tabula.editor.menu.projectProps").getString());
+            context.waitForScreen(TabulaProjectPropsScreen.class);
+            context.waitTicks(2);
             // Switch to Hat Metadata tab and verify layout too.
             context.runOnClient(mc -> {
                 if(mc.gui.screen() instanceof TabulaProjectPropsScreen props)
@@ -261,8 +337,28 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
             });
             context.waitTicks(2);
             checkLayout(context, "project_props_hat_tab");
+            input.resizeWindow(1280, 720);
+            setScale(context, 4);
+            checkLayout(context, "project_props_hat_320x180");
+            context.runOnClient(mc -> {
+                if(mc.gui.screen() instanceof TabulaProjectPropsScreen props)
+                {
+                    for(GuiEventListener child : props.children())
+                    {
+                        if(child instanceof Tabs tabs)
+                        {
+                            tabs.select(0);
+                            break;
+                        }
+                    }
+                }
+            });
+            context.waitTicks(2);
+            checkLayout(context, "project_props_project_320x180");
             input.pressKey(InputConstants.KEY_ESCAPE);
             context.waitForScreen(TabulaEditorScreen.class);
+            input.resizeWindow(1920, 1080);
+            setScale(context, 2);
 
             // 10. Save As + Export to Hats + New + Open roundtrip.
             clickMenuAction(context, "File", Component.translatable("tabula.editor.menu.saveAs").getString());
@@ -290,7 +386,7 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
             check(Files.isRegularFile(exportedHatFile) && hatRead instanceof TblReadResult.Ok,
                     "Export to Hats wrote valid config/hats/gametest_m3_hat.tbl");
 
-            clickMenuAction(context, "File", Component.translatable("tabula.gui.button.new").getString());
+            clickMenuAction(context, "File", Component.translatable("tabula.editor.menu.new").getString());
             context.waitForScreen(TabulaProjectPropsScreen.class);
             clickButtonByText(context, Component.translatable("tabula.editor.props.create").getString());
             context.waitForScreen(TabulaEditorScreen.class);
@@ -494,8 +590,19 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
             context.takeScreenshot("tabula_editor_" + theme + "_854x480");
         }
 
-        // Narrow breakpoint (< 420) check: 800x480 at GUI scale 2 (width = 400 < 420).
+        // Compact gizmo cycle button check at 854x480 scale 2 (width 427 < 640).
         context.runOnClient(mc -> UiTheme.select("classic"));
+        clickButtonByText(context, Component.translatable("tabula.editor.gizmo.move").getString());
+        check(context.computeOnClient(mc -> editor(mc).viewport().gizmoMode() == EditorViewport.GizmoMode.ROTATE),
+                "compact gizmo button cycles Move -> Rotate");
+        clickButtonByText(context, Component.translatable("tabula.editor.gizmo.rotate").getString());
+        check(context.computeOnClient(mc -> editor(mc).viewport().gizmoMode() == EditorViewport.GizmoMode.SCALE),
+                "compact gizmo button cycles Rotate -> Scale");
+        clickButtonByText(context, Component.translatable("tabula.editor.gizmo.scale").getString());
+        check(context.computeOnClient(mc -> editor(mc).viewport().gizmoMode() == EditorViewport.GizmoMode.MOVE),
+                "compact gizmo button cycles Scale -> Move");
+
+        // Narrow breakpoint (< 420) check: 800x480 at GUI scale 2 (width = 400 < 420).
         input.resizeWindow(800, 480);
         setScale(context, 2);
         check(context.computeOnClient(mc -> mc.gui.screen().width < 420), "window entered narrow mode (< 420)");
@@ -523,6 +630,38 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
                 context.takeScreenshot("tabula_editor_narrow_classic");
             }
         }
+
+        // Shortest supported screen (1280x720 at GUI scale 4 = 320x180): scrollable Inspector + all narrow tabs clean.
+        input.resizeWindow(1280, 720);
+        setScale(context, 4);
+        for(int i = 0; i < narrowNames.length; i++)
+        {
+            int idx = i;
+            String tabName = narrowNames[i];
+            context.runOnClient(mc -> {
+                for(GuiEventListener l : mc.gui.screen().children())
+                {
+                    if(l instanceof Tabs tabs)
+                    {
+                        tabs.select(idx);
+                        break;
+                    }
+                }
+            });
+            context.waitTick();
+            checkLayout(context, "classic_narrow_320x180_" + tabName);
+        }
+        context.runOnClient(mc -> {
+            for(GuiEventListener l : mc.gui.screen().children())
+            {
+                if(l instanceof Tabs tabs)
+                {
+                    tabs.select(0);
+                    break;
+                }
+            }
+        });
+        context.waitTick();
 
         // Menu popup open screenshot at 1920x1080 scale 2 Classic.
         input.resizeWindow(1920, 1080);
@@ -622,6 +761,37 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
         context.waitTick();
     }
 
+    private static void clickWidgetByText(ClientGameTestContext context, String text)
+    {
+        double[] pos = context.computeOnClient(mc -> {
+            Screen screen = mc.gui.screen();
+            for(AbstractWidget w : Screens.getWidgets(screen))
+            {
+                if(w.visible && w.getMessage().getString().equals(text))
+                {
+                    return toWindow(mc, w.getX() + 6D, w.getY() + w.getHeight() / 2D);
+                }
+            }
+            throw new AssertionError("no widget with text '" + text + "' on " + screen);
+        });
+        context.getInput().setCursorPos(pos[0], pos[1]);
+        context.waitTick();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+    }
+
+    private static boolean hasDisabledButton(Minecraft mc, String text)
+    {
+        for(AbstractWidget w : Screens.getWidgets(mc.gui.screen()))
+        {
+            if(w.visible && w.getMessage().getString().equals(text))
+            {
+                return !w.active;
+            }
+        }
+        return false;
+    }
+
     private static void clickOutlinerNode(ClientGameTestContext context, String id)
     {
         double[] pos = context.computeOnClient(mc -> {
@@ -637,6 +807,72 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
         context.waitTick();
         context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
         context.waitTick();
+    }
+
+    private static void clickOutlinerLock(ClientGameTestContext context, String id)
+    {
+        double[] pos = context.computeOnClient(mc -> {
+            OutlinerList list = editor(mc).outliner();
+            int[] bounds = list.lockBounds(id);
+            if(bounds == null)
+            {
+                throw new AssertionError("outliner lock missing for " + id);
+            }
+            return toWindow(mc, bounds[0] + bounds[2] / 2D, bounds[1] + bounds[3] / 2D);
+        });
+        context.getInput().setCursorPos(pos[0], pos[1]);
+        context.waitTick();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+    }
+
+    private static void checkLockedGizmoBlocked(ClientGameTestContext context, String boxId)
+    {
+        context.runOnClient(mc -> {
+            EditorViewport v = editor(mc).viewport();
+            v.setView(EditorViewport.View.ISO);
+            v.setGizmoMode(EditorViewport.GizmoMode.MOVE);
+            editor(mc).session().select(boxId);
+            v.focusSelection();
+        });
+        context.waitTicks(2);
+        float[] before = context.computeOnClient(mc -> gizmoValues(editor(mc).session().project(), EditorViewport.GizmoMode.MOVE, boxId));
+        int undoBefore = context.computeOnClient(mc -> editor(mc).session().history().undoSize());
+        double[][] handle = context.computeOnClient(mc -> {
+            EditorViewport v = editor(mc).viewport();
+            Gizmo.Handles h = Gizmo.handles(editor(mc).session().project(), boxId, v.camera);
+            if(h == null)
+            {
+                throw new AssertionError("no MOVE gizmo for locked " + boxId);
+            }
+            int axis = 0;
+            for(int a = 1; a < 3; a++)
+            {
+                if(h.perUnit()[a].length() > h.perUnit()[axis].length())
+                {
+                    axis = a;
+                }
+            }
+            Vector2f end = new Vector2f(h.ends()[axis]).add(v.centreX(), v.centreY());
+            Vector2f dir = new Vector2f(h.ends()[axis]).sub(h.origin()).normalize();
+            double scale = mc.getWindow().getScreenWidth() / (double)mc.getWindow().getGuiScaledWidth();
+            return new double[][] { toWindow(mc, end.x, end.y), { dir.x * scale, dir.y * scale } };
+        });
+        input(context).setCursorPos(handle[0][0], handle[0][1]);
+        context.waitTick();
+        input(context).holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+        for(int i = 1; i <= 5; i++)
+        {
+            input(context).setCursorPos(handle[0][0] + handle[1][0] * 3 * i, handle[0][1] + handle[1][1] * 3 * i);
+            context.waitTick();
+        }
+        input(context).releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+        context.waitTick();
+        float[] after = context.computeOnClient(mc -> gizmoValues(editor(mc).session().project(), EditorViewport.GizmoMode.MOVE, boxId));
+        int undoAfter = context.computeOnClient(mc -> editor(mc).session().history().undoSize());
+        check(java.util.Arrays.equals(before, after) && undoAfter == undoBefore,
+                "locked selection blocks MOVE gizmo drag and adds no undo step");
     }
 
     private static void doubleClickOutlinerNode(ClientGameTestContext context, String id)

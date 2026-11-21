@@ -1490,7 +1490,7 @@ public final class TabulaEditorScreen extends UiScreen
     private List<MenuPopup.Entry> buildFileMenu()
     {
         return List.of(
-                new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.new"), "Ctrl+N", null, true, this::onNewProject),
+                new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.new"), "Ctrl+N", null, true, this::onNewProject),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.newHat"), null, null, true, this::onNewHat),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.open"), "Ctrl+O", null, true, this::onOpenProject),
                 new MenuPopup.Entry.Separator(),
@@ -1920,6 +1920,18 @@ public final class TabulaEditorScreen extends UiScreen
         if(getFocused() instanceof EditBox eb && eb != renamingField && !eb.isMouseOver(event.x(), event.y()))
         {
             setFocused(null);
+        }
+        if(renamingField != null && renamingField.isMouseOver(event.x(), event.y()))
+        {
+            if(renamingField.mouseClicked(event, doubleClick))
+            {
+                super.setFocused(renamingField);
+                if(event.button() == InputConstants.MOUSE_BUTTON_LEFT)
+                {
+                    setDragging(true);
+                }
+                return true;
+            }
         }
         if(inspectorMaxScroll > 0 && event.button() == InputConstants.MOUSE_BUTTON_LEFT
                 && event.x() >= inspectorRect.right() - VirtualGrid.SCROLLBAR_W - 2
