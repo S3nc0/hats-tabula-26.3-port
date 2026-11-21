@@ -28,6 +28,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.TestInput;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -37,9 +38,14 @@ import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class HatsMenuClientGameTest implements FabricClientGameTest
 {
@@ -204,7 +210,8 @@ public class HatsMenuClientGameTest implements FabricClientGameTest
                 int cellW = Math.max(48, (availW - (cols - 1) * 4) / cols);
                 int col = idx % cols;
                 int row = idx / cols;
-                return toWindow(mc, g.getX() + col * (cellW + 4) + cellW / 2D, g.getY() + row * 78 + 20);
+                int rowStep = screen(mc).hatCellHeight() + 4;
+                return toWindow(mc, g.getX() + col * (cellW + 4) + cellW / 2D, g.getY() + row * rowStep + 20);
             });
             input.setCursorPos(targetCell[0], targetCell[1]);
             context.waitTick();
@@ -270,6 +277,72 @@ public class HatsMenuClientGameTest implements FabricClientGameTest
             check(ownedHat2.name().equals(afterRandom),
                     "Random Owned Hat switches selection to another owned hat (" + afterRandom + ")");
 
+            // 8b. Select a hat with accessories, verify accessory widgets precede trailing footer controls in Tab order.
+            String accessoryHatName = snapshot.hats().values().stream()
+                    .filter(h -> !h.accessories().isEmpty())
+                    .map(HatInfo::name)
+                    .findFirst()
+                    .orElse(null);
+            if(accessoryHatName != null)
+            {
+                context.runOnClient(mc -> {
+                    HatsScreen s = screen(mc);
+                    List<HatPart> items = s.hatGrid().items();
+                    for(int i = 0; i < items.size(); i++)
+                    {
+                        if(items.get(i).name().equals(accessoryHatName))
+                        {
+                            s.hatGrid().select(i);
+                            break;
+                        }
+                    }
+                });
+                context.waitTicks(2);
+                check(context.computeOnClient(mc -> {
+                    HatsScreen s = screen(mc);
+                    List<? extends GuiEventListener> children = s.children();
+                    int wearIdx = children.indexOf(s.wearButton());
+                    int optIdx = children.indexOf(s.optionsButton());
+                    List<AbstractWidget> acc = s.accessoryWidgets();
+                    if(acc.isEmpty() || wearIdx < 0 || optIdx < 0)
+                    {
+                        return false;
+                    }
+                    for(AbstractWidget w : acc)
+                    {
+                        int idx = children.indexOf(w);
+                        if(idx < 0 || idx > wearIdx || idx > optIdx)
+                        {
+                            return false;
+                        }
+                    }
+                    return true;
+                }), "accessory widgets precede Wear and Options in Screen Tab order for " + accessoryHatName);
+            }
+
+            // 8c. Take Off clears both model selection and VirtualGrid highlight, then restore ownedHat1.
+            clickWidget(context, mc -> screen(mc).takeOffButton());
+            context.waitTicks(2);
+            check(context.computeOnClient(mc ->
+                    !screen(mc).model().selected().isAHat() && screen(mc).hatGrid().selectedIndex() == -1),
+                    "Take Off clears model and VirtualGrid selection");
+
+            // 8d. disableHatNameRenderInHatSelector config toggle renders cleanly without throwing.
+            boolean prevDisableNames = context.computeOnClient(mc -> {
+                boolean prev = HatsClient.configClient.disableHatNameRenderInHatSelector;
+                HatsClient.configClient.disableHatNameRenderInHatSelector = true;
+                return prev;
+            });
+            try
+            {
+                context.waitTicks(2);
+                check(true, "disableHatNameRenderInHatSelector renders cleanly");
+            }
+            finally
+            {
+                context.runOnClient(mc -> HatsClient.configClient.disableHatNameRenderInHatSelector = prevDisableNames);
+            }
+
             // Re-select ownedHat1 so screenshots showcase a coloured/favourited hat with accessories.
             context.runOnClient(mc -> {
                 HatsScreen s = screen(mc);
@@ -285,23 +358,23 @@ public class HatsMenuClientGameTest implements FabricClientGameTest
             });
             context.waitTicks(3);
 
-            // 9. Bounds checks & Screenshots at GUI scale 2 & 4 (1920x1080) and 854x480, across Classic and Dark themes.
+            // 9. Bounds checks & Screenshots at GUI scale 2 & 4 (1920x1080), 854x480, and narrow 400x240 (800x480 scale 2).
             check(context.computeOnClient(mc -> screen(mc).tierProgressBars().size() == EnumRarity.values().length),
                     "footer displays per-tier Progress XP bars");
             for(String theme : new String[] { "classic", "dark" })
             {
                 context.runOnClient(mc -> UiTheme.select(theme));
                 input.resizeWindow(1920, 1080);
-                input.setCursorPos(0, 0);
                 for(int scale : new int[] { 2, 4 })
                 {
                     setScale(context, scale);
+                    input.setCursorPos(1, 1);
+                    context.waitTick();
                     assertCleanLayout(context, theme + "_scale" + scale);
                     context.takeScreenshot("hats_menu_" + theme + "_scale" + scale);
                 }
                 input.resizeWindow(854, 480);
                 setScale(context, 2);
-                input.setCursorPos(0, 0);
                 // Check all 3 detail sub-tabs (Preview, Details, Style) fit cleanly at 854x480
                 for(int dt = 1; dt <= 2; dt++)
                 {
@@ -321,18 +394,66 @@ public class HatsMenuClientGameTest implements FabricClientGameTest
                         screen(mc).detailTabs().select(0);
                     }
                 });
+                input.setCursorPos(1, 1);
                 context.waitTick();
                 assertCleanLayout(context, theme + "_854x480");
                 context.takeScreenshot("hats_menu_" + theme + "_854x480");
+
+                // Narrow single-column viewport (< 420 wide): 800x480 at GUI scale 2 = 400x240.
+                input.resizeWindow(800, 480);
+                setScale(context, 2);
+                check(context.computeOnClient(mc -> screen(mc).sectionTabs() != null),
+                        theme + "_400x240 enables top section tabs");
+                for(int sec = 0; sec <= 2; sec++)
+                {
+                    final int sTab = sec;
+                    context.runOnClient(mc -> screen(mc).sectionTabs().select(sTab));
+                    context.waitTick();
+                    if(sec == 2)
+                    {
+                        for(int dt = 0; dt <= 2; dt++)
+                        {
+                            final int dTab = dt;
+                            context.runOnClient(mc -> {
+                                if(screen(mc).detailTabs() != null)
+                                {
+                                    screen(mc).detailTabs().select(dTab);
+                                }
+                            });
+                            context.waitTick();
+                            assertCleanLayout(context, theme + "_400x240_section2_detail" + dt);
+                        }
+                        context.runOnClient(mc -> {
+                            if(screen(mc).detailTabs() != null)
+                            {
+                                screen(mc).detailTabs().select(0);
+                            }
+                        });
+                    }
+                    else
+                    {
+                        assertCleanLayout(context, theme + "_400x240_section" + sec);
+                    }
+                }
+                context.runOnClient(mc -> screen(mc).sectionTabs().select(0));
+                input.setCursorPos(1, 1);
+                context.waitTick();
+                if("classic".equals(theme))
+                {
+                    context.takeScreenshot("hats_menu_classic_400x240");
+                }
             }
 
-            // Restore window dimensions & scale, then verify Esc closes HatsScreen.
+            // 10. Restore window dimensions & scale, then verify Esc closes HatsScreen.
             context.runOnClient(mc -> UiTheme.select(origTheme));
             input.resizeWindow(origWinW, origWinH);
             setScale(context, origScale);
             input.pressKey(InputConstants.KEY_ESCAPE);
             context.waitForScreen(null);
             check(true, "Esc closes HatsScreen");
+
+            // 11. Performance & virtualisation benchmark with >= 500 hats loaded.
+            benchmark500PlusHats(context, snapshot);
         }
         finally
         {
@@ -344,6 +465,169 @@ public class HatsMenuClientGameTest implements FabricClientGameTest
             setScale(context, origScale);
         }
         LOGGER.info("Hats Menu UI kit client gametest passed");
+    }
+
+    private static void benchmark500PlusHats(ClientGameTestContext context, HatResourceHandler.Snapshot origSnapshot)
+    {
+        TestInput input = context.getInput();
+        input.resizeWindow(1920, 1080);
+        setScale(context, 2);
+
+        Map<String, HatInfo> expanded = new LinkedHashMap<>(origSnapshot.hats());
+        List<HatInfo> baseHats = new ArrayList<>(origSnapshot.hats().values());
+        int synthIndex = 0;
+        while(expanded.size() < 520)
+        {
+            HatInfo template = baseHats.get(synthIndex % baseHats.size());
+            String synthName = String.format("bench_hat_%04d_%s", synthIndex, template.name());
+            expanded.put(synthName, new HatInfo(synthName, template.project(), template.notes(), template.contentHash(), List.of()));
+            synthIndex++;
+        }
+        HatResourceHandler.Snapshot benchSnapshot = new HatResourceHandler.Snapshot(
+                Map.copyOf(expanded), origSnapshot.orphans(), origSnapshot.generation() + 1);
+
+        AtomicBoolean armed = new AtomicBoolean(false);
+        AtomicLong firstFrameNs = new AtomicLong(0L);
+        AtomicInteger drawnThisFrame = new AtomicInteger(0);
+        AtomicInteger maxDrawnCells = new AtomicInteger(0);
+        var violation = new java.util.concurrent.atomic.AtomicReference<String>(null);
+
+        ScreenEvents.AFTER_INIT.register((mc, screen, scaledW, scaledH) -> {
+            if(armed.compareAndSet(true, false) && screen instanceof HatsScreen hs)
+            {
+                VirtualGrid<HatPart> grid = hs.hatGrid();
+                if(grid != null)
+                {
+                    installCountingRenderer(grid, drawnThisFrame);
+                }
+                ScreenEvents.beforeExtract(hs).register((s, g, mx, my, pt) -> drawnThisFrame.set(0));
+                ScreenEvents.afterExtract(hs).register((s, g, mx, my, pt) -> {
+                    firstFrameNs.compareAndSet(0L, System.nanoTime());
+                    int drawn = drawnThisFrame.get();
+                    maxDrawnCells.accumulateAndGet(drawn, Math::max);
+                    VirtualGrid<HatPart> gWidget = hs.hatGrid();
+                    if(gWidget != null)
+                    {
+                        int cols = gWidget.columns();
+                        int stride = hs.hatCellHeight() + 4;
+                        int screenRows = Math.max(1, (gWidget.getHeight() + stride - 1) / stride);
+                        int maxAllowed = cols * (screenRows + 2);
+                        if(drawn > maxAllowed)
+                        {
+                            violation.compareAndSet(null, "VirtualGrid drew " + drawn + " cells (max allowed "
+                                    + maxAllowed + " for " + cols + "x(" + screenRows + "+2) rows)");
+                        }
+                    }
+                });
+            }
+        });
+
+        setHatSnapshot(benchSnapshot);
+        context.runOnClient(mc -> HatModelCache.clear());
+        try
+        {
+            long setScreenStartNs = context.computeOnClient(mc -> {
+                armed.set(true);
+                long t0 = System.nanoTime();
+                mc.gui.setScreen(new HatsScreen(null));
+                return t0;
+            });
+            for(int wait = 0; wait < 20 && firstFrameNs.get() == 0L; wait++)
+            {
+                context.waitTick();
+            }
+            check(firstFrameNs.get() > 0L, "500+ hats benchmark rendered first frame");
+            double firstFrameMs = (firstFrameNs.get() - setScreenStartNs) / 1_000_000D;
+
+            int count = context.computeOnClient(mc -> screen(mc).hatGrid().items().size());
+            check(count >= 500, "500+ hats benchmark loaded " + count + " hats");
+
+            double[] gridCenter = context.computeOnClient(mc -> {
+                VirtualGrid<HatPart> g = screen(mc).hatGrid();
+                return toWindow(mc, g.getX() + g.getWidth() / 2D, g.getY() + g.getHeight() / 2D);
+            });
+            input.setCursorPos(gridCenter[0], gridCenter[1]);
+            context.waitTick();
+
+            double scrollPerFrame = context.computeOnClient(mc -> {
+                HatsScreen s = screen(mc);
+                VirtualGrid<HatPart> g = s.hatGrid();
+                int stride = s.hatCellHeight() + 4;
+                return Math.max(1.0D, Math.ceil(g.maxScroll() / (50D * stride)));
+            });
+
+            long totalScrollFrameNs = 0L;
+            final int scrollFrames = 60;
+            for(int i = 0; i < scrollFrames; i++)
+            {
+                input.scroll(-scrollPerFrame);
+                context.waitTick();
+                totalScrollFrameNs += context.computeOnClient(Minecraft::getFrameTimeNs);
+            }
+            context.waitTicks(3);
+
+            double avgScrollFrameMs = totalScrollFrameNs / (double)scrollFrames / 1_000_000D;
+            float finalScroll = context.computeOnClient(mc -> screen(mc).hatGrid().scrollAmount());
+            int maxScroll = context.computeOnClient(mc -> screen(mc).hatGrid().maxScroll());
+
+            LOGGER.info("500+ hats benchmark ({} hats, maxDrawn={} cells): setScreen->firstFrame={} ms, avgScrollFrame={} ms (scroll={}/{})",
+                    count, maxDrawnCells.get(),
+                    String.format(java.util.Locale.ROOT, "%.2f", firstFrameMs),
+                    String.format(java.util.Locale.ROOT, "%.2f", avgScrollFrameMs),
+                    String.format(java.util.Locale.ROOT, "%.1f", finalScroll), maxScroll);
+
+            check(violation.get() == null, violation.get() == null ? "virtualisation draw cap respected" : violation.get());
+            check(maxDrawnCells.get() > 0 && maxDrawnCells.get() < count,
+                    "benchmark grid drew virtualised subset (" + maxDrawnCells.get() + " of " + count + ")");
+            check(finalScroll >= maxScroll - 2F, "60-frame scroll reached end (" + finalScroll + " / " + maxScroll + ")");
+            check(avgScrollFrameMs < 100.0D,
+                    String.format(java.util.Locale.ROOT, "average scroll frame time reasonable (%.2f ms)", avgScrollFrameMs));
+
+            context.runOnClient(mc -> mc.gui.setScreen(null));
+            context.waitForScreen(null);
+        }
+        finally
+        {
+            armed.set(false);
+            setHatSnapshot(origSnapshot);
+            context.runOnClient(mc -> HatModelCache.clear());
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void installCountingRenderer(VirtualGrid<HatPart> grid, AtomicInteger counter)
+    {
+        try
+        {
+            Field f = VirtualGrid.class.getDeclaredField("renderer");
+            f.setAccessible(true);
+            VirtualGrid.CellRenderer<HatPart> original = (VirtualGrid.CellRenderer<HatPart>)f.get(grid);
+            VirtualGrid.CellRenderer<HatPart> wrapped = (g, item, index, x, y, w, h, hovered, selected, mx, my) -> {
+                counter.incrementAndGet();
+                original.draw(g, item, index, x, y, w, h, hovered, selected, mx, my);
+            };
+            f.set(grid, wrapped);
+        }
+        catch(ReflectiveOperationException e)
+        {
+            throw new AssertionError("cannot wrap VirtualGrid.renderer", e);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void setHatSnapshot(HatResourceHandler.Snapshot snapshot)
+    {
+        try
+        {
+            Field f = HatResourceHandler.class.getDeclaredField("SNAPSHOT");
+            f.setAccessible(true);
+            var ref = (java.util.concurrent.atomic.AtomicReference<HatResourceHandler.Snapshot>)f.get(null);
+            ref.set(snapshot);
+        }
+        catch(ReflectiveOperationException e)
+        {
+            throw new AssertionError("cannot swap HatResourceHandler.SNAPSHOT", e);
+        }
     }
 
     private static void assertCleanLayout(ClientGameTestContext context, String label)
