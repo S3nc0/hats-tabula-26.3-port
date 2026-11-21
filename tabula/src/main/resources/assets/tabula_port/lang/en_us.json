@@ -80,5 +80,5 @@
   "tabula.gui.popup.exportedBody": "Exported %s to config/hats.",
   "tabula.gui.popup.exportFailed": "Failed to Export Hat",
   "tabula.gui.error.hatTemplateMissing": "HatTemplate.tbl resource is missing.",
-  "tabula_port.editor.viewport": "3D viewport"
+  "tabula.editor.viewport": "3D viewport"
 }
