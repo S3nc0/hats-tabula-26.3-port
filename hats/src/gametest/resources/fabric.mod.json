@@ -14,7 +14,8 @@
       "ichunport.hats.gametest.HatsMenuClientGameTest",
       "ichunport.hats.gametest.TabulaExportClientGameTest",
       "ichunport.hats.gametest.HardeningClientGameTest",
-      "ichunport.hats.gametest.ExtraHatsClientGameTest"
+      "ichunport.hats.gametest.ExtraHatsClientGameTest",
+      "ichunport.hats.gametest.SaveCompatClientGameTest"
     ]
   },
   "depends": {
