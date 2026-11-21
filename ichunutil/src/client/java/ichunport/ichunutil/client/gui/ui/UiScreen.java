@@ -3,11 +3,9 @@
  */
 package ichunport.ichunutil.client.gui.ui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.ARGB;
 
 /**
  * Base for UI kit screens. Two differences from a plain vanilla {@link Screen}:
@@ -35,10 +33,6 @@ public abstract class UiScreen extends Screen
         return false;
     }
 
-    @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
-    {
-        super.extractBackground(g, mouseX, mouseY, a);
-        g.fill(0, 0, width, height, ARGB.color(0xD8, UiTheme.tokens().background() & 0xFFFFFF));
-    }
+    // The background is vanilla's (blurred, dimmed world in game; panorama on the title screen): Cobble M3's
+    // "backdrop" stands in for exactly that. Text drawn straight on it is white with the drop shadow.
 }

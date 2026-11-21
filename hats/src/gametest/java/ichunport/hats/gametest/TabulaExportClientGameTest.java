@@ -56,7 +56,16 @@ public class TabulaExportClientGameTest implements FabricClientGameTest
         try
         {
             writeCrownPng(textureFile);
-            buildAndExportInEditor(context);
+            //this test drives the legacy BNS workspace; the redesigned editor's export is covered by Tabula's own gametest
+            boolean previousLegacy = setTabulaLegacyEditor(true);
+            try
+            {
+                buildAndExportInEditor(context);
+            }
+            finally
+            {
+                setTabulaLegacyEditor(previousLegacy);
+            }
 
             HatResourceHandler.Snapshot snapshot = HatResourceHandler.awaitLoaded();
             HatInfo exported = snapshot.get(HAT_NAME);
@@ -98,6 +107,27 @@ public class TabulaExportClientGameTest implements FabricClientGameTest
                 deleteQuietly(testHeadInfo);
                 HeadHandler.load();
             }
+        }
+    }
+
+    /** Sets Tabula's legacyEditor switch (Tabula is only on the runtime classpath, hence reflection); returns the old value. */
+    private static boolean setTabulaLegacyEditor(boolean legacy)
+    {
+        try
+        {
+            Object config = Class.forName("ichunport.tabula.client.TabulaClient").getField("configClient").get(null);
+            if(config == null)
+            {
+                throw new AssertionError("Tabula client config is not loaded");
+            }
+            java.lang.reflect.Field field = config.getClass().getField("legacyEditor");
+            boolean previous = field.getBoolean(config);
+            field.setBoolean(config, legacy);
+            return previous;
+        }
+        catch(ReflectiveOperationException e)
+        {
+            throw new AssertionError("cannot switch Tabula's legacyEditor", e);
         }
     }
 

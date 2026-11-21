@@ -5,7 +5,6 @@ package ichunport.ichunutil.client.gui.ui.widget;
 
 import ichunport.ichunutil.client.gui.ui.UiDraw;
 import ichunport.ichunutil.client.gui.ui.UiTheme;
-import ichunport.ichunutil.client.gui.ui.UiTokens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /**
@@ -22,15 +21,17 @@ public final class Card
         draw(g, x, y, w, h, hovered, selected, UiTheme.tokens().accent());
     }
 
-    /** As {@link #draw(GuiGraphicsExtractor, int, int, int, int, boolean, boolean)} with the selected border colour given (e.g. rarity). */
-    public static void draw(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean hovered, boolean selected, int selectedBorder)
+    /**
+     * A grid cell in the Cobble M3 slot look: a sunken slot with vanilla's hover highlight, a white frame when selected
+     * and a 1px strip in {@code accentColor} (e.g. the tier's rarity colour) along the bottom.
+     */
+    public static void draw(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean hovered, boolean selected, int accentColor)
     {
-        UiTokens t = UiTheme.tokens();
-        int fill = selected ? t.surfacePressed() : hovered ? t.surfaceHover() : t.surfaceRaised();
-        UiDraw.box(g, x, y, w, h, UiTokens.RADIUS_CONTROL, fill, selected ? selectedBorder : t.border());
-        if(selected)
+        UiDraw.slot(g, x, y, w, h);
+        UiDraw.slotOverlay(g, x, y, w, h, hovered, selected);
+        if(!selected)
         {
-            UiDraw.border(g, x + 1, y + 1, w - 2, h - 2, UiTokens.RADIUS_CONTROL - 1, selectedBorder);
+            g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, accentColor);
         }
     }
 }

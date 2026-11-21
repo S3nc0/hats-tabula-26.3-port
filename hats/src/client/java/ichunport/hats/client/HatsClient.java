@@ -9,6 +9,7 @@ package ichunport.hats.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import ichunport.hats.client.config.ConfigClient;
 import ichunport.hats.client.gui.WorkspaceHats;
+import ichunport.hats.client.gui.screen.HatsScreen;
 import ichunport.hats.client.layer.LayerHat;
 import ichunport.hats.client.model.HatModelCache;
 import ichunport.hats.client.render.HatRenderExtractor;
@@ -34,7 +35,7 @@ public class HatsClient implements ClientModInitializer
         Minecraft mc = Minecraft.getInstance();
         if(mc.player != null && mc.gui.screen() == null)
         {
-            mc.gui.setScreen(new WorkspaceHats(null));
+            mc.gui.setScreen(configClient.legacyHatsMenu ? new WorkspaceHats(null) : new HatsScreen(null));
         }
     }
 

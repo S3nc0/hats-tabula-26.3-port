@@ -3,13 +3,12 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiIcon;
-import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-
 import java.util.function.Consumer;
 
 /**
@@ -79,15 +78,14 @@ public final class SearchBox extends TextField
             fire();
         }
         super.extractWidgetRenderState(g, mouseX, mouseY, a);
-        UiTokens t = UiTheme.tokens();
         int ix = getRight() - ICON_W - 1, iy = getY() + (getHeight() - 8) / 2;
         if(getValue().isEmpty())
         {
-            UiIcon.SEARCH.draw(g, ix, iy, 8, 8, t.textMuted());
+            UiIcon.SEARCH.draw(g, ix, iy, 8, 8, Cobble.FIELD_HINT);
         }
         else
         {
-            UiIcon.CLOSE.draw(g, ix, iy, 8, 8, overClear(mouseX, mouseY) ? t.textPrimary() : t.textMuted());
+            UiIcon.CLOSE.draw(g, ix, iy, 8, 8, overClear(mouseX, mouseY) ? Cobble.FMT_WHITE : Cobble.FIELD_HINT);
         }
     }
 }

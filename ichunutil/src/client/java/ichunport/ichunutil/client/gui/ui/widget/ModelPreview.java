@@ -3,10 +3,11 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
 import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -23,7 +24,6 @@ import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
-
 import java.util.function.Supplier;
 
 /**
@@ -132,7 +132,7 @@ public class ModelPreview extends AbstractWidget
         }
         lastMs = now;
         UiTokens t = UiTheme.tokens();
-        UiDraw.box(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL, t.surfaceRaised(), t.border());
+        UiDraw.sunken(g, getX(), getY(), getWidth(), getHeight(), t.slot()); // Cobble M3: viewports are sunken wells
         renderer.draw(g, getX() + 1, getY() + 1, getRight() - 1, getBottom() - 1, yaw, pitch, zoom);
         if(UiDraw.showFocus(isFocused()))
         {
@@ -156,7 +156,7 @@ public class ModelPreview extends AbstractWidget
             {
                 Component none = Component.translatable("ichunutil_port.ui.preview.none");
                 String text = UiDraw.truncate(UiDraw.font(), none.getString(), x1 - x0 - 2 * UiTokens.XS);
-                g.centeredText(UiDraw.font(), text, (x0 + x1) / 2, (y0 + y1 - 8) / 2, UiTheme.tokens().textMuted());
+                g.centeredText(UiDraw.font(), text, (x0 + x1) / 2, (y0 + y1 - 8) / 2, Cobble.FMT_WHITE); // white + shadow on the sunken well
                 return;
             }
             EntityRenderer<? super LivingEntity, ?> r = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e);

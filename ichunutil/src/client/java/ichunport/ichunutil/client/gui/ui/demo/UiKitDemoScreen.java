@@ -183,7 +183,8 @@ public class UiKitDemoScreen extends UiScreen
                     Card.draw(g, cx, cy, cw, ch, hovered, selected, rarity);
                     g.fill(cx + 3, cy + 3, cx + 7, cy + 7, rarity);
                     String label = String.valueOf(item + 1);
-                    g.text(UiDraw.font(), label, cx + (cw - UiDraw.font().width(label)) / 2, cy + (ch - 8) / 2, UiTheme.tokens().textPrimary(), false);
+                    // like a stack count: white with the drop shadow on the slot
+                    g.text(UiDraw.font(), label, cx + (cw - UiDraw.font().width(label)) / 2, cy + (ch - 8) / 2, 0xFFFFFFFF, true);
                 }, item -> Component.translatable(K + "item", item + 1)).emptyText(t("empty")).onSelect((i, item) -> gridSelected = item));
         grid.setItems(filtered());
         if(gridSelected >= 0 && grid.items().contains(gridSelected))
@@ -194,12 +195,8 @@ public class UiKitDemoScreen extends UiScreen
         c = panel(lx, y, w - gridW - UiTokens.SM, h, t("list")).content();
         VirtualGrid<Integer> list = addRenderableWidget(VirtualGrid.<Integer>list(c.left(), c.top(), c.width(), c.height(), t("list"), 14,
                 (g, item, i, cx, cy, cw, ch, hovered, selected, mx, my) -> {
-                    UiTokens tk = UiTheme.tokens();
-                    if(selected || hovered)
-                    {
-                        UiDraw.rect(g, cx, cy, cw, ch, UiTokens.RADIUS_CONTROL, selected ? tk.surfacePressed() : tk.surfaceHover());
-                    }
-                    UiDraw.label(g, Component.translatable(K + "item", item + 1), cx + UiTokens.XS, cy + 3, cw - 2 * UiTokens.XS, tk.textPrimary(), mx, my);
+                    int color = UiDraw.listRow(g, cx, cy, cw, ch, hovered, selected);
+                    UiDraw.label(g, Component.translatable(K + "item", item + 1), cx + UiTokens.XS, cy + 3, cw - 2 * UiTokens.XS, color, mx, my);
                 }, item -> Component.translatable(K + "item", item + 1)));
         list.setItems(IntStream.range(0, ITEMS).boxed().toList());
     }

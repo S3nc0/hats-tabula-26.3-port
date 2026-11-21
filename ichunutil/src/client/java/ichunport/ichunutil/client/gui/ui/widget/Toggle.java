@@ -3,9 +3,8 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
-import ichunport.ichunutil.client.gui.ui.UiAnim;
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
-import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -15,24 +14,19 @@ import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-
 import java.util.function.BiConsumer;
 
 /** A labelled on/off switch: the label on the left, the switch on the right. Narrates "label: On/Off". */
 public class Toggle extends AbstractButton
 {
-    public static final int SWITCH_W = 20, SWITCH_H = 10;
-
     private boolean on;
     private final BiConsumer<Toggle, Boolean> onChange;
-    private final UiAnim knob;
 
     public Toggle(int x, int y, int width, Component label, boolean on, BiConsumer<Toggle, Boolean> onChange)
     {
         super(x, y, width, UiTokens.CONTROL_HEIGHT, label);
         this.on = on;
         this.onChange = onChange;
-        this.knob = new UiAnim(on ? 1F : 0F);
     }
 
     public boolean value()
@@ -43,7 +37,6 @@ public class Toggle extends AbstractButton
     public void setValue(boolean value)
     {
         on = value;
-        knob.target(value ? 1F : 0F);
     }
 
     @Override
@@ -53,25 +46,19 @@ public class Toggle extends AbstractButton
         onChange.accept(this, on);
     }
 
+    /** Cobble M3 CycleButton: a stone button reading "Option: ON" / "Option: OFF"; click or Enter flips it. */
     @Override
     protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
     {
-        UiTokens t = UiTheme.tokens();
-        int sx = getRight() - SWITCH_W - UiTokens.XS, sy = getY() + (getHeight() - SWITCH_H) / 2;
-        if(isHovered() && active)
+        boolean lit = active && isHoveredOrFocused();
+        UiDraw.stone(g, Cobble.BUTTON, getX(), getY(), getWidth(), getHeight(), active, lit);
+        Component text = CommonComponents.optionNameValue(getMessage(), CommonComponents.optionStatus(on));
+        String shown = UiDraw.truncate(UiDraw.font(), text.getString(), getWidth() - 2 * UiTokens.XS);
+        g.text(UiDraw.font(), shown, getX() + (getWidth() - UiDraw.font().width(shown)) / 2, getY() + (getHeight() - 8) / 2,
+                UiDraw.buttonLabelColor(active, lit), active);
+        if(!shown.equals(text.getString()) && isHovered())
         {
-            UiDraw.rect(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL, t.surfaceHover());
-        }
-        UiDraw.label(g, getMessage(), getX() + UiTokens.XS, getY() + (getHeight() - 8) / 2, sx - getX() - UiTokens.SM,
-                active ? t.textPrimary() : t.disabledText(), mouseX, mouseY);
-        float k = knob.get();
-        int track = !active ? t.disabledFill() : UiDraw.mix(t.border(), t.accent(), k);
-        UiDraw.rect(g, sx, sy, SWITCH_W, SWITCH_H, UiTokens.RADIUS_CONTROL, track);
-        int kx = sx + 1 + Math.round(k * (SWITCH_W - SWITCH_H));
-        UiDraw.rect(g, kx, sy + 1, SWITCH_H - 2, SWITCH_H - 2, UiTokens.RADIUS_CONTROL, active ? t.textPrimary() : t.disabledText());
-        if(UiDraw.showFocus(isFocused()))
-        {
-            UiDraw.focusRing(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL);
+            g.setTooltipForNextFrame(UiDraw.font(), text, mouseX, mouseY);
         }
     }
 

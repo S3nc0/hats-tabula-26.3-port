@@ -12,6 +12,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.TextInputManager;
 import ichunport.ichunutil.client.gui.bns.Fragment;
 import ichunport.ichunutil.client.gui.bns.window.view.element.ElementList;
+import ichunport.tabula.client.TabulaClient;
 import ichunport.tabula.client.editor.EditorSession;
 import ichunport.tabula.client.editor.TabulaPaths;
 import ichunport.tabula.client.gui.WorkspaceTabula;
@@ -55,6 +56,26 @@ public class TabulaEditorClientGameTest implements FabricClientGameTest
 
     @Override
     public void runTest(ClientGameTestContext context)
+    {
+        boolean previousLegacy = TabulaClient.configClient != null && TabulaClient.configClient.legacyEditor;
+        if(TabulaClient.configClient != null)
+        {
+            TabulaClient.configClient.legacyEditor = true;
+        }
+        try
+        {
+            runLegacyTest(context);
+        }
+        finally
+        {
+            if(TabulaClient.configClient != null)
+            {
+                TabulaClient.configClient.legacyEditor = previousLegacy;
+            }
+        }
+    }
+
+    private void runLegacyTest(ClientGameTestContext context)
     {
         TestInput input = context.getInput();
 

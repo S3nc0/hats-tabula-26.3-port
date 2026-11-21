@@ -3,6 +3,7 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
 import ichunport.ichunutil.client.gui.ui.UiIcon;
 import ichunport.ichunutil.client.gui.ui.UiTheme;
@@ -19,7 +20,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -93,17 +93,20 @@ public class Dropdown<T> extends AbstractButton
     @Override
     protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
     {
-        UiTokens t = UiTheme.tokens();
-        int fill = !active ? t.disabledFill() : isHovered() ? t.surfaceHover() : t.surfaceRaised();
-        UiDraw.box(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL, fill, active ? t.border() : t.disabledFill());
-        Component text = options.isEmpty() ? Component.empty() : label.apply(options.get(selected));
-        UiDraw.label(g, text, getX() + UiTokens.XS + 1, getY() + (getHeight() - 8) / 2, getWidth() - 2 * UiTokens.XS - 12,
-                active ? t.textPrimary() : t.disabledText(), mouseX, mouseY);
-        UiIcon.CHEVRON_DOWN.draw(g, getRight() - 12, getY() + (getHeight() - 8) / 2, 8, 8, active ? t.textSecondary() : t.disabledText());
-        if(UiDraw.showFocus(isFocused()))
+        // Cobble M3 has no dropdown; it is a stone button reading "Option: Value" (like a CycleButton) with a chevron,
+        // opening a list popup.
+        boolean lit = active && isHoveredOrFocused();
+        UiDraw.stone(g, Cobble.BUTTON, getX(), getY(), getWidth(), getHeight(), active, lit);
+        Component value = options.isEmpty() ? Component.empty() : label.apply(options.get(selected));
+        Component text = CommonComponents.optionNameValue(getMessage(), value);
+        int color = UiDraw.buttonLabelColor(active, lit);
+        String shown = UiDraw.truncate(UiDraw.font(), text.getString(), getWidth() - 2 * UiTokens.XS - 12);
+        g.text(UiDraw.font(), shown, getX() + UiTokens.XS + 1, getY() + (getHeight() - 8) / 2, color, active);
+        if(!shown.equals(text.getString()) && isHovered())
         {
-            UiDraw.focusRing(g, getX(), getY(), getWidth(), getHeight(), UiTokens.RADIUS_CONTROL);
+            g.setTooltipForNextFrame(UiDraw.font(), text, mouseX, mouseY);
         }
+        UiIcon.CHEVRON_DOWN.draw(g, getRight() - 12, getY() + (getHeight() - 8) / 2, 8, 8, color);
     }
 
     @Override
@@ -142,13 +145,9 @@ public class Dropdown<T> extends AbstractButton
                 y = Math.max(UiTokens.XS, Dropdown.this.getY() - 1 - h);
             }
             list = VirtualGrid.list(x + 1, y + 1, w - 2, h - 2, name, ROW_H, (g, item, i, cx, cy, cw, ch, hovered, sel, mx, my) -> {
-                UiTokens t = UiTheme.tokens();
-                if(sel || hovered)
-                {
-                    UiDraw.rect(g, cx, cy, cw, ch, UiTokens.RADIUS_CONTROL, sel ? t.surfacePressed() : t.surfaceHover());
-                }
+                int color = UiDraw.listRow(g, cx, cy, cw, ch, hovered, sel);
                 UiDraw.label(g, label.apply(item), cx + UiTokens.XS, cy + (ch - 8) / 2, cw - 2 * UiTokens.XS,
-                        i == selected ? t.accent() : t.textPrimary(), mx, my);
+                        i == selected && !sel ? UiTheme.tokens().accent() : color, mx, my);
             }, label).onActivate((i, item) -> pick(i));
             list.setItems(options);
             list.select(selected);
@@ -182,8 +181,7 @@ public class Dropdown<T> extends AbstractButton
         @Override
         public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
         {
-            UiTokens t = UiTheme.tokens();
-            UiDraw.box(g, list.getX() - 1, list.getY() - 1, list.getWidth() + 2, list.getHeight() + 2, UiTokens.RADIUS_CONTROL, t.surfaceRaised(), t.border());
+            UiDraw.raised(g, list.getX() - 3, list.getY() - 3, list.getWidth() + 6, list.getHeight() + 6, UiTheme.tokens().surface());
             super.extractRenderState(g, mouseX, mouseY, a);
         }
     }

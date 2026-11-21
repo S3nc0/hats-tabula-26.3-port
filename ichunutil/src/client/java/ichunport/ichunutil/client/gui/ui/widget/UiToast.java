@@ -3,8 +3,8 @@
  */
 package ichunport.ichunutil.client.gui.ui.widget;
 
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
-import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -56,23 +56,30 @@ public final class UiToast implements Toast
         return body == null ? 20 : 32;
     }
 
+    /**
+     * Cobble M3 Toast: toast-surface fill, toast-border, a 1px black inner shade; success toasts read like
+     * advancements (yellow title, white body), info like system toasts (white title, gray body), errors in red.
+     */
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, Font font, long fullyVisibleForMs)
     {
-        UiTokens t = UiTheme.tokens();
-        int accent = switch(kind)
+        int w = width(), h = height();
+        g.fill(0, 0, w, h, Cobble.TOAST_SURFACE);
+        g.outline(0, 0, w, h, Cobble.TOAST_BORDER);
+        g.fill(1, 1, w - 1, 2, Cobble.FMT_BLACK);
+        g.fill(1, 2, 2, h - 1, Cobble.FMT_BLACK);
+        int titleColor = switch(kind)
         {
-            case SUCCESS -> t.success();
-            case ERROR -> t.danger();
-            default -> t.accent();
+            case SUCCESS -> Cobble.FMT_YELLOW;
+            case ERROR -> Cobble.FMT_RED;
+            default -> Cobble.FMT_WHITE;
         };
-        UiDraw.box(g, 0, 0, width(), height(), UiTokens.RADIUS_PANEL, t.surfaceRaised(), t.border());
-        g.fill(1, 2, 3, height() - 2, accent);
-        int textW = width() - 2 * UiTokens.SM - 2;
-        g.text(font, UiDraw.truncate(font, title.getString(), textW), UiTokens.SM + 2, 6, t.textPrimary(), false);
+        int bodyColor = kind == Kind.SUCCESS ? Cobble.FMT_WHITE : Cobble.FMT_GRAY;
+        int textW = w - 2 * UiTokens.SM;
+        g.text(font, UiDraw.truncate(font, title.getString(), textW), UiTokens.SM, body == null ? 6 : 7, titleColor, false);
         if(body != null)
         {
-            g.text(font, UiDraw.truncate(font, body.getString(), textW), UiTokens.SM + 2, 18, t.textSecondary(), false);
+            g.text(font, UiDraw.truncate(font, body.getString(), textW), UiTokens.SM, 18, bodyColor, false);
         }
     }
 }

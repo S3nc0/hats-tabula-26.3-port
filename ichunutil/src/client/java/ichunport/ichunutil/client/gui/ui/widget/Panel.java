@@ -62,14 +62,14 @@ public final class Panel implements Renderable
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
     {
+        // Cobble M3 Panel: raised surface with the 1px notch and bevel; the title flat in on-surface, the way vanilla
+        // draws container titles (no bold, no shadow), with an outline-variant divider under it.
         UiTokens t = UiTheme.tokens();
-        int r = docked ? 0 : UiTokens.RADIUS_PANEL;
-        UiDraw.box(g, x, y, w, h, r, t.surface(), t.border());
+        UiDraw.panel(g, x, y, w, h);
         if(title != null)
         {
-            UiDraw.label(g, title.copy().withStyle(s -> s.withBold(true)), x + UiTokens.SM, y + (TITLE_H - 8) / 2 + 1,
-                    w - 2 * UiTokens.SM, t.textPrimary(), mouseX, mouseY);
-            g.fill(x + 1, y + TITLE_H, x + w - 1, y + TITLE_H + 1, t.border());
+            UiDraw.label(g, title, x + UiTokens.SM, y + (TITLE_H - 8) / 2 + 1, w - 2 * UiTokens.SM, t.textPrimary(), mouseX, mouseY);
+            g.fill(x + 2, y + TITLE_H, x + w - 2, y + TITLE_H + 1, t.outlineVariant());
         }
     }
 }

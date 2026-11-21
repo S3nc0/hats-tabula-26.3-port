@@ -7,7 +7,9 @@
   "environment": "*",
   "entrypoints": {
     "fabric-client-gametest": [
-      "ichunport.tabula.gametest.TabulaEditorClientGameTest"
+      "ichunport.tabula.gametest.TabulaEditorClientGameTest",
+      "ichunport.tabula.gametest.TabulaEditorScreenClientGameTest",
+      "ichunport.tabula.gametest.EditorRoundTripClientGameTest"
     ]
   },
   "depends": {
