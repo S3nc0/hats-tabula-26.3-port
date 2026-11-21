@@ -9,20 +9,18 @@ package ichunport.hats.client.gui;
 
 import ichunport.hats.HatsMod;
 import ichunport.hats.client.HatsClient;
-import ichunport.hats.client.core.ClientHatHandler;
 import ichunport.hats.client.gui.element.ElementHatPreview;
 import ichunport.hats.client.gui.element.ElementHatRender;
 import ichunport.hats.client.gui.element.ElementHatsScrollView;
+import ichunport.hats.client.gui.screen.HatsMenuModel;
 import ichunport.hats.client.gui.sort.SortHandler;
 import ichunport.hats.client.gui.window.WindowHatOptions;
 import ichunport.hats.client.gui.window.WindowHatSorter;
 import ichunport.hats.client.gui.window.WindowSetAccessory;
 import ichunport.hats.client.gui.window.WindowSetColouriser;
-import ichunport.hats.common.data.PlayerHats;
 import ichunport.hats.common.hats.HatInfo;
 import ichunport.hats.common.hats.HatPart;
 import ichunport.hats.common.hats.HatPools;
-import ichunport.hats.common.hats.HatResourceHandler;
 import ichunport.ichunutil.client.gui.bns.Theme;
 import ichunport.ichunutil.client.gui.bns.Workspace;
 import ichunport.ichunutil.client.gui.bns.constraint.Constraint;
@@ -66,11 +64,14 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
     public static final String ID_TAKE_OFF = "hats_take_off";
     public static final String ID_OPTIONS = "hats_options";
 
+    /** Shared client menu model backing both HatsScreen and legacy WorkspaceHats. */
+    public final HatsMenuModel model;
+
     /** The hat shown in the preview; starts as the worn hat. */
     public HatPart selected;
 
     /** Local uncommitted/recent customisations (e.g., cleared "new", favourites, colours) reflected before packet sync. */
-    public final List<HatPart> changedHats = new ArrayList<>();
+    public final List<HatPart> changedHats;
 
     private final WindowGeneric<WorkspaceHats, ViewHatList> listWindow;
     private final WindowGeneric<WorkspaceHats, ViewPreview> previewWindow;
@@ -79,7 +80,9 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
     public WorkspaceHats(@Nullable Screen lastScreen)
     {
         super(lastScreen, Component.translatable("hats.gui.title"));
-        selected = ClientHatHandler.wornHat();
+        this.model = new HatsMenuModel(this::refreshHats);
+        this.selected = model.selected();
+        this.changedHats = model.changedHats();
 
         previewWindow = WindowGeneric.create(this, ViewPreview::new);
         addWindow(previewWindow);
@@ -90,77 +93,35 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
 
     public boolean usePlayerInventory()
     {
-        return !ClientHatHandler.allHatsFree();
+        return model.usePlayerInventory();
     }
 
     public boolean isOwnedInInventory(String hatName)
     {
-        return !hatName.isEmpty() && ClientHatHandler.inventory().get(hatName) != null;
+        return model.isOwnedInInventory(hatName);
     }
 
     public List<HatPart> getHatPartSource()
     {
-        boolean allFree = ClientHatHandler.allHatsFree();
-        PlayerHats inventory = ClientHatHandler.inventory();
-        List<HatPart> list = new ArrayList<>();
-        for(HatInfo info : HatResourceHandler.snapshot().hats().values())
-        {
-            HatPart owned = inventory.get(info.name());
-            HatPart part = HatPartHelper.buildDisplayPart(info, owned, allFree);
-            for(HatPart changed : changedHats)
-            {
-                if(changed.name().equals(part.name()))
-                {
-                    part = HatPartHelper.copyPersonalisation(part, changed);
-                }
-            }
-            list.add(part);
-        }
-        return list;
+        return model.getHatPartSource();
     }
 
     public void recordChangedHat(HatPart origin)
     {
-        if(origin.name().isEmpty())
-        {
-            return;
-        }
-        changedHats.removeIf(h -> h.name().equals(origin.name()));
-        changedHats.add(origin);
+        model.recordChangedHat(origin);
     }
 
     public void selectHat(HatPart origin, @Nullable HatPart clickedLevel, boolean clearNewFlag)
     {
-        HatPart next = origin;
-        if(clearNewFlag && clickedLevel != null && clickedLevel.isNew())
-        {
-            HatPart updatedLevel = clickedLevel.withNew(false);
-            next = HatPartHelper.setModifier(origin, updatedLevel);
-            recordChangedHat(next);
-            if(isOwnedInInventory(next.name()))
-            {
-                ClientHatHandler.requestCustomise(next);
-            }
-        }
-        this.selected = next;
+        model.selectHat(origin, clickedLevel, clearNewFlag);
+        this.selected = model.selected();
     }
 
     public void applyCustomisation(HatPart updatedOrigin, boolean persistToServer)
     {
-        if(updatedOrigin.name().isEmpty())
-        {
-            return;
-        }
-        recordChangedHat(updatedOrigin);
-        if(this.selected.name().equals(updatedOrigin.name()))
-        {
-            this.selected = updatedOrigin;
-        }
-        if(persistToServer && isOwnedInInventory(updatedOrigin.name()))
-        {
-            ClientHatHandler.requestCustomise(updatedOrigin);
-        }
-        refreshHats();
+        model.setSelected(this.selected);
+        model.applyCustomisation(updatedOrigin, persistToServer);
+        this.selected = model.selected();
     }
 
     public void refreshHats()
@@ -507,18 +468,13 @@ public class WorkspaceHats extends Workspace<WorkspaceHats>
             super(parent, "hats.gui.window.preview");
             WorkspaceHats workspace = parent.parent;
 
-            wear = new ElementButton(this, "hats.gui.button.wear", (btn, mouseX, mouseY) -> {
-                if(workspace.selected.isAHat())
-                {
-                    ClientHatHandler.requestWear(workspace.selected.withShowing(true));
-                }
-            });
+            wear = new ElementButton(this, "hats.gui.button.wear", (btn, mouseX, mouseY) ->
+                    workspace.model.wear(workspace.selected));
             wear.setId(ID_WEAR);
 
             takeOff = new ElementButton(this, "hats.gui.button.takeOff", (btn, mouseX, mouseY) -> {
-                ClientHatHandler.requestTakeOff();
                 workspace.selected = HatPart.EMPTY;
-                workspace.refreshHats();
+                workspace.model.takeOff();
             });
             takeOff.setId(ID_TAKE_OFF);
 

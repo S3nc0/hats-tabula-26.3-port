@@ -30,6 +30,8 @@ public class ConfigClient extends ConfigBase
 
     public boolean invisibleEntityInHatSelector = false;
 
+    public boolean legacyHatsMenu = false;
+
     public List<String> filterSorterConfig = new ArrayList<>(List.of("filterUndiscovered", "sorterFavourite", "sorterRarity:inverse", "sorterAlphabetical"));
 
     public ConfigClient()
