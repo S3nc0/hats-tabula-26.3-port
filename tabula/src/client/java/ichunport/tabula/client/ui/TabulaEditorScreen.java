@@ -1336,6 +1336,7 @@ public final class TabulaEditorScreen extends UiScreen
         collapsedPartIds.clear();
         lastSelectedId = null;
 
+        viewport.close();
         viewport = new EditorViewport(viewport.getX(), viewport.getY(), viewport.getWidth(), viewport.getHeight(), session);
         viewport.setGizmoMode(mode);
         viewport.setShowGrid(grid);
@@ -1642,6 +1643,7 @@ public final class TabulaEditorScreen extends UiScreen
     {
         session.removeListener(sessionListener);
         textureModel.close();
+        viewport.close(); //the model rebakes on the next frame if this screen comes back from a dialog
         super.removed();
     }
 
@@ -1666,6 +1668,29 @@ public final class TabulaEditorScreen extends UiScreen
             super.setFocused(renamingField);
         }
         return handled;
+    }
+
+    /** Vanilla only forwards left-button drags; the viewport also orbits (right) and pans (middle). */
+    @Override
+    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy)
+    {
+        if(viewport.capturing())
+        {
+            return viewport.mouseDragged(event, dx, dy);
+        }
+        return super.mouseDragged(event, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event)
+    {
+        if(viewport.capturing())
+        {
+            viewport.mouseReleased(event);
+            setDragging(false);
+            return true;
+        }
+        return super.mouseReleased(event);
     }
 
     @Override
