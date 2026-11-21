@@ -5,6 +5,7 @@
 package ichunport.tabula.client.ui;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
 import ichunport.ichunutil.client.gui.ui.UiIcon;
 import ichunport.ichunutil.client.gui.ui.UiTheme;
@@ -15,7 +16,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -141,6 +145,7 @@ public final class MenuPopup extends OverlayScreen
         }
         if(entries.get(index) instanceof Entry.Item item && item.enabled())
         {
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
             minecraft.gui.setScreen(parent);
             item.action().run();
         }
@@ -159,9 +164,20 @@ public final class MenuPopup extends OverlayScreen
             if(entries.get(idx) instanceof Entry.Item item && item.enabled())
             {
                 selectedIndex = idx;
+                triggerImmediateNarration(false);
                 return;
             }
         }
+    }
+
+    @Override
+    public Component getNarrationMessage()
+    {
+        if(selectedIndex >= 0 && selectedIndex < entries.size() && entries.get(selectedIndex) instanceof Entry.Item item)
+        {
+            return CommonComponents.joinForNarration(getTitle(), item.label());
+        }
+        return super.getNarrationMessage();
     }
 
     @Override
@@ -177,7 +193,7 @@ public final class MenuPopup extends OverlayScreen
             }
             return true;
         }
-        if(entries.get(idx) instanceof Entry.Item item && item.enabled())
+        if(event.button() == InputConstants.MOUSE_BUTTON_LEFT && entries.get(idx) instanceof Entry.Item item && item.enabled())
         {
             activate(idx);
         }
@@ -221,11 +237,12 @@ public final class MenuPopup extends OverlayScreen
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
     {
         UiTokens t = UiTheme.tokens();
-        UiDraw.raised(g, boxX, boxY, boxW, boxH, t.surfaceRaised());
+        UiDraw.raised(g, boxX, boxY, boxW, boxH, t.surface());
         Font font = UiDraw.font();
         int hovered = indexAt(mouseX, mouseY);
         boolean hasChecks = entries.stream().anyMatch(e -> e instanceof Entry.Item item && item.checked() != null);
         int checkW = hasChecks ? 12 : 0;
+        int mutedOnSurface = ensureContrast(t.textMuted(), t.surface(), t.textPrimary(), 4.6D);
 
         for(int i = 0; i < entries.size(); i++)
         {
@@ -235,22 +252,19 @@ public final class MenuPopup extends OverlayScreen
             if(entry instanceof Entry.Separator)
             {
                 int lineY = ry + rh / 2;
-                g.fill(boxX + PAD + 2, lineY, boxX + boxW - PAD - 2, lineY + 1, t.border());
+                g.fill(boxX + PAD + 2, lineY, boxX + boxW - PAD - 2, lineY + 1, t.outlineVariant());
                 continue;
             }
             Entry.Item item = (Entry.Item)entry;
             boolean isHover = i == hovered && item.enabled();
             boolean isKeySel = i == selectedIndex && item.enabled() && minecraft.getLastInputType().isKeyboard();
-            if(isHover || isKeySel)
-            {
-                UiDraw.box(g, boxX + PAD, ry, boxW - 2 * PAD, rh, UiTokens.RADIUS_CONTROL,
-                        isHover ? t.surfaceHover() : t.surfacePressed(), isKeySel ? t.focusRing() : t.border());
-            }
-            int textColor = item.enabled() ? t.textPrimary() : t.disabledText();
+            int rowText = UiDraw.listRow(g, boxX + PAD, ry, boxW - 2 * PAD, rh, isHover, isKeySel);
+            int textColor = item.enabled() ? rowText : mutedOnSurface;
             int textX = boxX + PAD + UiTokens.XS;
             if(Boolean.TRUE.equals(item.checked()))
             {
-                UiIcon.CHECK.draw(g, textX, ry + (rh - 8) / 2, 8, 8, item.enabled() ? t.accent() : t.disabledText());
+                int checkColor = !item.enabled() ? mutedOnSurface : (isKeySel ? Cobble.FMT_GREEN : ensureContrast(t.accent(), t.surface(), t.textPrimary(), 4.6D));
+                UiIcon.CHECK.draw(g, textX, ry + (rh - 8) / 2, 8, 8, checkColor);
             }
             textX += checkW;
             int shortcutW = item.shortcut() != null ? font.width(item.shortcut()) + 6 : 0;
@@ -259,9 +273,27 @@ public final class MenuPopup extends OverlayScreen
             if(item.shortcut() != null && !item.shortcut().isEmpty())
             {
                 int sx = boxX + boxW - PAD - UiTokens.XS - font.width(item.shortcut());
-                g.text(font, item.shortcut(), sx, ry + (rh - 8) / 2, item.enabled() ? t.textMuted() : t.disabledText(), false);
+                int shortcutColor = !item.enabled() ? mutedOnSurface : (isKeySel ? Cobble.FMT_GRAY : mutedOnSurface);
+                g.text(font, item.shortcut(), sx, ry + (rh - 8) / 2, shortcutColor, false);
             }
         }
         super.extractRenderState(g, mouseX, mouseY, a);
+    }
+
+    private static int ensureContrast(int fg, int bg, int target, double minRatio)
+    {
+        if(UiTokens.contrast(fg, bg) >= minRatio)
+        {
+            return fg;
+        }
+        for(int step = 1; step <= 20; step++)
+        {
+            int mixed = UiDraw.mix(fg, target, step / 20F);
+            if(UiTokens.contrast(mixed, bg) >= minRatio)
+            {
+                return mixed;
+            }
+        }
+        return target;
     }
 }

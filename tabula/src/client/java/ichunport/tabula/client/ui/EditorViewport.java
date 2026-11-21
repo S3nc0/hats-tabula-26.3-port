@@ -5,6 +5,7 @@ package ichunport.tabula.client.ui;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
+import ichunport.ichunutil.client.gui.ui.UiTokens;
 import ichunport.ichunutil.client.gui.ui.widget.UiToast;
 import ichunport.tabula.client.editor.EditorSession;
 import ichunport.tabula.client.render.TabulaModel;
@@ -20,6 +21,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.sounds.SoundManager;
@@ -231,6 +233,10 @@ public final class EditorViewport extends AbstractWidget
             g.fill(ox - 2, oy - 2, ox + 2, oy + 2, locked ? 0x80FFFFFF : 0xFFFFFFFF);
         }
         drawAxisIndicator(g, x0 + 16, y1 - 16);
+        if(UiDraw.showFocus(isFocused()))
+        {
+            UiDraw.focusRing(g, getX(), getY(), width, height, UiTokens.RADIUS_CONTROL);
+        }
     }
 
     /** The handles for the current mode: parts for MOVE/ROTATE (a box rotates its part), boxes only for SCALE. */
@@ -504,6 +510,32 @@ public final class EditorViewport extends AbstractWidget
         }
         camera.zoom(scrollY, mouseX - centreX(), mouseY - centreY());
         return true;
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event)
+    {
+        if(event.isLeft())
+        {
+            camera.orbit(-12D, 0D);
+            return true;
+        }
+        if(event.isRight())
+        {
+            camera.orbit(12D, 0D);
+            return true;
+        }
+        if(event.isUp())
+        {
+            camera.orbit(0D, -12D);
+            return true;
+        }
+        if(event.isDown())
+        {
+            camera.orbit(0D, 12D);
+            return true;
+        }
+        return super.keyPressed(event);
     }
 
     /** Applies a gizmo drag of (dx, dy) GUI pixels since the press; each drag merges into one undo step. */
