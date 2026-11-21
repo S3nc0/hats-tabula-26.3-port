@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-alpha.3 (2026-11-21)
 
 Modern menus on the Cobble M3 design system (vanilla first, Material 3 second; `docs/ADR-011-cobble-m3.md`) and 100 new
 hats. The old BNS screens stay available behind a config switch.
