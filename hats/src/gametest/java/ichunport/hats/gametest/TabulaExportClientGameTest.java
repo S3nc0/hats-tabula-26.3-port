@@ -53,6 +53,7 @@ public class TabulaExportClientGameTest implements FabricClientGameTest
         Path testHeadInfo = ensureHeadInfo();
         Path textureFile = FabricLoader.getInstance().getGameDir().resolve("tabula/textures/gametest_crown.png");
         Path exportedFile = HatResourceHandler.getHatsDir().resolve(HAT_NAME + ".tbl");
+        Boolean prevLegacyEditor = setTabulaLegacyEditor(true);
         try
         {
             writeCrownPng(textureFile);
@@ -90,6 +91,10 @@ public class TabulaExportClientGameTest implements FabricClientGameTest
         }
         finally
         {
+            if(prevLegacyEditor != null)
+            {
+                setTabulaLegacyEditor(prevLegacyEditor);
+            }
             deleteQuietly(textureFile);
             deleteQuietly(exportedFile);
             HatResourceHandler.reload();
@@ -98,6 +103,27 @@ public class TabulaExportClientGameTest implements FabricClientGameTest
                 deleteQuietly(testHeadInfo);
                 HeadHandler.load();
             }
+        }
+    }
+
+    private static Boolean setTabulaLegacyEditor(boolean value)
+    {
+        try
+        {
+            Class<?> tabulaClient = Class.forName("ichunport.tabula.client.TabulaClient");
+            Object config = tabulaClient.getField("configClient").get(null);
+            if(config == null)
+            {
+                return null;
+            }
+            var legacyField = config.getClass().getField("legacyEditor");
+            boolean previous = legacyField.getBoolean(config);
+            legacyField.setBoolean(config, value);
+            return previous;
+        }
+        catch(ReflectiveOperationException e)
+        {
+            throw new AssertionError("cannot toggle TabulaClient.configClient.legacyEditor", e);
         }
     }
 
