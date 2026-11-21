@@ -26,6 +26,7 @@ import ichunport.tabula.client.ui.TabulaFileBrowserScreen;
 import ichunport.tabula.client.ui.TabulaNamePromptScreen;
 import ichunport.tabula.client.ui.TabulaProjectPropsScreen;
 import ichunport.tabula.client.ui.TabulaShortcutsScreen;
+import ichunport.tabula.client.viewport.Gizmo;
 import ichunport.tabula.format.TblPart;
 import ichunport.tabula.format.TblProject;
 import ichunport.tabula.format.TblReadResult;
@@ -41,6 +42,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
+import org.joml.Vector2f;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -224,6 +226,9 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
             input.pressKey(InputConstants.KEY_F);
             context.waitTick();
 
+            // 8b. The 3D viewport: right drag orbits, middle drag pans, and each gizmo mode edits the selection as one undo step.
+            checkViewport(context, firstBoxId);
+
             input.holdShift();
             input.pressKey(InputConstants.KEY_SLASH);
             input.releaseShift();
@@ -341,6 +346,129 @@ public class TabulaEditorScreenClientGameTest implements FabricClientGameTest
                 TabulaClient.configClient.legacyEditor = prevLegacy;
             }
         }
+    }
+
+    private static void checkViewport(ClientGameTestContext context, String boxId)
+    {
+        context.runOnClient(mc -> {
+            EditorViewport v = editor(mc).viewport();
+            v.setView(EditorViewport.View.ISO);
+            editor(mc).session().select(boxId);
+            v.focusSelection();
+        });
+        context.waitTicks(2);
+        float yawBefore = context.computeOnClient(mc -> editor(mc).viewport().camera.yaw);
+        dragFromCentre(context, InputConstants.MOUSE_BUTTON_RIGHT, 40, 0);
+        check(context.computeOnClient(mc -> editor(mc).viewport().camera.yaw != yawBefore && !editor(mc).viewport().capturing()),
+                "right drag orbits the viewport camera and the release ends the drag");
+        float panBefore = context.computeOnClient(mc -> editor(mc).viewport().camera.panX);
+        dragFromCentre(context, InputConstants.MOUSE_BUTTON_MIDDLE, 30, 0);
+        check(context.computeOnClient(mc -> editor(mc).viewport().camera.panX != panBefore), "middle drag pans the viewport camera");
+        context.runOnClient(mc -> {
+            editor(mc).viewport().setView(EditorViewport.View.ISO);
+            editor(mc).viewport().focusSelection();
+        });
+
+        String partId = context.computeOnClient(mc -> ProjectEdits.parentOf(editor(mc).session().project(), boxId).orElseThrow().identifier());
+        for(EditorViewport.GizmoMode mode : EditorViewport.GizmoMode.values())
+        {
+            context.runOnClient(mc -> {
+                editor(mc).viewport().setGizmoMode(mode);
+                editor(mc).session().select(boxId);
+            });
+            context.waitTicks(2);
+            context.takeScreenshot("tabula_editor_gizmo_" + mode.name().toLowerCase(java.util.Locale.ROOT));
+            String target = mode == EditorViewport.GizmoMode.ROTATE ? partId : boxId;
+            float[] before = context.computeOnClient(mc -> gizmoValues(editor(mc).session().project(), mode, target));
+            int undoBefore = context.computeOnClient(mc -> editor(mc).session().history().undoSize());
+            double[][] handle = context.computeOnClient(mc -> {
+                EditorViewport v = editor(mc).viewport();
+                Gizmo.Handles h = Gizmo.handles(editor(mc).session().project(), target, v.camera);
+                if(h == null)
+                {
+                    throw new AssertionError("no " + mode + " gizmo for " + target);
+                }
+                int axis = 0;
+                for(int a = 1; a < 3; a++)
+                {
+                    if(h.perUnit()[a].length() > h.perUnit()[axis].length())
+                    {
+                        axis = a;
+                    }
+                }
+                Vector2f end = new Vector2f(h.ends()[axis]).add(v.centreX(), v.centreY());
+                Vector2f dir = new Vector2f(h.ends()[axis]).sub(h.origin()).normalize();
+                double scale = mc.getWindow().getScreenWidth() / (double)mc.getWindow().getGuiScaledWidth();
+                return new double[][] { toWindow(mc, end.x, end.y), { dir.x * scale, dir.y * scale } };
+            });
+            input(context).setCursorPos(handle[0][0], handle[0][1]);
+            context.waitTick();
+            input(context).holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            context.waitTick();
+            for(int i = 1; i <= 8; i++)
+            {
+                input(context).setCursorPos(handle[0][0] + handle[1][0] * 3 * i, handle[0][1] + handle[1][1] * 3 * i);
+                context.waitTick();
+            }
+            input(context).releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            context.waitTick();
+            float[] after = context.computeOnClient(mc -> gizmoValues(editor(mc).session().project(), mode, target));
+            int undoAfter = context.computeOnClient(mc -> editor(mc).session().history().undoSize());
+            check(!java.util.Arrays.equals(before, after), mode + " gizmo drag changes the selection: " + java.util.Arrays.toString(before)
+                    + " -> " + java.util.Arrays.toString(after));
+            check(undoAfter == undoBefore + 1, mode + " gizmo drag is one undo step, got " + (undoAfter - undoBefore));
+            undo(context);
+            check(java.util.Arrays.equals(before, context.computeOnClient(mc -> gizmoValues(editor(mc).session().project(), mode, target))),
+                    "Ctrl/Cmd+Z undoes the " + mode + " drag");
+        }
+        context.runOnClient(mc -> editor(mc).viewport().setGizmoMode(EditorViewport.GizmoMode.MOVE));
+        for(EditorViewport.View view : EditorViewport.View.values())
+        {
+            context.runOnClient(mc -> {
+                editor(mc).viewport().setView(view);
+                editor(mc).viewport().focusSelection();
+            });
+            context.waitTicks(2);
+            context.takeScreenshot("tabula_editor_view_" + view.name().toLowerCase(java.util.Locale.ROOT));
+        }
+        context.runOnClient(mc -> editor(mc).viewport().setView(EditorViewport.View.ISO));
+    }
+
+    private static float[] gizmoValues(TblProject project, EditorViewport.GizmoMode mode, String id)
+    {
+        return switch(mode)
+        {
+            case MOVE -> ProjectEdits.findBox(project, id).map(b -> new float[] { b.posX(), b.posY(), b.posZ() }).orElseThrow();
+            case ROTATE -> ProjectEdits.findPart(project, id).map(p -> new float[] { p.rotAX(), p.rotAY(), p.rotAZ() }).orElseThrow();
+            case SCALE -> ProjectEdits.findBox(project, id).map(b -> new float[] { b.dimX(), b.dimY(), b.dimZ() }).orElseThrow();
+        };
+    }
+
+    private static TestInput input(ClientGameTestContext context)
+    {
+        return context.getInput();
+    }
+
+    /** Holds {@code button} a little left of the viewport centre (clear of the gizmo) and drags by (dx, dy) GUI pixels. */
+    private static void dragFromCentre(ClientGameTestContext context, int button, int dx, int dy)
+    {
+        double[][] pts = context.computeOnClient(mc -> {
+            EditorViewport v = editor(mc).viewport();
+            float x = v.getX() + v.getWidth() / 4F, y = v.getY() + v.getHeight() / 4F;
+            return new double[][] { toWindow(mc, x, y), toWindow(mc, x + dx, y + dy) };
+        });
+        TestInput in = context.getInput();
+        in.setCursorPos(pts[0][0], pts[0][1]);
+        context.waitTick();
+        in.holdMouse(button);
+        context.waitTick();
+        for(int i = 1; i <= 5; i++)
+        {
+            in.setCursorPos(pts[0][0] + (pts[1][0] - pts[0][0]) * i / 5, pts[0][1] + (pts[1][1] - pts[0][1]) * i / 5);
+            context.waitTick();
+        }
+        in.releaseMouse(button);
+        context.waitTick();
     }
 
     private static void captureThemeMatrix(ClientGameTestContext context, String boxId)
