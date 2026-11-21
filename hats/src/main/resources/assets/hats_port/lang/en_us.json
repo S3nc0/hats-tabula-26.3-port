@@ -131,7 +131,7 @@
   "hats.gui.filter.ownership.all": "All Hats",
   "hats.gui.filter.ownership.owned": "Owned",
   "hats.gui.filter.ownership.unowned": "Not Owned",
-  "hats.gui.filter.favouritesOnly": "Favourites",
+  "hats.gui.filter.favouritesOnly": "Favorites",
   "hats.gui.filter.hasAccessories": "Accessories",
   "hats.gui.search.label": "Search",
   "hats.gui.search.hint": "Find...",
