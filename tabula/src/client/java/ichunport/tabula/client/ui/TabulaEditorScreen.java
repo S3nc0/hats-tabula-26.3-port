@@ -23,6 +23,7 @@ import ichunport.ichunutil.client.gui.ui.widget.TextButton;
 import ichunport.ichunutil.client.gui.ui.widget.TextField;
 import ichunport.ichunutil.client.gui.ui.widget.Toggle;
 import ichunport.ichunutil.client.gui.ui.widget.UiToast;
+import ichunport.ichunutil.client.gui.ui.widget.VirtualGrid;
 import ichunport.ichunutil.client.render.RenderHelper;
 import ichunport.tabula.client.editor.EditorSession;
 import ichunport.tabula.client.editor.TabulaPaths;
@@ -43,6 +44,7 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.InputQuirks;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -105,10 +107,16 @@ public final class TabulaEditorScreen extends UiScreen
     private final List<AbstractWidget> inspectorWidgets = new ArrayList<>();
     private final List<SectionLabel> inspectorLabels = new ArrayList<>();
     private final Map<String, TextField> inspectorFields = new LinkedHashMap<>();
+    private final Map<AbstractWidget, Integer> inspectorBaseY = new LinkedHashMap<>();
     private @Nullable Tabs inspectorTabsWidget;
     private @Nullable String boundTargetId;
     private boolean boundBoxMode;
     private boolean suppressInspectorCallbacks;
+    private int inspectorScroll;
+    private int inspectorMaxScroll;
+    private int inspectorViewTop;
+    private int inspectorViewBottom;
+    private boolean inspectorDraggingBar;
 
     // Inline outliner rename state
     private @Nullable String renamingId;
@@ -195,7 +203,12 @@ public final class TabulaEditorScreen extends UiScreen
         inspectorWidgets.clear();
         inspectorLabels.clear();
         inspectorFields.clear();
+        inspectorBaseY.clear();
         inspectorTabsWidget = null;
+        inspectorMaxScroll = 0;
+        inspectorViewTop = 0;
+        inspectorViewBottom = 0;
+        inspectorDraggingBar = false;
         outliner = null;
         addPartButton = null;
         addBoxButton = null;
@@ -553,6 +566,9 @@ public final class TabulaEditorScreen extends UiScreen
         inspectorWidgets.clear();
         inspectorLabels.clear();
         inspectorFields.clear();
+        inspectorBaseY.clear();
+        inspectorMaxScroll = 0;
+        inspectorDraggingBar = false;
     }
 
     private void rebuildInspectorControls(boolean force)
@@ -576,21 +592,35 @@ public final class TabulaEditorScreen extends UiScreen
             return;
         }
 
+        boolean targetChanged = !Objects.equals(targetId, boundTargetId) || useBox != boundBoxMode;
         clearInspectorWidgets();
         boundTargetId = targetId;
         boundBoxMode = useBox;
+        if(targetChanged)
+        {
+            inspectorScroll = 0;
+        }
 
-        int startY = inspectorTabsWidget.getBottom() + 3;
+        inspectorViewTop = inspectorTabsWidget.getBottom() + 2;
+        inspectorViewBottom = inspectorRect.bottom();
+        int startY = inspectorViewTop + 1;
         int x = inspectorRect.left();
         int w = inspectorRect.width();
         int step = UiTokens.LINE_HEIGHT + 1 + UiTokens.CONTROL_HEIGHT + 2;
-        int availH = inspectorRect.bottom() - startY;
+        int availH = inspectorViewBottom - startY;
         boolean compactRows = availH < 158 && w >= 220;
 
         if(targetId == null)
         {
             inspectorLabels.add(new SectionLabel(Component.translatable("tabula.editor.inspector.none"), x, startY + 8, w));
             return;
+        }
+
+        int rowStep = compactRows ? UiTokens.CONTROL_HEIGHT + 3 : step;
+        int projectedHeight = compactRows ? 5 * UiTokens.CONTROL_HEIGHT + 4 * 3 : 5 * step - 2;
+        if(projectedHeight > availH)
+        {
+            w = Math.max(80, w - VirtualGrid.SCROLLBAR_W - 2);
         }
 
         boolean locked = isEffectivelyLocked(targetId) || (part != null && isEffectivelyLocked(part.identifier()));
@@ -600,12 +630,11 @@ public final class TabulaEditorScreen extends UiScreen
         int rowW = compactRows ? Math.max(80, w - rowLabelW - 4) : w;
         int rowLabelYOff = compactRows ? (UiTokens.CONTROL_HEIGHT - UiTokens.LINE_HEIGHT) / 2 : 0;
         int rowFieldYOff = compactRows ? 0 : UiTokens.LINE_HEIGHT + 1;
-        int rowStep = compactRows ? UiTokens.CONTROL_HEIGHT + 3 : step;
 
         if(useBox && box != null)
         {
-            inspectorLabels.add(new SectionLabel(Component.translatable("tabula.gui.box.name"), x, y, w));
-            TextField nameField = new TextField(x, y + UiTokens.LINE_HEIGHT + 1, w, UiTokens.CONTROL_HEIGHT,
+            inspectorLabels.add(new SectionLabel(Component.translatable("tabula.gui.box.name"), x, y + rowLabelYOff, rowLabelW));
+            TextField nameField = new TextField(rowX, y + rowFieldYOff, rowW, UiTokens.CONTROL_HEIGHT,
                     Component.translatable("tabula.gui.box.name"));
             nameField.setMaxLength(256);
             nameField.hint(Component.translatable("tabula.editor.inspector.nameHint"));
@@ -614,7 +643,7 @@ public final class TabulaEditorScreen extends UiScreen
             nameField.active = !locked;
             nameField.setEditable(!locked);
             addInspectorControl("box.name", nameField);
-            y += compactRows ? UiTokens.LINE_HEIGHT + 1 + UiTokens.CONTROL_HEIGHT + 3 : step;
+            y += rowStep;
 
             inspectorLabels.add(new SectionLabel(Component.translatable("tabula.editor.inspector.position"), x, y + rowLabelYOff, rowLabelW));
             addAxis3Row(rowX, y + rowFieldYOff, rowW, !locked,
@@ -670,8 +699,8 @@ public final class TabulaEditorScreen extends UiScreen
         }
         else if(part != null)
         {
-            inspectorLabels.add(new SectionLabel(Component.translatable("tabula.gui.part.name"), x, y, w));
-            TextField nameField = new TextField(x, y + UiTokens.LINE_HEIGHT + 1, w, UiTokens.CONTROL_HEIGHT,
+            inspectorLabels.add(new SectionLabel(Component.translatable("tabula.gui.part.name"), x, y + rowLabelYOff, rowLabelW));
+            TextField nameField = new TextField(rowX, y + rowFieldYOff, rowW, UiTokens.CONTROL_HEIGHT,
                     Component.translatable("tabula.gui.part.name"));
             nameField.setMaxLength(256);
             nameField.hint(Component.translatable("tabula.editor.inspector.nameHint"));
@@ -680,7 +709,7 @@ public final class TabulaEditorScreen extends UiScreen
             nameField.active = !locked;
             nameField.setEditable(!locked);
             addInspectorControl("part.name", nameField);
-            y += compactRows ? UiTokens.LINE_HEIGHT + 1 + UiTokens.CONTROL_HEIGHT + 3 : step;
+            y += rowStep;
 
             inspectorLabels.add(new SectionLabel(Component.translatable("tabula.editor.inspector.pivot"), x, y + rowLabelYOff, rowLabelW));
             addAxis3Row(rowX, y + rowFieldYOff, rowW, !locked,
@@ -757,6 +786,17 @@ public final class TabulaEditorScreen extends UiScreen
             matchToggle.setTooltip(Tooltip.create(Component.translatable("tabula.gui.part.match.tooltip")));
             addInspectorWidget(matchToggle);
         }
+
+        int contentBottom = startY;
+        for(AbstractWidget widget : inspectorWidgets)
+        {
+            contentBottom = Math.max(contentBottom, widget.getBottom());
+        }
+        int viewH = Math.max(1, inspectorViewBottom - inspectorViewTop);
+        int contentH = Math.max(0, contentBottom - inspectorViewTop);
+        inspectorMaxScroll = Math.max(0, contentH - viewH);
+        inspectorScroll = Math.clamp(inspectorScroll, 0, inspectorMaxScroll);
+        applyInspectorScroll();
     }
 
     @FunctionalInterface
@@ -840,6 +880,7 @@ public final class TabulaEditorScreen extends UiScreen
     private void addInspectorWidget(AbstractWidget widget)
     {
         inspectorWidgets.add(widget);
+        inspectorBaseY.put(widget, widget.getY());
         addRenderableWidget(widget);
     }
 
@@ -847,6 +888,33 @@ public final class TabulaEditorScreen extends UiScreen
     {
         inspectorFields.put(key, field);
         addInspectorWidget(field);
+    }
+
+    private void applyInspectorScroll()
+    {
+        for(Map.Entry<AbstractWidget, Integer> entry : inspectorBaseY.entrySet())
+        {
+            AbstractWidget widget = entry.getKey();
+            int wy = entry.getValue() - inspectorScroll;
+            widget.setY(wy);
+            widget.visible = wy >= inspectorViewTop && wy + widget.getHeight() <= inspectorViewBottom;
+        }
+    }
+
+    private int inspectorBarHeight()
+    {
+        int viewH = Math.max(1, inspectorViewBottom - inspectorViewTop);
+        int contentH = viewH + inspectorMaxScroll;
+        return Math.max(16, Math.min(viewH, viewH * viewH / Math.max(1, contentH)));
+    }
+
+    private void scrollInspectorToBar(double mouseY)
+    {
+        int viewH = Math.max(1, inspectorViewBottom - inspectorViewTop);
+        int barH = inspectorBarHeight();
+        double t = (mouseY - inspectorViewTop - barH / 2D) / Math.max(1, viewH - barH);
+        inspectorScroll = Math.clamp((int)Math.round(t * inspectorMaxScroll), 0, inspectorMaxScroll);
+        applyInspectorScroll();
     }
 
     private void syncInspectorValues()
@@ -1853,6 +1921,15 @@ public final class TabulaEditorScreen extends UiScreen
         {
             setFocused(null);
         }
+        if(inspectorMaxScroll > 0 && event.button() == InputConstants.MOUSE_BUTTON_LEFT
+                && event.x() >= inspectorRect.right() - VirtualGrid.SCROLLBAR_W - 2
+                && event.x() < inspectorRect.right()
+                && event.y() >= inspectorViewTop && event.y() < inspectorViewBottom)
+        {
+            inspectorDraggingBar = true;
+            scrollInspectorToBar(event.y());
+            return true;
+        }
         boolean hadRename = renamingField != null;
         suppressInlineRenameBlurCommit = !hadRename;
         boolean handled;
@@ -1875,6 +1952,11 @@ public final class TabulaEditorScreen extends UiScreen
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dx, double dy)
     {
+        if(inspectorDraggingBar)
+        {
+            scrollInspectorToBar(event.y());
+            return true;
+        }
         if(viewport.capturing())
         {
             return viewport.mouseDragged(event, dx, dy);
@@ -1885,6 +1967,12 @@ public final class TabulaEditorScreen extends UiScreen
     @Override
     public boolean mouseReleased(MouseButtonEvent event)
     {
+        if(inspectorDraggingBar)
+        {
+            inspectorDraggingBar = false;
+            setDragging(false);
+            return true;
+        }
         if(viewport.capturing())
         {
             viewport.mouseReleased(event);
@@ -1892,6 +1980,24 @@ public final class TabulaEditorScreen extends UiScreen
             return true;
         }
         return super.mouseReleased(event);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY)
+    {
+        if(super.mouseScrolled(mouseX, mouseY, scrollX, scrollY))
+        {
+            return true;
+        }
+        if(inspectorMaxScroll > 0 && inspectorRect.width() > 0
+                && mouseX >= inspectorRect.left() && mouseX < inspectorRect.right()
+                && mouseY >= inspectorViewTop && mouseY < inspectorViewBottom)
+        {
+            inspectorScroll = Math.clamp(inspectorScroll - (int)Math.round(scrollY * 16D), 0, inspectorMaxScroll);
+            applyInspectorScroll();
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -1906,6 +2012,20 @@ public final class TabulaEditorScreen extends UiScreen
                 && !suppressInlineRenameBlurCommit && focused != renamingField)
         {
             finishInlineRename(renamingId, renamingField.getValue(), false);
+        }
+        if(focused instanceof AbstractWidget w && inspectorBaseY.containsKey(w))
+        {
+            int baseY = inspectorBaseY.get(w);
+            if(baseY - inspectorScroll < inspectorViewTop)
+            {
+                inspectorScroll = Math.clamp(baseY - inspectorViewTop, 0, inspectorMaxScroll);
+                applyInspectorScroll();
+            }
+            else if(baseY + w.getHeight() - inspectorScroll > inspectorViewBottom)
+            {
+                inspectorScroll = Math.clamp(baseY + w.getHeight() - inspectorViewBottom, 0, inspectorMaxScroll);
+                applyInspectorScroll();
+            }
         }
         super.setFocused(focused);
         if(prev instanceof EditBox && focused != prev)
@@ -2092,9 +2212,27 @@ public final class TabulaEditorScreen extends UiScreen
             UiDraw.label(g, Component.literal(name + dirty + modeSuffix), titleX, (TOOLBAR_H - 8) / 2, titleW, t.textPrimary(), mouseX, mouseY);
         }
 
-        for(SectionLabel label : inspectorLabels)
+        if(!inspectorLabels.isEmpty() && inspectorRect.width() > 0 && inspectorViewBottom > inspectorViewTop)
         {
-            UiDraw.label(g, label.text(), label.x(), label.y(), label.width(), t.textSecondary(), mouseX, mouseY);
+            g.enableScissor(inspectorRect.left(), inspectorViewTop, inspectorRect.right(), inspectorViewBottom);
+            for(SectionLabel label : inspectorLabels)
+            {
+                int ly = label.y() - inspectorScroll;
+                if(ly + UiTokens.LINE_HEIGHT >= inspectorViewTop && ly <= inspectorViewBottom)
+                {
+                    UiDraw.label(g, label.text(), label.x(), ly, label.width(), t.textSecondary(), mouseX, mouseY);
+                }
+            }
+            g.disableScissor();
+        }
+        if(inspectorMaxScroll > 0 && inspectorViewBottom > inspectorViewTop)
+        {
+            int bx = inspectorRect.right() - VirtualGrid.SCROLLBAR_W;
+            int viewH = inspectorViewBottom - inspectorViewTop;
+            int barH = inspectorBarHeight();
+            int by = inspectorViewTop + Math.round((viewH - barH) * (inspectorScroll / (float)inspectorMaxScroll));
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, Cobble.SCROLLER_BACKGROUND, bx, inspectorViewTop, VirtualGrid.SCROLLBAR_W, viewH);
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, Cobble.SCROLLER, bx, by, VirtualGrid.SCROLLBAR_W, barH);
         }
 
         if(textureCanvasRect.width() > 0 && textureCanvasRect.height() > 0)

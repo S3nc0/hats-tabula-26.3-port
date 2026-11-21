@@ -135,9 +135,12 @@ public final class TabulaFileBrowserScreen extends OverlayScreen
 
         if(optionLabel != null)
         {
-            int toggleW = Math.max(60, confirmX - c.left() - UiTokens.SM);
-            Toggle toggle = new Toggle(c.left(), btnY, toggleW, optionLabel, optionFlag, (t, val) -> optionFlag = val);
-            addRenderableWidget(toggle);
+            int toggleW = confirmX - c.left() - UiTokens.SM;
+            if(toggleW >= 24)
+            {
+                Toggle toggle = new Toggle(c.left(), btnY, toggleW, optionLabel, optionFlag, (t, val) -> optionFlag = val);
+                addRenderableWidget(toggle);
+            }
         }
 
         addRenderableWidget(confirmButton);

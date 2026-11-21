@@ -190,16 +190,18 @@ public final class TabulaProjectPropsScreen extends OverlayScreen
         addRenderableWidget(tabs);
 
         int y = tabs.getBottom() + UiTokens.XS;
+        int btnY = c.bottom() - UiTokens.CONTROL_HEIGHT;
+        int availH = btnY - UiTokens.XS - y;
+        boolean compact = availH < 134 && c.width() >= 200;
         if(activeTab == 0)
         {
-            buildProjectTab(c, y);
+            buildProjectTab(c, y, compact);
         }
         else
         {
-            buildHatTab(c, y);
+            buildHatTab(c, y, compact);
         }
 
-        int btnY = c.bottom() - UiTokens.CONTROL_HEIGHT;
         TextButton cancel = new TextButton(CommonComponents.GUI_CANCEL, TextButton.Variant.SECONDARY, b -> onClose());
         TextButton ok = new TextButton(
                 Component.translatable(editExisting ? "tabula.editor.props.apply" : "tabula.editor.props.create"),
@@ -220,13 +222,20 @@ public final class TabulaProjectPropsScreen extends OverlayScreen
         }
     }
 
-    private void buildProjectTab(ScreenRectangle c, int startY)
+    private void buildProjectTab(ScreenRectangle c, int startY, boolean compact)
     {
         int y = startY;
         int step = UiTokens.LINE_HEIGHT + 1 + UiTokens.CONTROL_HEIGHT + 3;
 
-        labels.add(new FieldLabel(Component.translatable("tabula.gui.project.name"), c.left(), y, c.width()));
-        nameField = new TextField(c.left(), y + UiTokens.LINE_HEIGHT + 1, c.width(), UiTokens.CONTROL_HEIGHT,
+        int colGap = UiTokens.SM;
+        int halfW = (c.width() - colGap) / 2;
+        int nameW = compact ? halfW : c.width();
+        int authorX = compact ? c.left() + halfW + colGap : c.left();
+        int authorY = compact ? y : y + step;
+        int authorW = compact ? c.right() - authorX : c.width();
+
+        labels.add(new FieldLabel(Component.translatable("tabula.gui.project.name"), c.left(), y, nameW));
+        nameField = new TextField(c.left(), y + UiTokens.LINE_HEIGHT + 1, nameW, UiTokens.CONTROL_HEIGHT,
                 Component.translatable("tabula.gui.project.name"));
         nameField.setMaxLength(128);
         nameField.hint(Component.translatable("tabula.editor.props.nameHint"));
@@ -234,10 +243,9 @@ public final class TabulaProjectPropsScreen extends OverlayScreen
         nameField.onChange(s -> projName = s);
         nameField.onCommit(s -> projName = s);
         addRenderableWidget(nameField);
-        y += step;
 
-        labels.add(new FieldLabel(Component.translatable("tabula.gui.project.author"), c.left(), y, c.width()));
-        TextField authorField = new TextField(c.left(), y + UiTokens.LINE_HEIGHT + 1, c.width(), UiTokens.CONTROL_HEIGHT,
+        labels.add(new FieldLabel(Component.translatable("tabula.gui.project.author"), authorX, authorY, authorW));
+        TextField authorField = new TextField(authorX, authorY + UiTokens.LINE_HEIGHT + 1, authorW, UiTokens.CONTROL_HEIGHT,
                 Component.translatable("tabula.gui.project.author"));
         authorField.setMaxLength(128);
         authorField.hint(Component.translatable("tabula.editor.props.authorHint"));
@@ -245,10 +253,15 @@ public final class TabulaProjectPropsScreen extends OverlayScreen
         authorField.onChange(s -> projAuthor = s);
         authorField.onCommit(s -> projAuthor = s);
         addRenderableWidget(authorField);
-        y += step;
+        y += compact ? step : step * 2;
 
-        labels.add(new FieldLabel(Component.translatable("tabula.gui.project.texSize"), c.left(), y, c.width()));
-        int texCellW = (c.width() - UiTokens.XS) / 2;
+        int texAreaW = compact ? (c.width() - colGap) * 44 / 100 : c.width();
+        int scaleAreaX = compact ? c.left() + texAreaW + colGap : c.left();
+        int scaleAreaY = compact ? y : y + step;
+        int scaleAreaW = compact ? c.right() - scaleAreaX : c.width();
+
+        labels.add(new FieldLabel(Component.translatable("tabula.gui.project.texSize"), c.left(), y, texAreaW));
+        int texCellW = (texAreaW - UiTokens.XS) / 2;
         int fyTex = y + UiTokens.LINE_HEIGHT + 1;
         NumberField wField = new NumberField(c.left() + 12, fyTex, texCellW - 12,
                 Component.translatable("tabula.editor.props.texW"), 1, 4096, 1, 0, texW, v -> texW = (int)Math.round(v));
@@ -259,16 +272,16 @@ public final class TabulaProjectPropsScreen extends OverlayScreen
                 Component.translatable("tabula.editor.props.texH"), 1, 4096, 1, 0, texH, v -> texH = (int)Math.round(v));
         addRenderableWidget(new ScrubLabel(x2, fyTex, 10, Component.literal("H"), hField));
         addRenderableWidget(hField);
-        y += step;
 
-        labels.add(new FieldLabel(Component.translatable("tabula.gui.project.scale"), c.left(), y, c.width()));
-        int scaleCellW = (c.width() - 2 * UiTokens.XS) / 3;
-        int fyScale = y + UiTokens.LINE_HEIGHT + 1;
+        labels.add(new FieldLabel(Component.translatable("tabula.gui.project.scale"), scaleAreaX, scaleAreaY, scaleAreaW));
+        int scaleGap = compact ? 2 : UiTokens.XS;
+        int scaleCellW = (scaleAreaW - 2 * scaleGap) / 3;
+        int fyScale = scaleAreaY + UiTokens.LINE_HEIGHT + 1;
         String[] axisNames = { "X", "Y", "Z" };
         float[] scales = { scaleX, scaleY, scaleZ };
         for(int i = 0; i < 3; i++)
         {
-            int ax = c.left() + i * (scaleCellW + UiTokens.XS);
+            int ax = scaleAreaX + i * (scaleCellW + scaleGap);
             int idx = i;
             NumberField sf = new NumberField(ax + 10, fyScale, scaleCellW - 10,
                     Component.translatable("tabula.editor.props.scaleAxis", axisNames[i]),
@@ -283,23 +296,29 @@ public final class TabulaProjectPropsScreen extends OverlayScreen
         }
     }
 
-    private void buildHatTab(ScreenRectangle c, int startY)
+    private void buildHatTab(ScreenRectangle c, int startY, boolean compact)
     {
         int y = startY;
         int step = UiTokens.LINE_HEIGHT + 1 + UiTokens.CONTROL_HEIGHT + 3;
 
-        labels.add(new FieldLabel(Component.translatable("tabula.editor.props.tier"), c.left(), y, c.width()));
+        int colGap = UiTokens.SM;
+        int halfW = (c.width() - colGap) / 2;
+        int tierW = compact ? halfW : c.width();
+        int poolX = compact ? c.left() + halfW + colGap : c.left();
+        int poolY = compact ? y : y + step;
+        int poolW = compact ? c.right() - poolX : c.width();
+
+        labels.add(new FieldLabel(Component.translatable("tabula.editor.props.tier"), c.left(), y, tierW));
         List<TierOption> tiers = List.of(TierOption.values());
         Dropdown<TierOption> tierDrop = new Dropdown<>(
-                c.left(), y + UiTokens.LINE_HEIGHT + 1, c.width(),
+                c.left(), y + UiTokens.LINE_HEIGHT + 1, tierW,
                 Component.translatable("tabula.editor.props.tier"),
                 tiers, hatTier.ordinal(), TierOption::label,
                 (i, opt) -> hatTier = opt);
         addRenderableWidget(tierDrop);
-        y += step;
 
-        labels.add(new FieldLabel(Component.translatable("tabula.editor.props.pool"), c.left(), y, c.width()));
-        poolField = new TextField(c.left(), y + UiTokens.LINE_HEIGHT + 1, c.width(), UiTokens.CONTROL_HEIGHT,
+        labels.add(new FieldLabel(Component.translatable("tabula.editor.props.pool"), poolX, poolY, poolW));
+        poolField = new TextField(poolX, poolY + UiTokens.LINE_HEIGHT + 1, poolW, UiTokens.CONTROL_HEIGHT,
                 Component.translatable("tabula.editor.props.pool"));
         poolField.setMaxLength(128);
         poolField.hint(Component.translatable("tabula.editor.props.poolHint"));
@@ -307,19 +326,23 @@ public final class TabulaProjectPropsScreen extends OverlayScreen
         poolField.onChange(s -> hatPool = s);
         poolField.onCommit(s -> hatPool = s);
         addRenderableWidget(poolField);
-        y += step;
+        y += compact ? step : step * 2;
 
-        labels.add(new FieldLabel(Component.translatable("tabula.editor.props.worth"), c.left(), y, c.width()));
+        int worthW = compact ? Math.min(88, (c.width() - colGap) / 3) : c.width();
+        int descX = compact ? c.left() + worthW + colGap : c.left();
+        int descY = compact ? y : y + step;
+        int descW = compact ? c.right() - descX : c.width();
+
+        labels.add(new FieldLabel(Component.translatable("tabula.editor.props.worth"), c.left(), y, worthW));
         int worthY = y + UiTokens.LINE_HEIGHT + 1;
-        NumberField worthField = new NumberField(c.left() + 12, worthY, c.width() - 12,
+        NumberField worthField = new NumberField(c.left() + 12, worthY, worthW - 12,
                 Component.translatable("tabula.editor.props.worth"),
                 0D, 1_000_000D, 1D, 0, hatWorth, v -> hatWorth = (int)Math.round(v));
         addRenderableWidget(new ScrubLabel(c.left(), worthY, 10, Component.literal("#"), worthField));
         addRenderableWidget(worthField);
-        y += step;
 
-        labels.add(new FieldLabel(Component.translatable("tabula.editor.props.description"), c.left(), y, c.width()));
-        TextField descField = new TextField(c.left(), y + UiTokens.LINE_HEIGHT + 1, c.width(), UiTokens.CONTROL_HEIGHT,
+        labels.add(new FieldLabel(Component.translatable("tabula.editor.props.description"), descX, descY, descW));
+        TextField descField = new TextField(descX, descY + UiTokens.LINE_HEIGHT + 1, descW, UiTokens.CONTROL_HEIGHT,
                 Component.translatable("tabula.editor.props.description"));
         descField.setMaxLength(256);
         descField.hint(Component.translatable("tabula.editor.props.descHint"));
