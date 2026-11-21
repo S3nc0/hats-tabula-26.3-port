@@ -18,8 +18,10 @@ import ichunport.ichunutil.client.gui.ui.widget.TextField;
 import ichunport.tabula.format.HatNotes;
 import ichunport.tabula.format.TblProject;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
@@ -181,6 +183,7 @@ public final class TabulaProjectPropsScreen extends OverlayScreen
                 ),
                 activeTab,
                 idx -> {
+                    commitFocusedField();
                     activeTab = idx;
                     rebuildWidgets();
                 });
@@ -326,8 +329,27 @@ public final class TabulaProjectPropsScreen extends OverlayScreen
         addRenderableWidget(descField);
     }
 
+    private void commitFocusedField()
+    {
+        if(getFocused() instanceof EditBox)
+        {
+            setFocused(null);
+        }
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
+    {
+        if(getFocused() instanceof EditBox eb && !eb.isMouseOver(event.x(), event.y()))
+        {
+            setFocused(null);
+        }
+        return super.mouseClicked(event, doubleClick);
+    }
+
     private void submit()
     {
+        commitFocusedField();
         String finalName = projName.trim().isEmpty() ? "New Project" : projName.trim();
         String finalAuthor = projAuthor.trim();
         List<String> updatedNotes = buildUpdatedNotes();

@@ -240,6 +240,7 @@ public final class TabulaEditorScreen extends UiScreen
                     ),
                     narrowTab,
                     idx -> {
+                        commitFocusedField();
                         narrowTab = idx;
                         rebuildWidgets();
                     });
@@ -500,6 +501,7 @@ public final class TabulaEditorScreen extends UiScreen
                 ),
                 inspectorTab,
                 idx -> {
+                    commitFocusedField();
                     inspectorTab = idx;
                     rebuildInspectorControls(true);
                 });
@@ -1026,12 +1028,12 @@ public final class TabulaEditorScreen extends UiScreen
         renamingField = new TextField(fx, fy, fw, 18, Component.translatable("tabula.editor.outliner.rename"));
         renamingField.setMaxLength(256);
         renamingField.setText(node.name());
-        renamingField.onCommit(s -> finishInlineRename(id, s));
+        renamingField.onCommit(s -> finishInlineRename(id, s, true));
         addRenderableWidget(renamingField);
         setFocused(renamingField);
     }
 
-    private void finishInlineRename(String id, String nextName)
+    private void finishInlineRename(String id, String nextName, boolean restoreOutlinerFocus)
     {
         if(!Objects.equals(renamingId, id))
         {
@@ -1061,13 +1063,16 @@ public final class TabulaEditorScreen extends UiScreen
                 session.endMerge();
             }
         }
-        if(outliner != null)
+        if(restoreOutlinerFocus)
         {
-            setFocused(outliner);
-        }
-        else
-        {
-            setFocused(null);
+            if(outliner != null)
+            {
+                setFocused(outliner);
+            }
+            else
+            {
+                setFocused(null);
+            }
         }
     }
 
@@ -1464,6 +1469,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void onEditProject()
     {
+        commitFocusedField();
         session.endMerge();
         minecraft.gui.setScreen(new TabulaProjectPropsScreen(
                 this, true, session.project(), res -> {
@@ -1519,6 +1525,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void onSave()
     {
+        commitFocusedField();
         session.endMerge();
         Path currentFile = session.file();
         if(currentFile != null)
@@ -1533,6 +1540,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void onSaveAs()
     {
+        commitFocusedField();
         session.endMerge();
         Path existing = session.file();
         String suggested = existing != null
@@ -1582,6 +1590,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void onExportToHats()
     {
+        commitFocusedField();
         session.endMerge();
         Path existing = session.file();
         String suggested = existing != null
@@ -1715,6 +1724,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     private void confirmDiscardThen(Runnable action)
     {
+        commitFocusedField();
         session.endMerge();
         if(!session.isDirty())
         {
@@ -1754,9 +1764,29 @@ public final class TabulaEditorScreen extends UiScreen
 
     // ---- focus & input -----------------------------------------------------------------------------------------------
 
+    private void commitFocusedField()
+    {
+        if(getFocused() instanceof EditBox eb)
+        {
+            if(eb == renamingField && renamingId != null)
+            {
+                finishInlineRename(renamingId, renamingField.getValue(), false);
+                super.setFocused(null);
+            }
+            else
+            {
+                setFocused(null);
+            }
+        }
+    }
+
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        if(getFocused() instanceof EditBox eb && eb != renamingField && !eb.isMouseOver(event.x(), event.y()))
+        {
+            setFocused(null);
+        }
         boolean hadRename = renamingField != null;
         suppressInlineRenameBlurCommit = !hadRename;
         boolean handled;
@@ -1806,14 +1836,15 @@ public final class TabulaEditorScreen extends UiScreen
         {
             return;
         }
+        if(prev == renamingField && renamingField != null && renamingId != null
+                && !suppressInlineRenameBlurCommit && focused != renamingField)
+        {
+            finishInlineRename(renamingId, renamingField.getValue(), false);
+        }
         super.setFocused(focused);
         if(prev instanceof EditBox && focused != prev)
         {
             session.endMerge();
-            if(prev == renamingField && renamingId != null && !suppressInlineRenameBlurCommit)
-            {
-                finishInlineRename(renamingId, renamingField.getValue());
-            }
         }
     }
 
@@ -1896,6 +1927,17 @@ public final class TabulaEditorScreen extends UiScreen
         }
         if(!event.hasAltDown())
         {
+            if(key == InputConstants.KEY_F2 && session.selected() != null)
+            {
+                String sel = session.selected();
+                if(!wideMode && narrowTab != 1)
+                {
+                    narrowTab = 1;
+                    rebuildWidgets();
+                }
+                startInlineRename(sel);
+                return true;
+            }
             if(key == InputConstants.KEY_G)
             {
                 setGizmoMode(EditorViewport.GizmoMode.MOVE);
