@@ -119,6 +119,7 @@ public final class TabulaEditorScreen extends UiScreen
         this.lastScreen = lastScreen;
         this.session = session;
         this.viewport = new EditorViewport(0, 0, 100, 100, session);
+        this.viewport.setLockCheck(this::isEffectivelyLocked);
         this.session.addListener(sessionListener);
     }
 
@@ -145,6 +146,34 @@ public final class TabulaEditorScreen extends UiScreen
     public boolean isLocked(String id)
     {
         return lockedIds.contains(id);
+    }
+
+    public boolean isEffectivelyLocked(@Nullable String id)
+    {
+        if(id == null)
+        {
+            return false;
+        }
+        if(lockedIds.contains(id))
+        {
+            return true;
+        }
+        TblProject project = session.project();
+        String partId = ProjectEdits.findPart(project, id).isPresent()
+                ? id
+                : ProjectEdits.parentOf(project, id).map(TblPart::identifier).orElse(null);
+        if(partId == null)
+        {
+            return false;
+        }
+        for(TblPart ancestor : ProjectEdits.pathTo(project, partId))
+        {
+            if(lockedIds.contains(ancestor.identifier()))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -342,6 +371,7 @@ public final class TabulaEditorScreen extends UiScreen
                             lockedIds.remove(id);
                         }
                         syncOutliner();
+                        updateOutlinerButtons();
                         rebuildInspectorControls(true);
                     }
 
@@ -369,13 +399,13 @@ public final class TabulaEditorScreen extends UiScreen
         int bx = c.left();
         int addPartW = c.width() < 130 ? 24 : Math.min(32, Math.max(24, (c.width() - 56) / 2));
         addPartButton = new TextButton(bx, btnY, addPartW, UiTokens.CONTROL_HEIGHT,
-                Component.translatable("tabula.gui.tree.addPart"), TextButton.Variant.SECONDARY, b -> session.addPart());
+                Component.translatable("tabula.gui.tree.addPart"), TextButton.Variant.SECONDARY, b -> addPartSafe());
         addPartButton.setTooltip(Tooltip.create(Component.translatable("tabula.gui.button.addPart")));
         addRenderableWidget(addPartButton);
         bx += addPartW + 2;
 
         addBoxButton = new TextButton(bx, btnY, addPartW, UiTokens.CONTROL_HEIGHT,
-                Component.translatable("tabula.gui.tree.addBox"), TextButton.Variant.SECONDARY, b -> session.addBox());
+                Component.translatable("tabula.gui.tree.addBox"), TextButton.Variant.SECONDARY, b -> addBoxSafe());
         addBoxButton.setTooltip(Tooltip.create(Component.translatable("tabula.gui.button.addBox")));
         addRenderableWidget(addBoxButton);
         bx += addPartW + 2;
@@ -526,7 +556,7 @@ public final class TabulaEditorScreen extends UiScreen
             return;
         }
 
-        boolean locked = isLocked(targetId) || (useBox && part != null && isLocked(part.identifier()));
+        boolean locked = isEffectivelyLocked(targetId) || (part != null && isEffectivelyLocked(part.identifier()));
         int y = startY;
         int rowLabelW = compactRows ? Math.min(72, Math.max(54, w / 5)) : w;
         int rowX = compactRows ? x + rowLabelW + 4 : x;
@@ -906,14 +936,26 @@ public final class TabulaEditorScreen extends UiScreen
     {
         String sel = session.selected();
         boolean hasSel = sel != null;
+        boolean ownerLocked = session.selectedOrOwningPart()
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        if(addPartButton != null)
+        {
+            addPartButton.active = !ownerLocked;
+        }
+        if(addBoxButton != null)
+        {
+            addBoxButton.active = !ownerLocked;
+        }
         if(deleteButton != null)
         {
-            deleteButton.active = hasSel && !isLocked(sel);
+            deleteButton.active = hasSel && !isEffectivelyLocked(sel);
         }
         if(rootButton != null)
         {
             boolean canRoot = session.selectedPart().isPresent()
-                    && !isLocked(sel)
+                    && !isEffectivelyLocked(sel)
                     && ProjectEdits.parentOf(session.project(), sel).isPresent();
             rootButton.active = canRoot;
         }
@@ -954,9 +996,9 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void startInlineRename(String id)
     {
-        if(outliner == null || isLocked(id))
+        if(outliner == null || isEffectivelyLocked(id))
         {
-            if(isLocked(id))
+            if(isEffectivelyLocked(id))
             {
                 UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             }
@@ -1055,10 +1097,39 @@ public final class TabulaEditorScreen extends UiScreen
         session.endMerge();
     }
 
+    private void addPartSafe()
+    {
+        boolean ownerLocked = session.selectedOrOwningPart()
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        if(ownerLocked)
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
+            return;
+        }
+        session.addPart();
+    }
+
+    private void addBoxSafe()
+    {
+        boolean ownerLocked = session.selectedOrOwningPart()
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        if(ownerLocked)
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
+            return;
+        }
+        session.addBox();
+    }
+
     private void reparentToRoot(String id)
     {
-        if(isLocked(id))
+        if(isEffectivelyLocked(id))
         {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             return;
         }
         if(ProjectEdits.findPart(session.project(), id).isPresent()
@@ -1071,8 +1142,13 @@ public final class TabulaEditorScreen extends UiScreen
 
     private void reparentToNode(String draggedId, String targetId)
     {
-        if(draggedId.equals(targetId) || isLocked(draggedId))
+        if(draggedId.equals(targetId))
         {
+            return;
+        }
+        if(isEffectivelyLocked(draggedId))
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             return;
         }
         TblProject project = session.project();
@@ -1081,6 +1157,11 @@ public final class TabulaEditorScreen extends UiScreen
                 : ProjectEdits.parentOf(project, targetId).map(TblPart::identifier).orElse(null);
         if(targetPartId == null)
         {
+            return;
+        }
+        if(isEffectivelyLocked(targetPartId))
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             return;
         }
         if(ProjectEdits.findPart(project, draggedId).isPresent())
@@ -1124,7 +1205,7 @@ public final class TabulaEditorScreen extends UiScreen
         {
             return;
         }
-        if(isLocked(sel))
+        if(isEffectivelyLocked(sel))
         {
             UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             return;
@@ -1160,6 +1241,11 @@ public final class TabulaEditorScreen extends UiScreen
         }
         TabulaProjectIo.ClipboardItem item = clipboard;
         String targetParent = session.selectedOrOwningPart().map(TblPart::identifier).orElse(null);
+        if(targetParent != null && isEffectivelyLocked(targetParent))
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
+            return;
+        }
         String[] pastedId = new String[1];
         session.edit("Paste", p -> {
             ProjectEdits.Result res = TabulaProjectIo.paste(p, item, targetParent, session.random());
@@ -1176,10 +1262,20 @@ public final class TabulaEditorScreen extends UiScreen
     private void duplicateSelected()
     {
         String sel = session.selected();
-        if(sel != null)
+        if(sel == null)
         {
-            session.duplicateSelected();
+            return;
         }
+        boolean parentLocked = ProjectEdits.parentOf(session.project(), sel)
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        if(parentLocked)
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
+            return;
+        }
+        session.duplicateSelected();
     }
 
     private void setGizmoMode(EditorViewport.GizmoMode mode)
@@ -1193,7 +1289,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     private void commitPartEdit(String partId, String propKey, java.util.function.UnaryOperator<TblPart> updater)
     {
-        if(isLocked(partId))
+        if(isEffectivelyLocked(partId))
         {
             return;
         }
@@ -1212,7 +1308,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     private void commitBoxEdit(String boxId, String propKey, java.util.function.UnaryOperator<TblBox> updater)
     {
-        if(isLocked(boxId))
+        if(isEffectivelyLocked(boxId))
         {
             return;
         }
@@ -1272,14 +1368,22 @@ public final class TabulaEditorScreen extends UiScreen
         boolean canRedo = session.history().canRedo();
         String sel = session.selected();
         boolean hasSel = sel != null;
-        boolean unlocked = hasSel && !isLocked(sel);
+        boolean unlocked = hasSel && !isEffectivelyLocked(sel);
+        boolean ownerLocked = session.selectedOrOwningPart()
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        boolean parentLocked = hasSel && ProjectEdits.parentOf(session.project(), sel)
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
         return List.of(
                 new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.undo"), "Ctrl+Z", null, canUndo, () -> session.undo()),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.redo"), "Ctrl+Y", null, canRedo, () -> session.redo()),
                 new MenuPopup.Entry.Separator(),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.copy"), "Ctrl+C", null, hasSel, this::copySelected),
-                new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.paste"), "Ctrl+V", null, clipboard != null, this::pasteClipboard),
-                new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.duplicate"), "Ctrl+D", null, hasSel, this::duplicateSelected),
+                new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.paste"), "Ctrl+V", null, clipboard != null && !ownerLocked, this::pasteClipboard),
+                new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.duplicate"), "Ctrl+D", null, hasSel && !parentLocked, this::duplicateSelected),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.delete"), "Del", null, unlocked, this::deleteSelected)
         );
     }
@@ -1338,6 +1442,7 @@ public final class TabulaEditorScreen extends UiScreen
 
         viewport.close();
         viewport = new EditorViewport(viewport.getX(), viewport.getY(), viewport.getWidth(), viewport.getHeight(), session);
+        viewport.setLockCheck(this::isEffectivelyLocked);
         viewport.setGizmoMode(mode);
         viewport.setShowGrid(grid);
         viewport.setShowHatReference(hatReference);

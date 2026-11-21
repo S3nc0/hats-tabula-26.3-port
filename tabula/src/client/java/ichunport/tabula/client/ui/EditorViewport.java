@@ -5,6 +5,7 @@ package ichunport.tabula.client.ui;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
+import ichunport.ichunutil.client.gui.ui.widget.UiToast;
 import ichunport.tabula.client.editor.EditorSession;
 import ichunport.tabula.client.render.TabulaModel;
 import ichunport.tabula.client.viewport.Gizmo;
@@ -23,6 +24,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.ARGB;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
@@ -33,6 +35,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 /**
  * The centre 3D viewport of the redesigned Tabula editor, drawn as a Cobble M3 sunken well.
@@ -65,6 +68,7 @@ public final class EditorViewport extends AbstractWidget
     public final ViewportCamera camera = new ViewportCamera();
     private final TabulaModel model = new TabulaModel();
     private final EditorSession session;
+    private Predicate<String> lockCheck = id -> false;
     private GizmoMode gizmoMode = GizmoMode.MOVE;
     private boolean showGrid = true;
     private boolean showHatReference;
@@ -85,6 +89,17 @@ public final class EditorViewport extends AbstractWidget
     {
         super(x, y, width, height, Component.translatable("tabula.editor.viewport"));
         this.session = session;
+    }
+
+    public void setLockCheck(@Nullable Predicate<String> lockCheck)
+    {
+        this.lockCheck = lockCheck != null ? lockCheck : id -> false;
+    }
+
+    private boolean isSelectionOrTargetLocked(String targetId)
+    {
+        String sel = session.selected();
+        return lockCheck.test(targetId) || (sel != null && lockCheck.test(sel));
     }
 
     public EditorSession session()
@@ -204,14 +219,16 @@ public final class EditorViewport extends AbstractWidget
                 : handlesFor(project, selected);
         if(handles != null)
         {
-            int hot = drag == Drag.GIZMO ? dragAxis : isMouseOver(mouseX, mouseY) ? Gizmo.hit(handles, mouseX - centreX(), mouseY - centreY()) : -1;
+            boolean locked = isSelectionOrTargetLocked(handles.id());
+            int hot = locked ? -1 : (drag == Drag.GIZMO ? dragAxis : isMouseOver(mouseX, mouseY) ? Gizmo.hit(handles, mouseX - centreX(), mouseY - centreY()) : -1);
             for(int axis = 0; axis < 3; axis++)
             {
-                drawHandle(g, handles.origin(), handles.ends()[axis], axis == hot ? 0xFFFFFFFF : Gizmo.COLOURS[axis]);
+                int col = locked ? ARGB.color(110, Gizmo.COLOURS[axis] & 0xFFFFFF) : (axis == hot ? 0xFFFFFFFF : Gizmo.COLOURS[axis]);
+                drawHandle(g, handles.origin(), handles.ends()[axis], col);
             }
             int ox = Math.round(centreX() + handles.origin().x);
             int oy = Math.round(centreY() + handles.origin().y);
-            g.fill(ox - 2, oy - 2, ox + 2, oy + 2, 0xFFFFFFFF);
+            g.fill(ox - 2, oy - 2, ox + 2, oy + 2, locked ? 0x80FFFFFF : 0xFFFFFFFF);
         }
         drawAxisIndicator(g, x0 + 16, y1 - 16);
     }
@@ -426,6 +443,12 @@ public final class EditorViewport extends AbstractWidget
             int axis = handles == null ? -1 : Gizmo.hit(handles, (float)(event.x() - centreX()), (float)(event.y() - centreY()));
             if(axis >= 0)
             {
+                if(isSelectionOrTargetLocked(handles.id()))
+                {
+                    UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
+                    drag = Drag.NONE;
+                    return;
+                }
                 beginGizmo(handles, axis);
                 return;
             }
@@ -487,6 +510,10 @@ public final class EditorViewport extends AbstractWidget
     void applyGizmo(Gizmo.Handles handles, int axis, double dx, double dy)
     {
         String id = handles.id();
+        if(isSelectionOrTargetLocked(id))
+        {
+            return;
+        }
         String key = "gizmo:" + gizmoMode + ":" + id;
         switch(gizmoMode)
         {
@@ -519,6 +546,10 @@ public final class EditorViewport extends AbstractWidget
     /** Starts a gizmo drag on {@code axis}: remembers the starting rotation and size, and opens a new undo step. */
     void beginGizmo(Gizmo.Handles handles, int axis)
     {
+        if(isSelectionOrTargetLocked(handles.id()))
+        {
+            return;
+        }
         drag = Drag.GIZMO;
         dragAxis = axis;
         dragHandles = handles;
