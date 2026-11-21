@@ -4,6 +4,7 @@
  */
 package ichunport.tabula.client.ui;
 
+import ichunport.ichunutil.client.gui.ui.Cobble;
 import ichunport.ichunutil.client.gui.ui.UiDraw;
 import ichunport.ichunutil.client.gui.ui.UiTheme;
 import ichunport.ichunutil.client.gui.ui.UiTokens;
@@ -81,12 +82,31 @@ public final class TabulaShortcutsScreen extends OverlayScreen
             boolean hovered, boolean selected, int mouseX, int mouseY)
     {
         UiTokens t = UiTheme.tokens();
-        if(index % 2 == 1)
+        int rowText = UiDraw.listRow(g, x, y, w, h, hovered, selected);
+        if(index > 0 && !hovered && !selected)
         {
-            UiDraw.rect(g, x, y, w, h, UiTokens.RADIUS_CONTROL, t.surfaceRaised());
+            g.fill(x + UiTokens.XS, y, x + w - UiTokens.XS, y + 1, t.outlineVariant());
         }
         int keyColW = Math.min(92, w / 3);
-        UiDraw.label(g, Component.literal(entry.keys()), x + UiTokens.XS, y + (h - 8) / 2, keyColW - UiTokens.XS, t.accent(), mouseX, mouseY);
-        UiDraw.label(g, entry.description(), x + keyColW + UiTokens.XS, y + (h - 8) / 2, w - keyColW - 2 * UiTokens.XS, t.textPrimary(), mouseX, mouseY);
+        int keyColor = selected ? Cobble.FMT_GREEN : ensureContrast(t.accent(), t.surface(), t.textPrimary(), 4.6D);
+        UiDraw.label(g, Component.literal(entry.keys()), x + UiTokens.XS, y + (h - 8) / 2, keyColW - UiTokens.XS, keyColor, mouseX, mouseY);
+        UiDraw.label(g, entry.description(), x + keyColW + UiTokens.XS, y + (h - 8) / 2, w - keyColW - 2 * UiTokens.XS, rowText, mouseX, mouseY);
+    }
+
+    private static int ensureContrast(int fg, int bg, int target, double minRatio)
+    {
+        if(UiTokens.contrast(fg, bg) >= minRatio)
+        {
+            return fg;
+        }
+        for(int step = 1; step <= 20; step++)
+        {
+            int mixed = UiDraw.mix(fg, target, step / 20F);
+            if(UiTokens.contrast(mixed, bg) >= minRatio)
+            {
+                return mixed;
+            }
+        }
+        return target;
     }
 }

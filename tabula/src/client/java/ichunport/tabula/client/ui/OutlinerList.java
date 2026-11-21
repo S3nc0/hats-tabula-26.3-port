@@ -453,7 +453,7 @@ public final class OutlinerList extends VirtualGrid<OutlinerNode>
                 UiDraw.rect(g, ex, ey, ICON_SIZE, ICON_SIZE, UiTokens.RADIUS_CONTROL, t.surfaceHover());
                 g.setTooltipForNextFrame(UiDraw.font(), Component.translatable("tabula.editor.outliner.visibility"), mouseX, mouseY);
             }
-            int eyeColor = node.selfVisible() ? (selected ? Cobble.FMT_WHITE : t.textPrimary()) : (selected ? Cobble.FMT_DARK_GRAY : t.textMuted());
+            int eyeColor = node.selfVisible() ? (selected ? Cobble.FMT_WHITE : t.textPrimary()) : (selected ? Cobble.FMT_GRAY : t.textMuted());
             UiIcon.EYE.draw(g, ex + 2, ey + 2, 8, 8, eyeColor);
         }
 
@@ -462,7 +462,7 @@ public final class OutlinerList extends VirtualGrid<OutlinerNode>
         boolean lockHover = mouseX >= lx && mouseX < lx + ICON_SIZE && mouseY >= ly && mouseY < ly + ICON_SIZE;
         if(lockHover || node.locked())
         {
-            UiDraw.rect(g, lx, ly, ICON_SIZE, ICON_SIZE, UiTokens.RADIUS_CONTROL, lockHover ? t.surfaceHover() : t.surfaceRaised());
+            UiDraw.rect(g, lx, ly, ICON_SIZE, ICON_SIZE, UiTokens.RADIUS_CONTROL, lockHover ? t.surfaceHover() : t.surface());
         }
         if(lockHover)
         {

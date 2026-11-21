@@ -23,6 +23,7 @@ import ichunport.ichunutil.client.gui.ui.widget.TextButton;
 import ichunport.ichunutil.client.gui.ui.widget.TextField;
 import ichunport.ichunutil.client.gui.ui.widget.Toggle;
 import ichunport.ichunutil.client.gui.ui.widget.UiToast;
+import ichunport.ichunutil.client.gui.ui.widget.VirtualGrid;
 import ichunport.ichunutil.client.render.RenderHelper;
 import ichunport.tabula.client.editor.EditorSession;
 import ichunport.tabula.client.editor.TabulaPaths;
@@ -43,6 +44,7 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.InputQuirks;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -93,6 +95,8 @@ public final class TabulaEditorScreen extends UiScreen
 
     // Active widgets & labels for partial updates
     private final List<TextButton> menuButtons = new ArrayList<>();
+    private final Map<EditorViewport.GizmoMode, TextButton> gizmoButtons = new LinkedHashMap<>();
+    private @Nullable TextButton compactGizmoButton;
     private @Nullable OutlinerList outliner;
     private @Nullable TextButton addPartButton;
     private @Nullable TextButton addBoxButton;
@@ -103,10 +107,16 @@ public final class TabulaEditorScreen extends UiScreen
     private final List<AbstractWidget> inspectorWidgets = new ArrayList<>();
     private final List<SectionLabel> inspectorLabels = new ArrayList<>();
     private final Map<String, TextField> inspectorFields = new LinkedHashMap<>();
+    private final Map<AbstractWidget, Integer> inspectorBaseY = new LinkedHashMap<>();
     private @Nullable Tabs inspectorTabsWidget;
     private @Nullable String boundTargetId;
     private boolean boundBoxMode;
     private boolean suppressInspectorCallbacks;
+    private int inspectorScroll;
+    private int inspectorMaxScroll;
+    private int inspectorViewTop;
+    private int inspectorViewBottom;
+    private boolean inspectorDraggingBar;
 
     // Inline outliner rename state
     private @Nullable String renamingId;
@@ -119,6 +129,7 @@ public final class TabulaEditorScreen extends UiScreen
         this.lastScreen = lastScreen;
         this.session = session;
         this.viewport = new EditorViewport(0, 0, 100, 100, session);
+        this.viewport.setLockCheck(this::isEffectivelyLocked);
         this.session.addListener(sessionListener);
     }
 
@@ -147,6 +158,34 @@ public final class TabulaEditorScreen extends UiScreen
         return lockedIds.contains(id);
     }
 
+    public boolean isEffectivelyLocked(@Nullable String id)
+    {
+        if(id == null)
+        {
+            return false;
+        }
+        if(lockedIds.contains(id))
+        {
+            return true;
+        }
+        TblProject project = session.project();
+        String partId = ProjectEdits.findPart(project, id).isPresent()
+                ? id
+                : ProjectEdits.parentOf(project, id).map(TblPart::identifier).orElse(null);
+        if(partId == null)
+        {
+            return false;
+        }
+        for(TblPart ancestor : ProjectEdits.pathTo(project, partId))
+        {
+            if(lockedIds.contains(ancestor.identifier()))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public boolean isPauseScreen()
     {
@@ -159,10 +198,17 @@ public final class TabulaEditorScreen extends UiScreen
         session.removeListener(sessionListener);
         session.addListener(sessionListener);
         menuButtons.clear();
+        gizmoButtons.clear();
+        compactGizmoButton = null;
         inspectorWidgets.clear();
         inspectorLabels.clear();
         inspectorFields.clear();
+        inspectorBaseY.clear();
         inspectorTabsWidget = null;
+        inspectorMaxScroll = 0;
+        inspectorViewTop = 0;
+        inspectorViewBottom = 0;
+        inspectorDraggingBar = false;
         outliner = null;
         addPartButton = null;
         addBoxButton = null;
@@ -211,6 +257,7 @@ public final class TabulaEditorScreen extends UiScreen
                     ),
                     narrowTab,
                     idx -> {
+                        commitFocusedField();
                         narrowTab = idx;
                         rebuildWidgets();
                     });
@@ -275,25 +322,56 @@ public final class TabulaEditorScreen extends UiScreen
         if(width >= 640)
         {
             EditorViewport.GizmoMode[] modes = EditorViewport.GizmoMode.values();
-            String[] shortKeys = { "tabula.editor.gizmo.move", "tabula.editor.gizmo.rotate", "tabula.editor.gizmo.scale" };
             int gx = rightEdge;
             for(int i = modes.length - 1; i >= 0; i--)
             {
                 EditorViewport.GizmoMode mode = modes[i];
-                Component label = Component.translatable(shortKeys[i]);
+                Component label = gizmoModeLabel(mode);
                 int mw = Math.max(34, font.width(label) + 2 * UiTokens.XS + 2);
                 gx -= mw + 2;
-                boolean activeMode = viewport.gizmoMode() == mode;
                 TextButton gBtn = new TextButton(gx, by, mw, UiTokens.CONTROL_HEIGHT, label,
-                        TextButton.Variant.SECONDARY, b -> setGizmoMode(mode));
-                if(activeMode)
+                        TextButton.Variant.SECONDARY, b -> setGizmoMode(mode))
                 {
-                    gBtn.setTooltip(Tooltip.create(Component.translatable("tabula.editor.gizmo.active", label)));
-                }
+                    @Override
+                    protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
+                    {
+                        super.extractContents(g, mouseX, mouseY, a);
+                        if(viewport.gizmoMode() == mode)
+                        {
+                            g.fill(getX() + 3, getBottom() - 3, getRight() - 3, getBottom() - 1, Cobble.FMT_GOLD);
+                        }
+                    }
+                };
+                gizmoButtons.put(mode, gBtn);
                 addRenderableWidget(gBtn);
             }
             rightEdge = gx - UiTokens.XS;
         }
+        else
+        {
+            int maxW = 44;
+            for(EditorViewport.GizmoMode m : EditorViewport.GizmoMode.values())
+            {
+                maxW = Math.max(maxW, font.width(gizmoModeLabel(m)) + 2 * UiTokens.XS + 2);
+            }
+            if(rightEdge - bx >= maxW + UiTokens.XS)
+            {
+                int gx = rightEdge - maxW;
+                compactGizmoButton = new TextButton(gx, by, maxW, UiTokens.CONTROL_HEIGHT,
+                        gizmoModeLabel(viewport.gizmoMode()), TextButton.Variant.SECONDARY, b -> cycleGizmoMode())
+                {
+                    @Override
+                    protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
+                    {
+                        super.extractContents(g, mouseX, mouseY, a);
+                        g.fill(getX() + 3, getBottom() - 3, getRight() - 3, getBottom() - 1, Cobble.FMT_GOLD);
+                    }
+                };
+                addRenderableWidget(compactGizmoButton);
+                rightEdge = gx - UiTokens.XS;
+            }
+        }
+        updateGizmoToolbarState();
 
         titleX = bx + UiTokens.XS;
         titleW = Math.max(0, rightEdge - titleX);
@@ -342,6 +420,7 @@ public final class TabulaEditorScreen extends UiScreen
                             lockedIds.remove(id);
                         }
                         syncOutliner();
+                        updateOutlinerButtons();
                         rebuildInspectorControls(true);
                     }
 
@@ -369,13 +448,13 @@ public final class TabulaEditorScreen extends UiScreen
         int bx = c.left();
         int addPartW = c.width() < 130 ? 24 : Math.min(32, Math.max(24, (c.width() - 56) / 2));
         addPartButton = new TextButton(bx, btnY, addPartW, UiTokens.CONTROL_HEIGHT,
-                Component.translatable("tabula.gui.tree.addPart"), TextButton.Variant.SECONDARY, b -> session.addPart());
+                Component.translatable("tabula.gui.tree.addPart"), TextButton.Variant.SECONDARY, b -> addPartSafe());
         addPartButton.setTooltip(Tooltip.create(Component.translatable("tabula.gui.button.addPart")));
         addRenderableWidget(addPartButton);
         bx += addPartW + 2;
 
         addBoxButton = new TextButton(bx, btnY, addPartW, UiTokens.CONTROL_HEIGHT,
-                Component.translatable("tabula.gui.tree.addBox"), TextButton.Variant.SECONDARY, b -> session.addBox());
+                Component.translatable("tabula.gui.tree.addBox"), TextButton.Variant.SECONDARY, b -> addBoxSafe());
         addBoxButton.setTooltip(Tooltip.create(Component.translatable("tabula.gui.button.addBox")));
         addRenderableWidget(addBoxButton);
         bx += addPartW + 2;
@@ -470,6 +549,7 @@ public final class TabulaEditorScreen extends UiScreen
                 ),
                 inspectorTab,
                 idx -> {
+                    commitFocusedField();
                     inspectorTab = idx;
                     rebuildInspectorControls(true);
                 });
@@ -486,6 +566,9 @@ public final class TabulaEditorScreen extends UiScreen
         inspectorWidgets.clear();
         inspectorLabels.clear();
         inspectorFields.clear();
+        inspectorBaseY.clear();
+        inspectorMaxScroll = 0;
+        inspectorDraggingBar = false;
     }
 
     private void rebuildInspectorControls(boolean force)
@@ -509,15 +592,22 @@ public final class TabulaEditorScreen extends UiScreen
             return;
         }
 
+        boolean targetChanged = !Objects.equals(targetId, boundTargetId) || useBox != boundBoxMode;
         clearInspectorWidgets();
         boundTargetId = targetId;
         boundBoxMode = useBox;
+        if(targetChanged)
+        {
+            inspectorScroll = 0;
+        }
 
-        int startY = inspectorTabsWidget.getBottom() + 3;
+        inspectorViewTop = inspectorTabsWidget.getBottom() + 2;
+        inspectorViewBottom = inspectorRect.bottom();
+        int startY = inspectorViewTop + 1;
         int x = inspectorRect.left();
         int w = inspectorRect.width();
         int step = UiTokens.LINE_HEIGHT + 1 + UiTokens.CONTROL_HEIGHT + 2;
-        int availH = inspectorRect.bottom() - startY;
+        int availH = inspectorViewBottom - startY;
         boolean compactRows = availH < 158 && w >= 220;
 
         if(targetId == null)
@@ -526,19 +616,25 @@ public final class TabulaEditorScreen extends UiScreen
             return;
         }
 
-        boolean locked = isLocked(targetId) || (useBox && part != null && isLocked(part.identifier()));
+        int rowStep = compactRows ? UiTokens.CONTROL_HEIGHT + 3 : step;
+        int projectedHeight = compactRows ? 5 * UiTokens.CONTROL_HEIGHT + 4 * 3 : 5 * step - 2;
+        if(projectedHeight > availH)
+        {
+            w = Math.max(80, w - VirtualGrid.SCROLLBAR_W - 2);
+        }
+
+        boolean locked = isEffectivelyLocked(targetId) || (part != null && isEffectivelyLocked(part.identifier()));
         int y = startY;
         int rowLabelW = compactRows ? Math.min(72, Math.max(54, w / 5)) : w;
         int rowX = compactRows ? x + rowLabelW + 4 : x;
         int rowW = compactRows ? Math.max(80, w - rowLabelW - 4) : w;
         int rowLabelYOff = compactRows ? (UiTokens.CONTROL_HEIGHT - UiTokens.LINE_HEIGHT) / 2 : 0;
         int rowFieldYOff = compactRows ? 0 : UiTokens.LINE_HEIGHT + 1;
-        int rowStep = compactRows ? UiTokens.CONTROL_HEIGHT + 3 : step;
 
         if(useBox && box != null)
         {
-            inspectorLabels.add(new SectionLabel(Component.translatable("tabula.gui.box.name"), x, y, w));
-            TextField nameField = new TextField(x, y + UiTokens.LINE_HEIGHT + 1, w, UiTokens.CONTROL_HEIGHT,
+            inspectorLabels.add(new SectionLabel(Component.translatable("tabula.gui.box.name"), x, y + rowLabelYOff, rowLabelW));
+            TextField nameField = new TextField(rowX, y + rowFieldYOff, rowW, UiTokens.CONTROL_HEIGHT,
                     Component.translatable("tabula.gui.box.name"));
             nameField.setMaxLength(256);
             nameField.hint(Component.translatable("tabula.editor.inspector.nameHint"));
@@ -547,7 +643,7 @@ public final class TabulaEditorScreen extends UiScreen
             nameField.active = !locked;
             nameField.setEditable(!locked);
             addInspectorControl("box.name", nameField);
-            y += compactRows ? UiTokens.LINE_HEIGHT + 1 + UiTokens.CONTROL_HEIGHT + 3 : step;
+            y += rowStep;
 
             inspectorLabels.add(new SectionLabel(Component.translatable("tabula.editor.inspector.position"), x, y + rowLabelYOff, rowLabelW));
             addAxis3Row(rowX, y + rowFieldYOff, rowW, !locked,
@@ -603,8 +699,8 @@ public final class TabulaEditorScreen extends UiScreen
         }
         else if(part != null)
         {
-            inspectorLabels.add(new SectionLabel(Component.translatable("tabula.gui.part.name"), x, y, w));
-            TextField nameField = new TextField(x, y + UiTokens.LINE_HEIGHT + 1, w, UiTokens.CONTROL_HEIGHT,
+            inspectorLabels.add(new SectionLabel(Component.translatable("tabula.gui.part.name"), x, y + rowLabelYOff, rowLabelW));
+            TextField nameField = new TextField(rowX, y + rowFieldYOff, rowW, UiTokens.CONTROL_HEIGHT,
                     Component.translatable("tabula.gui.part.name"));
             nameField.setMaxLength(256);
             nameField.hint(Component.translatable("tabula.editor.inspector.nameHint"));
@@ -613,7 +709,7 @@ public final class TabulaEditorScreen extends UiScreen
             nameField.active = !locked;
             nameField.setEditable(!locked);
             addInspectorControl("part.name", nameField);
-            y += compactRows ? UiTokens.LINE_HEIGHT + 1 + UiTokens.CONTROL_HEIGHT + 3 : step;
+            y += rowStep;
 
             inspectorLabels.add(new SectionLabel(Component.translatable("tabula.editor.inspector.pivot"), x, y + rowLabelYOff, rowLabelW));
             addAxis3Row(rowX, y + rowFieldYOff, rowW, !locked,
@@ -690,6 +786,17 @@ public final class TabulaEditorScreen extends UiScreen
             matchToggle.setTooltip(Tooltip.create(Component.translatable("tabula.gui.part.match.tooltip")));
             addInspectorWidget(matchToggle);
         }
+
+        int contentBottom = startY;
+        for(AbstractWidget widget : inspectorWidgets)
+        {
+            contentBottom = Math.max(contentBottom, widget.getBottom());
+        }
+        int viewH = Math.max(1, inspectorViewBottom - inspectorViewTop);
+        int contentH = Math.max(0, contentBottom - inspectorViewTop);
+        inspectorMaxScroll = Math.max(0, contentH - viewH);
+        inspectorScroll = Math.clamp(inspectorScroll, 0, inspectorMaxScroll);
+        applyInspectorScroll();
     }
 
     @FunctionalInterface
@@ -773,6 +880,7 @@ public final class TabulaEditorScreen extends UiScreen
     private void addInspectorWidget(AbstractWidget widget)
     {
         inspectorWidgets.add(widget);
+        inspectorBaseY.put(widget, widget.getY());
         addRenderableWidget(widget);
     }
 
@@ -780,6 +888,33 @@ public final class TabulaEditorScreen extends UiScreen
     {
         inspectorFields.put(key, field);
         addInspectorWidget(field);
+    }
+
+    private void applyInspectorScroll()
+    {
+        for(Map.Entry<AbstractWidget, Integer> entry : inspectorBaseY.entrySet())
+        {
+            AbstractWidget widget = entry.getKey();
+            int wy = entry.getValue() - inspectorScroll;
+            widget.setY(wy);
+            widget.visible = wy >= inspectorViewTop && wy + widget.getHeight() <= inspectorViewBottom;
+        }
+    }
+
+    private int inspectorBarHeight()
+    {
+        int viewH = Math.max(1, inspectorViewBottom - inspectorViewTop);
+        int contentH = viewH + inspectorMaxScroll;
+        return Math.max(16, Math.min(viewH, viewH * viewH / Math.max(1, contentH)));
+    }
+
+    private void scrollInspectorToBar(double mouseY)
+    {
+        int viewH = Math.max(1, inspectorViewBottom - inspectorViewTop);
+        int barH = inspectorBarHeight();
+        double t = (mouseY - inspectorViewTop - barH / 2D) / Math.max(1, viewH - barH);
+        inspectorScroll = Math.clamp((int)Math.round(t * inspectorMaxScroll), 0, inspectorMaxScroll);
+        applyInspectorScroll();
     }
 
     private void syncInspectorValues()
@@ -906,14 +1041,26 @@ public final class TabulaEditorScreen extends UiScreen
     {
         String sel = session.selected();
         boolean hasSel = sel != null;
+        boolean ownerLocked = session.selectedOrOwningPart()
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        if(addPartButton != null)
+        {
+            addPartButton.active = !ownerLocked;
+        }
+        if(addBoxButton != null)
+        {
+            addBoxButton.active = !ownerLocked;
+        }
         if(deleteButton != null)
         {
-            deleteButton.active = hasSel && !isLocked(sel);
+            deleteButton.active = hasSel && !isEffectivelyLocked(sel);
         }
         if(rootButton != null)
         {
             boolean canRoot = session.selectedPart().isPresent()
-                    && !isLocked(sel)
+                    && !isEffectivelyLocked(sel)
                     && ProjectEdits.parentOf(session.project(), sel).isPresent();
             rootButton.active = canRoot;
         }
@@ -954,9 +1101,9 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void startInlineRename(String id)
     {
-        if(outliner == null || isLocked(id))
+        if(outliner == null || isEffectivelyLocked(id))
         {
-            if(isLocked(id))
+            if(isEffectivelyLocked(id))
             {
                 UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             }
@@ -984,12 +1131,12 @@ public final class TabulaEditorScreen extends UiScreen
         renamingField = new TextField(fx, fy, fw, 18, Component.translatable("tabula.editor.outliner.rename"));
         renamingField.setMaxLength(256);
         renamingField.setText(node.name());
-        renamingField.onCommit(s -> finishInlineRename(id, s));
+        renamingField.onCommit(s -> finishInlineRename(id, s, true));
         addRenderableWidget(renamingField);
         setFocused(renamingField);
     }
 
-    private void finishInlineRename(String id, String nextName)
+    private void finishInlineRename(String id, String nextName, boolean restoreOutlinerFocus)
     {
         if(!Objects.equals(renamingId, id))
         {
@@ -1019,13 +1166,16 @@ public final class TabulaEditorScreen extends UiScreen
                 session.endMerge();
             }
         }
-        if(outliner != null)
+        if(restoreOutlinerFocus)
         {
-            setFocused(outliner);
-        }
-        else
-        {
-            setFocused(null);
+            if(outliner != null)
+            {
+                setFocused(outliner);
+            }
+            else
+            {
+                setFocused(null);
+            }
         }
     }
 
@@ -1055,10 +1205,39 @@ public final class TabulaEditorScreen extends UiScreen
         session.endMerge();
     }
 
+    private void addPartSafe()
+    {
+        boolean ownerLocked = session.selectedOrOwningPart()
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        if(ownerLocked)
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
+            return;
+        }
+        session.addPart();
+    }
+
+    private void addBoxSafe()
+    {
+        boolean ownerLocked = session.selectedOrOwningPart()
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        if(ownerLocked)
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
+            return;
+        }
+        session.addBox();
+    }
+
     private void reparentToRoot(String id)
     {
-        if(isLocked(id))
+        if(isEffectivelyLocked(id))
         {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             return;
         }
         if(ProjectEdits.findPart(session.project(), id).isPresent()
@@ -1071,8 +1250,13 @@ public final class TabulaEditorScreen extends UiScreen
 
     private void reparentToNode(String draggedId, String targetId)
     {
-        if(draggedId.equals(targetId) || isLocked(draggedId))
+        if(draggedId.equals(targetId))
         {
+            return;
+        }
+        if(isEffectivelyLocked(draggedId))
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             return;
         }
         TblProject project = session.project();
@@ -1081,6 +1265,11 @@ public final class TabulaEditorScreen extends UiScreen
                 : ProjectEdits.parentOf(project, targetId).map(TblPart::identifier).orElse(null);
         if(targetPartId == null)
         {
+            return;
+        }
+        if(isEffectivelyLocked(targetPartId))
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             return;
         }
         if(ProjectEdits.findPart(project, draggedId).isPresent())
@@ -1124,7 +1313,7 @@ public final class TabulaEditorScreen extends UiScreen
         {
             return;
         }
-        if(isLocked(sel))
+        if(isEffectivelyLocked(sel))
         {
             UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
             return;
@@ -1160,6 +1349,11 @@ public final class TabulaEditorScreen extends UiScreen
         }
         TabulaProjectIo.ClipboardItem item = clipboard;
         String targetParent = session.selectedOrOwningPart().map(TblPart::identifier).orElse(null);
+        if(targetParent != null && isEffectivelyLocked(targetParent))
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
+            return;
+        }
         String[] pastedId = new String[1];
         session.edit("Paste", p -> {
             ProjectEdits.Result res = TabulaProjectIo.paste(p, item, targetParent, session.random());
@@ -1176,24 +1370,65 @@ public final class TabulaEditorScreen extends UiScreen
     private void duplicateSelected()
     {
         String sel = session.selected();
-        if(sel != null)
+        if(sel == null)
         {
-            session.duplicateSelected();
+            return;
         }
+        boolean parentLocked = ProjectEdits.parentOf(session.project(), sel)
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        if(parentLocked)
+        {
+            UiToast.show(UiToast.Kind.INFO, Component.translatable("tabula.editor.locked.title"), null);
+            return;
+        }
+        session.duplicateSelected();
+    }
+
+    private static Component gizmoModeLabel(EditorViewport.GizmoMode mode)
+    {
+        return switch(mode)
+        {
+            case MOVE -> Component.translatable("tabula.editor.gizmo.move");
+            case ROTATE -> Component.translatable("tabula.editor.gizmo.rotate");
+            case SCALE -> Component.translatable("tabula.editor.gizmo.scale");
+        };
+    }
+
+    private void cycleGizmoMode()
+    {
+        EditorViewport.GizmoMode[] modes = EditorViewport.GizmoMode.values();
+        setGizmoMode(modes[(viewport.gizmoMode().ordinal() + 1) % modes.length]);
     }
 
     private void setGizmoMode(EditorViewport.GizmoMode mode)
     {
         viewport.setGizmoMode(mode);
-        if(width >= 640)
+        updateGizmoToolbarState();
+    }
+
+    private void updateGizmoToolbarState()
+    {
+        EditorViewport.GizmoMode active = viewport.gizmoMode();
+        for(Map.Entry<EditorViewport.GizmoMode, TextButton> entry : gizmoButtons.entrySet())
         {
-            rebuildWidgets();
+            Component label = gizmoModeLabel(entry.getKey());
+            entry.getValue().setTooltip(entry.getKey() == active
+                    ? Tooltip.create(Component.translatable("tabula.editor.gizmo.active", label))
+                    : null);
+        }
+        if(compactGizmoButton != null)
+        {
+            Component label = gizmoModeLabel(active);
+            compactGizmoButton.setMessage(label);
+            compactGizmoButton.setTooltip(Tooltip.create(Component.translatable("tabula.editor.gizmo.active", label)));
         }
     }
 
     private void commitPartEdit(String partId, String propKey, java.util.function.UnaryOperator<TblPart> updater)
     {
-        if(isLocked(partId))
+        if(isEffectivelyLocked(partId))
         {
             return;
         }
@@ -1212,7 +1447,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     private void commitBoxEdit(String boxId, String propKey, java.util.function.UnaryOperator<TblBox> updater)
     {
-        if(isLocked(boxId))
+        if(isEffectivelyLocked(boxId))
         {
             return;
         }
@@ -1255,7 +1490,7 @@ public final class TabulaEditorScreen extends UiScreen
     private List<MenuPopup.Entry> buildFileMenu()
     {
         return List.of(
-                new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.new"), "Ctrl+N", null, true, this::onNewProject),
+                new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.new"), "Ctrl+N", null, true, this::onNewProject),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.newHat"), null, null, true, this::onNewHat),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.open"), "Ctrl+O", null, true, this::onOpenProject),
                 new MenuPopup.Entry.Separator(),
@@ -1272,14 +1507,22 @@ public final class TabulaEditorScreen extends UiScreen
         boolean canRedo = session.history().canRedo();
         String sel = session.selected();
         boolean hasSel = sel != null;
-        boolean unlocked = hasSel && !isLocked(sel);
+        boolean unlocked = hasSel && !isEffectivelyLocked(sel);
+        boolean ownerLocked = session.selectedOrOwningPart()
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
+        boolean parentLocked = hasSel && ProjectEdits.parentOf(session.project(), sel)
+                .map(TblPart::identifier)
+                .map(this::isEffectivelyLocked)
+                .orElse(false);
         return List.of(
                 new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.undo"), "Ctrl+Z", null, canUndo, () -> session.undo()),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.redo"), "Ctrl+Y", null, canRedo, () -> session.redo()),
                 new MenuPopup.Entry.Separator(),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.copy"), "Ctrl+C", null, hasSel, this::copySelected),
-                new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.paste"), "Ctrl+V", null, clipboard != null, this::pasteClipboard),
-                new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.duplicate"), "Ctrl+D", null, hasSel, this::duplicateSelected),
+                new MenuPopup.Entry.Item(Component.translatable("tabula.editor.menu.paste"), "Ctrl+V", null, clipboard != null && !ownerLocked, this::pasteClipboard),
+                new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.duplicate"), "Ctrl+D", null, hasSel && !parentLocked, this::duplicateSelected),
                 new MenuPopup.Entry.Item(Component.translatable("tabula.gui.button.delete"), "Del", null, unlocked, this::deleteSelected)
         );
     }
@@ -1338,6 +1581,7 @@ public final class TabulaEditorScreen extends UiScreen
 
         viewport.close();
         viewport = new EditorViewport(viewport.getX(), viewport.getY(), viewport.getWidth(), viewport.getHeight(), session);
+        viewport.setLockCheck(this::isEffectivelyLocked);
         viewport.setGizmoMode(mode);
         viewport.setShowGrid(grid);
         viewport.setShowHatReference(hatReference);
@@ -1359,6 +1603,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void onEditProject()
     {
+        commitFocusedField();
         session.endMerge();
         minecraft.gui.setScreen(new TabulaProjectPropsScreen(
                 this, true, session.project(), res -> {
@@ -1414,6 +1659,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void onSave()
     {
+        commitFocusedField();
         session.endMerge();
         Path currentFile = session.file();
         if(currentFile != null)
@@ -1428,6 +1674,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void onSaveAs()
     {
+        commitFocusedField();
         session.endMerge();
         Path existing = session.file();
         String suggested = existing != null
@@ -1477,6 +1724,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     public void onExportToHats()
     {
+        commitFocusedField();
         session.endMerge();
         Path existing = session.file();
         String suggested = existing != null
@@ -1610,6 +1858,7 @@ public final class TabulaEditorScreen extends UiScreen
 
     private void confirmDiscardThen(Runnable action)
     {
+        commitFocusedField();
         session.endMerge();
         if(!session.isDirty())
         {
@@ -1649,9 +1898,50 @@ public final class TabulaEditorScreen extends UiScreen
 
     // ---- focus & input -----------------------------------------------------------------------------------------------
 
+    private void commitFocusedField()
+    {
+        if(getFocused() instanceof EditBox eb)
+        {
+            if(eb == renamingField && renamingId != null)
+            {
+                finishInlineRename(renamingId, renamingField.getValue(), false);
+                super.setFocused(null);
+            }
+            else
+            {
+                setFocused(null);
+            }
+        }
+    }
+
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
+        if(getFocused() instanceof EditBox eb && eb != renamingField && !eb.isMouseOver(event.x(), event.y()))
+        {
+            setFocused(null);
+        }
+        if(renamingField != null && renamingField.isMouseOver(event.x(), event.y()))
+        {
+            if(renamingField.mouseClicked(event, doubleClick))
+            {
+                super.setFocused(renamingField);
+                if(event.button() == InputConstants.MOUSE_BUTTON_LEFT)
+                {
+                    setDragging(true);
+                }
+                return true;
+            }
+        }
+        if(inspectorMaxScroll > 0 && event.button() == InputConstants.MOUSE_BUTTON_LEFT
+                && event.x() >= inspectorRect.right() - VirtualGrid.SCROLLBAR_W - 2
+                && event.x() < inspectorRect.right()
+                && event.y() >= inspectorViewTop && event.y() < inspectorViewBottom)
+        {
+            inspectorDraggingBar = true;
+            scrollInspectorToBar(event.y());
+            return true;
+        }
         boolean hadRename = renamingField != null;
         suppressInlineRenameBlurCommit = !hadRename;
         boolean handled;
@@ -1674,6 +1964,11 @@ public final class TabulaEditorScreen extends UiScreen
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dx, double dy)
     {
+        if(inspectorDraggingBar)
+        {
+            scrollInspectorToBar(event.y());
+            return true;
+        }
         if(viewport.capturing())
         {
             return viewport.mouseDragged(event, dx, dy);
@@ -1684,6 +1979,12 @@ public final class TabulaEditorScreen extends UiScreen
     @Override
     public boolean mouseReleased(MouseButtonEvent event)
     {
+        if(inspectorDraggingBar)
+        {
+            inspectorDraggingBar = false;
+            setDragging(false);
+            return true;
+        }
         if(viewport.capturing())
         {
             viewport.mouseReleased(event);
@@ -1694,6 +1995,24 @@ public final class TabulaEditorScreen extends UiScreen
     }
 
     @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY)
+    {
+        if(super.mouseScrolled(mouseX, mouseY, scrollX, scrollY))
+        {
+            return true;
+        }
+        if(inspectorMaxScroll > 0 && inspectorRect.width() > 0
+                && mouseX >= inspectorRect.left() && mouseX < inspectorRect.right()
+                && mouseY >= inspectorViewTop && mouseY < inspectorViewBottom)
+        {
+            inspectorScroll = Math.clamp(inspectorScroll - (int)Math.round(scrollY * 16D), 0, inspectorMaxScroll);
+            applyInspectorScroll();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
     public void setFocused(@Nullable GuiEventListener focused)
     {
         GuiEventListener prev = getFocused();
@@ -1701,14 +2020,29 @@ public final class TabulaEditorScreen extends UiScreen
         {
             return;
         }
+        if(prev == renamingField && renamingField != null && renamingId != null
+                && !suppressInlineRenameBlurCommit && focused != renamingField)
+        {
+            finishInlineRename(renamingId, renamingField.getValue(), false);
+        }
+        if(focused instanceof AbstractWidget w && inspectorBaseY.containsKey(w))
+        {
+            int baseY = inspectorBaseY.get(w);
+            if(baseY - inspectorScroll < inspectorViewTop)
+            {
+                inspectorScroll = Math.clamp(baseY - inspectorViewTop, 0, inspectorMaxScroll);
+                applyInspectorScroll();
+            }
+            else if(baseY + w.getHeight() - inspectorScroll > inspectorViewBottom)
+            {
+                inspectorScroll = Math.clamp(baseY + w.getHeight() - inspectorViewBottom, 0, inspectorMaxScroll);
+                applyInspectorScroll();
+            }
+        }
         super.setFocused(focused);
         if(prev instanceof EditBox && focused != prev)
         {
             session.endMerge();
-            if(prev == renamingField && renamingId != null && !suppressInlineRenameBlurCommit)
-            {
-                finishInlineRename(renamingId, renamingField.getValue());
-            }
         }
     }
 
@@ -1791,6 +2125,17 @@ public final class TabulaEditorScreen extends UiScreen
         }
         if(!event.hasAltDown())
         {
+            if(key == InputConstants.KEY_F2 && session.selected() != null)
+            {
+                String sel = session.selected();
+                if(!wideMode && narrowTab != 1)
+                {
+                    narrowTab = 1;
+                    rebuildWidgets();
+                }
+                startInlineRename(sel);
+                return true;
+            }
             if(key == InputConstants.KEY_G)
             {
                 setGizmoMode(EditorViewport.GizmoMode.MOVE);
@@ -1875,13 +2220,31 @@ public final class TabulaEditorScreen extends UiScreen
         {
             String name = session.project().name().isEmpty() ? "Untitled" : session.project().name();
             String dirty = session.isDirty() ? "*" : "";
-            String modeSuffix = width >= 460 && width < 640 ? " [" + viewport.gizmoMode().name().charAt(0) + "]" : "";
+            String modeSuffix = width < 640 && compactGizmoButton == null ? " [" + viewport.gizmoMode().name().charAt(0) + "]" : "";
             UiDraw.label(g, Component.literal(name + dirty + modeSuffix), titleX, (TOOLBAR_H - 8) / 2, titleW, t.textPrimary(), mouseX, mouseY);
         }
 
-        for(SectionLabel label : inspectorLabels)
+        if(!inspectorLabels.isEmpty() && inspectorRect.width() > 0 && inspectorViewBottom > inspectorViewTop)
         {
-            UiDraw.label(g, label.text(), label.x(), label.y(), label.width(), t.textSecondary(), mouseX, mouseY);
+            g.enableScissor(inspectorRect.left(), inspectorViewTop, inspectorRect.right(), inspectorViewBottom);
+            for(SectionLabel label : inspectorLabels)
+            {
+                int ly = label.y() - inspectorScroll;
+                if(ly + UiTokens.LINE_HEIGHT >= inspectorViewTop && ly <= inspectorViewBottom)
+                {
+                    UiDraw.label(g, label.text(), label.x(), ly, label.width(), t.textSecondary(), mouseX, mouseY);
+                }
+            }
+            g.disableScissor();
+        }
+        if(inspectorMaxScroll > 0 && inspectorViewBottom > inspectorViewTop)
+        {
+            int bx = inspectorRect.right() - VirtualGrid.SCROLLBAR_W;
+            int viewH = inspectorViewBottom - inspectorViewTop;
+            int barH = inspectorBarHeight();
+            int by = inspectorViewTop + Math.round((viewH - barH) * (inspectorScroll / (float)inspectorMaxScroll));
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, Cobble.SCROLLER_BACKGROUND, bx, inspectorViewTop, VirtualGrid.SCROLLBAR_W, viewH);
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, Cobble.SCROLLER, bx, by, VirtualGrid.SCROLLBAR_W, barH);
         }
 
         if(textureCanvasRect.width() > 0 && textureCanvasRect.height() > 0)
