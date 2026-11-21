@@ -150,17 +150,25 @@ public class HatsMenuModel
     {
         boolean allFree = ClientHatHandler.allHatsFree();
         PlayerHats inventory = ClientHatHandler.inventory();
-        List<HatPart> list = new ArrayList<>();
-        for(HatInfo info : HatResourceHandler.snapshot().hats().values())
+        Map<String, HatPart> changedByName = Map.of();
+        if(!changedHats.isEmpty())
+        {
+            changedByName = new HashMap<>(changedHats.size());
+            for(HatPart changed : changedHats)
+            {
+                changedByName.put(changed.name(), changed);
+            }
+        }
+        var hats = HatResourceHandler.snapshot().hats().values();
+        List<HatPart> list = new ArrayList<>(hats.size());
+        for(HatInfo info : hats)
         {
             HatPart owned = inventory.get(info.name());
             HatPart part = HatPartHelper.buildDisplayPart(info, owned, allFree);
-            for(HatPart changed : changedHats)
+            HatPart changed = changedByName.get(part.name());
+            if(changed != null)
             {
-                if(changed.name().equals(part.name()))
-                {
-                    part = HatPartHelper.copyPersonalisation(part, changed);
-                }
+                part = HatPartHelper.copyPersonalisation(part, changed);
             }
             list.add(part);
         }

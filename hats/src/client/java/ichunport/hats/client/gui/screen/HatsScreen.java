@@ -34,9 +34,11 @@ import ichunport.ichunutil.client.gui.ui.widget.VirtualGrid;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.LivingEntity;
@@ -74,6 +76,7 @@ public final class HatsScreen extends UiScreen
     private ScreenRectangle detailAccessoriesRect = new ScreenRectangle(0, 0, 0, 0);
     private int accessoryPageSize;
     private int totalAccessoryPages = 1;
+    private int hatCellH = 74;
 
     // Widgets referenced by interactions and gametests
     private @Nullable Tabs sectionTabs;
@@ -90,6 +93,10 @@ public final class HatsScreen extends UiScreen
     private @Nullable ModelPreview modelPreview;
     private @Nullable Toggle autoRotateToggle;
     private final List<AbstractWidget> accessoryWidgets = new ArrayList<>();
+    private final List<String> accessoryWidgetNames = new ArrayList<>();
+    private @Nullable AbstractWidget accessoryPrevButton;
+    private @Nullable AbstractWidget accessoryNextButton;
+    private final List<AbstractWidget> trailingWidgets = new ArrayList<>();
     private @Nullable ColorPicker colorPicker;
     private @Nullable Slider opacitySlider;
     private @Nullable Toggle glintToggle;
@@ -167,6 +174,10 @@ public final class HatsScreen extends UiScreen
         modelPreview = null;
         autoRotateToggle = null;
         accessoryWidgets.clear();
+        accessoryWidgetNames.clear();
+        accessoryPrevButton = null;
+        accessoryNextButton = null;
+        trailingWidgets.clear();
         colorPicker = null;
         opacitySlider = null;
         glintToggle = null;
@@ -319,18 +330,35 @@ public final class HatsScreen extends UiScreen
                 }));
         cy += rowStep;
 
-        favouritesToggle = addRenderableWidget(new Toggle(c.left(), cy, c.width(),
-                Component.translatable("hats.gui.filter.favouritesOnly"), model.favouritesOnly(), (tg, val) -> {
-                    model.setFavouritesOnly(val);
-                    refreshGrid();
-                }));
-        cy += rowStep;
+        if(useTwoCols && c.width() >= 180 && c.height() < 164)
+        {
+            int colW = (c.width() - UiTokens.XS) / 2;
+            favouritesToggle = addRenderableWidget(new Toggle(c.left(), cy, colW,
+                    Component.translatable("hats.gui.filter.favouritesOnly"), model.favouritesOnly(), (tg, val) -> {
+                        model.setFavouritesOnly(val);
+                        refreshGrid();
+                    }));
+            accessoriesFilterToggle = addRenderableWidget(new Toggle(c.left() + colW + UiTokens.XS, cy, c.width() - colW - UiTokens.XS,
+                    Component.translatable("hats.gui.filter.hasAccessories"), model.hasAccessoriesOnly(), (tg, val) -> {
+                        model.setHasAccessoriesOnly(val);
+                        refreshGrid();
+                    }));
+        }
+        else
+        {
+            favouritesToggle = addRenderableWidget(new Toggle(c.left(), cy, c.width(),
+                    Component.translatable("hats.gui.filter.favouritesOnly"), model.favouritesOnly(), (tg, val) -> {
+                        model.setFavouritesOnly(val);
+                        refreshGrid();
+                    }));
+            cy += rowStep;
 
-        accessoriesFilterToggle = addRenderableWidget(new Toggle(c.left(), cy, c.width(),
-                Component.translatable("hats.gui.filter.hasAccessories"), model.hasAccessoriesOnly(), (tg, val) -> {
-                    model.setHasAccessoriesOnly(val);
-                    refreshGrid();
-                }));
+            accessoriesFilterToggle = addRenderableWidget(new Toggle(c.left(), cy, c.width(),
+                    Component.translatable("hats.gui.filter.hasAccessories"), model.hasAccessoriesOnly(), (tg, val) -> {
+                        model.setHasAccessoriesOnly(val);
+                        refreshGrid();
+                    }));
+        }
     }
 
     private void initHatsPanel(int x, int y, int w, int h)
@@ -338,35 +366,58 @@ public final class HatsScreen extends UiScreen
         hatsPanel = addPanel(x, y, w, h, Component.translatable("hats.gui.screen.hats"));
         ScreenRectangle c = hatsPanel.content();
         int topGap = UiTokens.XS;
-        int sortW = Math.max(64, Math.min(96, c.width() * 44 / 100));
-        int searchW = Math.max(50, c.width() - topGap - sortW);
-
-        searchBox = addRenderableWidget(new SearchBox(c.left(), c.top(), searchW,
-                Component.translatable("hats.gui.search.label"), q -> {
-                    model.setQuery(q);
-                    refreshGrid();
-                }));
-        searchBox.hint(Component.translatable("hats.gui.search.hint"));
-        searchBox.setText(model.query());
+        boolean stackTop = c.width() < 164;
 
         List<HatsMenuModel.SortMode> sortModes = Arrays.asList(HatsMenuModel.SortMode.values());
-        sortDropdown = addRenderableWidget(new Dropdown<>(c.left() + searchW + topGap, c.top(), sortW,
-                Component.translatable("hats.gui.sort.label"), sortModes, model.sortMode().ordinal(),
-                HatsMenuModel.SortMode::label, (i, mode) -> {
-                    model.setSortMode(mode);
-                    refreshGrid();
-                }));
+        int gridY;
+        if(stackTop)
+        {
+            searchBox = addRenderableWidget(new SearchBox(c.left(), c.top(), c.width(),
+                    Component.translatable("hats.gui.search.label"), q -> {
+                        model.setQuery(q);
+                        refreshGrid();
+                    }));
+            searchBox.hint(Component.translatable("hats.gui.search.hint"));
+            searchBox.setText(model.query());
 
-        int gridY = c.top() + UiTokens.CONTROL_HEIGHT + topGap;
+            sortDropdown = addRenderableWidget(new Dropdown<>(c.left(), c.top() + UiTokens.CONTROL_HEIGHT + topGap, c.width(),
+                    Component.translatable("hats.gui.sort.label"), sortModes, model.sortMode().ordinal(),
+                    HatsMenuModel.SortMode::label, (i, mode) -> {
+                        model.setSortMode(mode);
+                        refreshGrid();
+                    }));
+            gridY = sortDropdown.getBottom() + topGap;
+        }
+        else
+        {
+            int sortW = Math.max(76, Math.min(96, c.width() * 44 / 100));
+            int searchW = Math.max(50, c.width() - topGap - sortW);
+            searchBox = addRenderableWidget(new SearchBox(c.left(), c.top(), searchW,
+                    Component.translatable("hats.gui.search.label"), q -> {
+                        model.setQuery(q);
+                        refreshGrid();
+                    }));
+            searchBox.hint(Component.translatable("hats.gui.search.hint"));
+            searchBox.setText(model.query());
+
+            sortDropdown = addRenderableWidget(new Dropdown<>(c.left() + searchW + topGap, c.top(), sortW,
+                    Component.translatable("hats.gui.sort.label"), sortModes, model.sortMode().ordinal(),
+                    HatsMenuModel.SortMode::label, (i, mode) -> {
+                        model.setSortMode(mode);
+                        refreshGrid();
+                    }));
+            gridY = c.top() + UiTokens.CONTROL_HEIGHT + topGap;
+        }
+
         int gridH = Math.max(40, c.bottom() - gridY);
         int cellGap = UiTokens.XS;
         int availGridW = Math.max(48, c.width() - VirtualGrid.SCROLLBAR_W - 2);
         int cols = Math.max(1, (availGridW + cellGap) / (60 + cellGap));
-        int cellW = Math.max(48, (availWOrCenter(availGridW, cols, cellGap)));
-        int cellH = c.width() < 160 ? 66 : 74;
+        int cellW = Math.max(48, availWOrCenter(availGridW, cols, cellGap));
+        hatCellH = stackTop ? 64 : 74;
 
         hatGrid = addRenderableWidget(VirtualGrid.<HatPart>grid(c.left(), gridY, c.width(), gridH,
-                Component.translatable("hats.gui.screen.hats"), cellW, cellH, cellGap,
+                Component.translatable("hats.gui.screen.hats"), cellW, hatCellH, cellGap,
                 this::renderHatCell,
                 hat -> {
                     HatInfo info = HatPartHelper.findInfo(null, hat);
@@ -391,10 +442,10 @@ public final class HatsScreen extends UiScreen
 
         // Pinned footer buttons at bottom of details panel
         int btnGap = 3;
-        int footerRowsH = UiTokens.CONTROL_HEIGHT * 2 + btnGap;
+        boolean singleFooterRow = c.width() >= 250;
+        int footerRowsH = singleFooterRow ? UiTokens.CONTROL_HEIGHT : (UiTokens.CONTROL_HEIGHT * 2 + btnGap);
         int row1Y = c.bottom() - footerRowsH;
         int row2Y = row1Y + UiTokens.CONTROL_HEIGHT + btnGap;
-        int halfW = (c.width() - btnGap) / 2;
 
         // Above-the-footer body height decides whether we stack everything or use sub-tabs
         int availBodyH = row1Y - UiTokens.XS - c.top();
@@ -433,25 +484,55 @@ public final class HatsScreen extends UiScreen
         }
 
         // Only PRIMARY button on the screen: Wear
-        wearButton = addRenderableWidget(new TextButton(c.left(), row1Y, halfW, UiTokens.CONTROL_HEIGHT,
-                Component.translatable("hats.gui.button.wear"), TextButton.Variant.PRIMARY, b -> wearSelected()));
-        takeOffButton = addRenderableWidget(new TextButton(c.left() + halfW + btnGap, row1Y, c.width() - halfW - btnGap, UiTokens.CONTROL_HEIGHT,
-                Component.translatable("hats.gui.button.takeOff.title"), TextButton.Variant.SECONDARY, b -> {
-                    model.takeOff();
-                    syncDetailControls();
-                }));
-
         int favSize = UiTokens.CONTROL_HEIGHT;
-        int randW = Math.max(40, c.width() - favSize - btnGap);
-        randomOwnedButton = addRenderableWidget(new TextButton(c.left(), row2Y, randW, UiTokens.CONTROL_HEIGHT,
-                Component.translatable("hats.gui.button.randomOwned"), TextButton.Variant.SECONDARY, b -> pickRandomOwned()));
-        favouriteButton = addRenderableWidget(new IconButton(c.left() + randW + btnGap, row2Y, favSize, UiIcon.STAR,
-                Component.translatable("hats.gui.button.favourite"), b -> toggleFavourite()));
+        if(singleFooterRow)
+        {
+            int rem = c.width() - favSize - btnGap * 3;
+            int wearW = Math.max(46, Math.min(68, rem * 24 / 100));
+            int takeW = Math.max(54, Math.min(78, rem * 28 / 100));
+            int randW = Math.max(70, rem - wearW - takeW);
+            int bx = c.left();
+            wearButton = addRenderableWidget(new TextButton(bx, row1Y, wearW, UiTokens.CONTROL_HEIGHT,
+                    Component.translatable("hats.gui.button.wear"), TextButton.Variant.PRIMARY, b -> wearSelected()));
+            bx += wearW + btnGap;
+            takeOffButton = addRenderableWidget(new TextButton(bx, row1Y, takeW, UiTokens.CONTROL_HEIGHT,
+                    Component.translatable("hats.gui.button.takeOff.title"), TextButton.Variant.SECONDARY, b -> {
+                        model.takeOff();
+                        syncDetailControls();
+                    }));
+            bx += takeW + btnGap;
+            randomOwnedButton = addRenderableWidget(new TextButton(bx, row1Y, randW, UiTokens.CONTROL_HEIGHT,
+                    Component.translatable("hats.gui.button.randomOwned"), TextButton.Variant.SECONDARY, b -> pickRandomOwned()));
+            bx += randW + btnGap;
+            favouriteButton = addRenderableWidget(new IconButton(bx, row1Y, favSize, UiIcon.STAR,
+                    Component.translatable("hats.gui.button.favourite"), b -> toggleFavourite()));
+        }
+        else
+        {
+            int halfW = (c.width() - btnGap) / 2;
+            wearButton = addRenderableWidget(new TextButton(c.left(), row1Y, halfW, UiTokens.CONTROL_HEIGHT,
+                    Component.translatable("hats.gui.button.wear"), TextButton.Variant.PRIMARY, b -> wearSelected()));
+            takeOffButton = addRenderableWidget(new TextButton(c.left() + halfW + btnGap, row1Y, c.width() - halfW - btnGap, UiTokens.CONTROL_HEIGHT,
+                    Component.translatable("hats.gui.button.takeOff.title"), TextButton.Variant.SECONDARY, b -> {
+                        model.takeOff();
+                        syncDetailControls();
+                    }));
+
+            int randW = Math.max(40, c.width() - favSize - btnGap);
+            randomOwnedButton = addRenderableWidget(new TextButton(c.left(), row2Y, randW, UiTokens.CONTROL_HEIGHT,
+                    Component.translatable("hats.gui.button.randomOwned"), TextButton.Variant.SECONDARY, b -> pickRandomOwned()));
+            favouriteButton = addRenderableWidget(new IconButton(c.left() + randW + btnGap, row2Y, favSize, UiIcon.STAR,
+                    Component.translatable("hats.gui.button.favourite"), b -> toggleFavourite()));
+        }
+        trailingWidgets.add(wearButton);
+        trailingWidgets.add(takeOffButton);
+        trailingWidgets.add(randomOwnedButton);
+        trailingWidgets.add(favouriteButton);
     }
 
     private void initDetailsFull(int x, int y, int w, int h)
     {
-        int infoH = 44;
+        int infoH = h >= 340 ? 58 : 44;
         detailInfoRect = new ScreenRectangle(x, y, w, infoH);
         int py = y + infoH + UiTokens.XS;
         int previewH = Math.max(76, Math.min(116, h * 28 / 100));
@@ -565,6 +646,7 @@ public final class HatsScreen extends UiScreen
                         minecraft.gui.setScreen(new WorkspaceConfigs(this, HatsMod.MOD_ID));
                     }
                 }).onBackdrop(true));
+        trailingWidgets.add(optionsButton);
 
         int progW = Math.max(0, optionsButton.getX() - UiTokens.XS - footer.left());
         progressPanelRect = new ScreenRectangle(footer.left(), footer.top(), progW, footer.height());
@@ -576,7 +658,7 @@ public final class HatsScreen extends UiScreen
         int innerW = progW - 2 * padX;
         EnumRarity[] rarities = EnumRarity.values();
         int count = rarities.length;
-        int slotGap = UiTokens.XS;
+        int slotGap = UiTokens.SM + 1;
         int perBarW = Math.max(16, (innerW - (count - 1) * slotGap) / count);
         boolean useFull = perBarW >= 82;
         int barY = footer.top() + (footer.height() - (UiTokens.LINE_HEIGHT + 2 + Progress.BAR_H)) / 2;
@@ -587,27 +669,49 @@ public final class HatsScreen extends UiScreen
             Component label = useFull ? HatsMenuModel.tierLabel(r) : HatsMenuModel.shortTierLabel(r);
             Progress bar = addRenderableWidget(new Progress(bx, barY, perBarW, label, Progress.Style.XP));
             tierProgressBars.add(bar);
+            trailingWidgets.add(bar);
         }
     }
 
     private void rebuildAccessoryWidgets()
     {
+        GuiEventListener prevFocus = getFocused();
+        String focusAccName = null;
+        boolean focusPrev = prevFocus != null && prevFocus == accessoryPrevButton;
+        boolean focusNext = prevFocus != null && prevFocus == accessoryNextButton;
+        if(!focusPrev && !focusNext && prevFocus != null)
+        {
+            for(int i = 0; i < accessoryWidgets.size() && i < accessoryWidgetNames.size(); i++)
+            {
+                if(accessoryWidgets.get(i) == prevFocus)
+                {
+                    focusAccName = accessoryWidgetNames.get(i);
+                    break;
+                }
+            }
+        }
+        boolean focusTrailing = prevFocus instanceof AbstractWidget w && trailingWidgets.contains(w);
+
         for(AbstractWidget w : accessoryWidgets)
         {
             removeWidget(w);
         }
         accessoryWidgets.clear();
+        accessoryWidgetNames.clear();
+        accessoryPrevButton = null;
+        accessoryNextButton = null;
 
-        if(detailAccessoriesRect.height() < UiTokens.LINE_HEIGHT + UiTokens.CONTROL_HEIGHT)
+        int headerH = UiTokens.LINE_HEIGHT + 3;
+        if(detailAccessoriesRect.height() < headerH + UiTokens.CONTROL_HEIGHT)
         {
             accessoryPageSize = 0;
             totalAccessoryPages = 1;
+            restoreTrailingWidgets(focusTrailing ? (AbstractWidget)prevFocus : null);
             return;
         }
 
         HatPart sel = model.selected();
         List<HatsMenuModel.AccessoryEntry> entries = HatsMenuModel.flattenedAccessories(sel);
-        int headerH = UiTokens.LINE_HEIGHT + 3;
         int listTop = detailAccessoriesRect.top() + headerH;
         int availH = detailAccessoriesRect.bottom() - listTop;
         int rowStep = UiTokens.CONTROL_HEIGHT + 2;
@@ -616,21 +720,24 @@ public final class HatsScreen extends UiScreen
         {
             accessoryPageSize = 0;
             totalAccessoryPages = 1;
+            restoreTrailingWidgets(focusTrailing ? (AbstractWidget)prevFocus : null);
             return;
         }
 
-        int maxRowsNoPager = Math.max(0, (availH + 2) / rowStep);
-        boolean needsPager = entries.size() > maxRowsNoPager;
+        int maxRowsNoPager = Math.max(1, (availH + 2) / rowStep);
+        boolean canShowPager = availH >= UiTokens.CONTROL_HEIGHT * 2 + 2;
+        boolean needsPager = canShowPager && entries.size() > maxRowsNoPager;
         int pagerH = needsPager ? UiTokens.CONTROL_HEIGHT + 2 : 0;
         int rowsAvail = Math.max(1, (availH - pagerH + 2) / rowStep);
         accessoryPageSize = rowsAvail;
-        totalAccessoryPages = Math.max(1, (entries.size() + rowsAvail - 1) / rowsAvail);
+        totalAccessoryPages = needsPager ? Math.max(1, (entries.size() + rowsAvail - 1) / rowsAvail) : 1;
         accessoryPage = Math.max(0, Math.min(totalAccessoryPages - 1, accessoryPage));
 
         int start = accessoryPage * accessoryPageSize;
         int end = Math.min(entries.size(), start + accessoryPageSize);
         boolean usable = model.isUsable(sel);
 
+        AbstractWidget focusTarget = null;
         int ry = listTop;
         for(int i = start; i < end; i++)
         {
@@ -646,6 +753,11 @@ public final class HatsScreen extends UiScreen
                     acc.showing(), (tg, val) -> onAccessoryToggled(acc, val));
             t.active = accUsable;
             accessoryWidgets.add(addRenderableWidget(t));
+            accessoryWidgetNames.add(acc.name());
+            if(acc.name().equals(focusAccName) && t.active)
+            {
+                focusTarget = t;
+            }
             ry += rowStep;
         }
 
@@ -653,24 +765,74 @@ public final class HatsScreen extends UiScreen
         {
             int py = detailAccessoriesRect.bottom() - UiTokens.CONTROL_HEIGHT;
             int btnW = 20;
+            Component prevLabel = Component.translatable("hats.gui.details.prevPage");
             TextButton prev = new TextButton(detailAccessoriesRect.left(), py, btnW, UiTokens.CONTROL_HEIGHT,
                     Component.literal("<"), TextButton.Variant.SECONDARY, b -> {
                         accessoryPage = Math.max(0, accessoryPage - 1);
                         rebuildAccessoryWidgets();
-                    });
+                    })
+            {
+                @Override
+                protected MutableComponent createNarrationMessage()
+                {
+                    return wrapDefaultNarrationMessage(prevLabel);
+                }
+            };
             prev.active = accessoryPage > 0;
-            prev.setTooltip(Tooltip.create(Component.translatable("hats.gui.details.prevPage")));
+            prev.setTooltip(Tooltip.create(prevLabel));
 
+            Component nextLabel = Component.translatable("hats.gui.details.nextPage");
             TextButton next = new TextButton(detailAccessoriesRect.right() - btnW, py, btnW, UiTokens.CONTROL_HEIGHT,
                     Component.literal(">"), TextButton.Variant.SECONDARY, b -> {
                         accessoryPage = Math.min(totalAccessoryPages - 1, accessoryPage + 1);
                         rebuildAccessoryWidgets();
-                    });
+                    })
+            {
+                @Override
+                protected MutableComponent createNarrationMessage()
+                {
+                    return wrapDefaultNarrationMessage(nextLabel);
+                }
+            };
             next.active = accessoryPage + 1 < totalAccessoryPages;
-            next.setTooltip(Tooltip.create(Component.translatable("hats.gui.details.nextPage")));
+            next.setTooltip(Tooltip.create(nextLabel));
 
-            accessoryWidgets.add(addRenderableWidget(prev));
-            accessoryWidgets.add(addRenderableWidget(next));
+            accessoryPrevButton = addRenderableWidget(prev);
+            accessoryNextButton = addRenderableWidget(next);
+            accessoryWidgets.add(accessoryPrevButton);
+            accessoryWidgets.add(accessoryNextButton);
+
+            if(focusPrev)
+            {
+                focusTarget = prev.active ? prev : (next.active ? next : null);
+            }
+            else if(focusNext)
+            {
+                focusTarget = next.active ? next : (prev.active ? prev : null);
+            }
+        }
+
+        restoreTrailingWidgets(focusTrailing ? (AbstractWidget)prevFocus : null);
+        if(focusTarget != null)
+        {
+            setFocused(focusTarget);
+        }
+    }
+
+    private void restoreTrailingWidgets(@Nullable AbstractWidget refocusTarget)
+    {
+        if(trailingWidgets.isEmpty())
+        {
+            return;
+        }
+        for(AbstractWidget w : trailingWidgets)
+        {
+            removeWidget(w);
+            addRenderableWidget(w);
+        }
+        if(refocusTarget != null && refocusTarget.active && refocusTarget.visible)
+        {
+            setFocused(refocusTarget);
         }
     }
 
@@ -711,16 +873,26 @@ public final class HatsScreen extends UiScreen
         suppressingGridSelect = true;
         try
         {
-            hatGrid.setItems(filtered);
             HatPart sel = model.selected();
-            if(sel.isAHat())
+            if(!sel.isAHat() && hatGrid.selectedIndex() >= 0)
             {
-                for(int i = 0; i < filtered.size(); i++)
+                float prevScroll = hatGrid.scrollAmount();
+                hatGrid.setItems(List.of());
+                hatGrid.setItems(filtered);
+                hatGrid.scrollTo(prevScroll);
+            }
+            else
+            {
+                hatGrid.setItems(filtered);
+                if(sel.isAHat())
                 {
-                    if(filtered.get(i).name().equals(sel.name()))
+                    for(int i = 0; i < filtered.size(); i++)
                     {
-                        hatGrid.select(i);
-                        break;
+                        if(filtered.get(i).name().equals(sel.name()))
+                        {
+                            hatGrid.select(i);
+                            break;
+                        }
                     }
                 }
             }
@@ -940,6 +1112,13 @@ public final class HatsScreen extends UiScreen
         {
             // Raised Cobble M3 panel behind Progress XP bars; Options... sits outside on the backdrop
             UiDraw.panel(g, progressPanelRect.left(), progressPanelRect.top(), progressPanelRect.width(), progressPanelRect.height());
+            for(int i = 0; i + 1 < tierProgressBars.size(); i++)
+            {
+                Progress cur = tierProgressBars.get(i);
+                Progress nxt = tierProgressBars.get(i + 1);
+                int divX = (cur.getRight() + nxt.getX()) / 2;
+                g.fill(divX, progressPanelRect.top() + 3, divX + 1, progressPanelRect.bottom() - 3, t.outlineVariant());
+            }
         }
         EnumRarity[] rarities = EnumRarity.values();
         for(int i = 0; i < rarities.length && i < tierProgressBars.size(); i++)
@@ -1006,6 +1185,12 @@ public final class HatsScreen extends UiScreen
                 g.text(UiDraw.font(), line, detailInfoRect.left(), y, t.textSecondary(), false);
                 y += lineStep;
             }
+        }
+
+        if(info != null && !info.project().author().isBlank() && y + UiTokens.LINE_HEIGHT <= detailInfoRect.bottom())
+        {
+            UiDraw.label(g, Component.translatable("hats.gui.tooltip.author", info.project().author()),
+                    detailInfoRect.left(), y, detailInfoRect.width(), t.textMuted(), mouseX, mouseY);
         }
     }
 
@@ -1080,17 +1265,20 @@ public final class HatsScreen extends UiScreen
             }
         }
 
+        boolean showName = HatsClient.configClient == null || !HatsClient.configClient.disableHatNameRenderInHatSelector;
+
         // 3D preview of the hat
-        int previewTop = cy + 15;
-        int previewBottom = cy + ch - 12;
+        int previewTop = cy + 16;
+        int previewBottom = showName ? cy + ch - 12 : cy + ch - 3;
         LivingEntity player = minecraft != null ? minecraft.player : null;
         if(player != null && previewBottom > previewTop && cw > 4)
         {
             HatPart renderHat = HatPartHelper.isUndiscovered(hat) ? hat.withCount(1) : hat;
             renderHat = HatPartHelper.clearNew(renderHat.mapTree(p -> p.withFavourite(false))).withShowing(true);
-            float size = Math.max(8F, (previewBottom - previewTop) / Math.max(0.1F, player.getBbHeight() * 1.38F));
+            float size = Math.max(8F, (previewBottom - previewTop) / Math.max(0.1F, player.getBbHeight() * 1.50F));
+            boolean invisibleEntity = HatsClient.configClient != null && HatsClient.configClient.invisibleEntityInHatSelector;
             HatPreview.extract(g, cx + 1, previewTop, cx + cw - 1, previewBottom,
-                    size, player, renderHat, -20F, 10F, HatsClient.configClient.invisibleEntityInHatSelector);
+                    size, player, renderHat, -20F, 10F, invisibleEntity);
         }
 
         // Dim locked unowned hats in survival mode
@@ -1100,11 +1288,14 @@ public final class HatsScreen extends UiScreen
         }
 
         // Name label on slot: white (or gray when unowned/unusable) with drop shadow, truncated + cell tooltip
-        Component nameComp = HatsMenuModel.displayName(info, hat);
-        int nameY = cy + ch - 11;
-        int nameCol = !model.isUsable(hat) ? Cobble.FMT_GRAY : Cobble.FMT_WHITE;
-        String shown = UiDraw.truncate(UiDraw.font(), nameComp.getString(), cw - 6);
-        g.text(UiDraw.font(), shown, cx + 3, nameY, nameCol, true);
+        if(showName)
+        {
+            Component nameComp = HatsMenuModel.displayName(info, hat);
+            int nameY = cy + ch - 11;
+            int nameCol = !model.isUsable(hat) ? Cobble.FMT_GRAY : Cobble.FMT_WHITE;
+            String shown = UiDraw.truncate(UiDraw.font(), nameComp.getString(), cw - 6);
+            g.text(UiDraw.font(), shown, cx + 3, nameY, nameCol, true);
+        }
 
         if(hovered)
         {
@@ -1139,11 +1330,16 @@ public final class HatsScreen extends UiScreen
         HatPart shown = sel.isAHat()
                 ? HatPartHelper.clearNew(sel.mapTree(p -> p.withFavourite(false))).withShowing(true)
                 : HatPart.EMPTY;
-        float size = Math.min(x1 - x0, y1 - y0) / Math.max(0.1F, player.getBbHeight() * 1.25F) * zoom;
+        float size = Math.min(x1 - x0, y1 - y0) / Math.max(0.1F, player.getBbHeight() * 1.55F) * zoom;
         HatPreview.extract(g, x0, y0, x1, y1, size, player, shown, yaw, pitch, false);
     }
 
     // ---- Accessors for gametests ----
+
+    public int hatCellHeight()
+    {
+        return hatCellH;
+    }
 
     public @Nullable SearchBox searchBox()
     {
@@ -1228,5 +1424,10 @@ public final class HatsScreen extends UiScreen
     public @Nullable TextButton optionsButton()
     {
         return optionsButton;
+    }
+
+    public List<AbstractWidget> accessoryWidgets()
+    {
+        return List.copyOf(accessoryWidgets);
     }
 }
