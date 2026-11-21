@@ -5,8 +5,10 @@
  */
 package ichunport.tabula.client;
 
+import ichunport.ichunutil.common.config.ConfigHandler;
 import ichunport.tabula.client.editor.EditorSession;
 import ichunport.tabula.client.gui.WorkspaceTabula;
+import ichunport.tabula.client.ui.TabulaEditorScreen;
 import ichunport.tabula.client.viewport.ViewportRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
@@ -26,10 +28,12 @@ import java.util.List;
 public class TabulaClient implements ClientModInitializer
 {
     public static final String ID_TITLE_BUTTON = "tabula_title_button";
+    public static TabulaConfigClient configClient;
 
     @Override
     public void onInitializeClient()
     {
+        configClient = ConfigHandler.registerConfig(new TabulaConfigClient());
         PictureInPictureRendererRegistry.register(context -> new ViewportRenderer());
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if(screen instanceof TitleScreen)
@@ -41,7 +45,10 @@ public class TabulaClient implements ClientModInitializer
 
     public static void openEditor(Screen lastScreen)
     {
-        Minecraft.getInstance().gui.setScreen(new WorkspaceTabula(lastScreen, EditorSession.blank()));
+        Screen editor = configClient != null && configClient.legacyEditor
+                ? new WorkspaceTabula(lastScreen, EditorSession.blank())
+                : new TabulaEditorScreen(lastScreen, EditorSession.blank());
+        Minecraft.getInstance().gui.setScreen(editor);
     }
 
     private static void addTitleButton(Screen screen)
